@@ -18,6 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from app.config import REPO_ROOT, SEED
 from app.evidence.lookup import load_evidence
 from app.ingest.parse import IngestError, decode_upload
+from app.ingest.quality import unreadable as unreadable_verdict
 from app import pipeline
 from app.pipeline import VERSION, AnalysisOptions, analyze
 from app.signatures.catalog import load_fitting_catalog, load_sbs_catalog
@@ -87,6 +88,10 @@ def api_index() -> dict:
             "GET /gates": "the recorded pass/fail gate results",
             "GET /demo": "the bundled demo fixtures",
             "GET /demo/{name}": "one demo fixture",
+            "GET /samples": "bundled real TCGA tumours with provenance",
+            "GET /samples/{id}": "one sample's provenance, ?download=true for the MAF",
+            "POST /analyze/sample/{id}": "analyse a bundled sample and score it "
+                                         "against its published aetiology",
             "GET /docs": "interactive OpenAPI docs",
         },
     }
@@ -169,6 +174,73 @@ def evidence(gene: str | None = None, drug: str | None = None) -> dict:
     return {"n_rows": len(rows), "rows": rows}
 
 
+@app.get("/samples")
+def samples_index() -> dict:
+    """The bundled real tumours, with provenance and the aetiology each shows.
+
+    Six genuine TCGA tumours, one per documented mutational aetiology. They
+    let the frontend offer a working demo with no upload, and they let anyone
+    check the engine against a published expectation rather than against
+    itself.
+    """
+    from app import samples as S
+    return {
+        "n_samples": len(S.manifest()),
+        "note": (
+            "Real TCGA tumours fetched from the public cBioPortal API and "
+            "committed to this repository, so the demo runs offline. Each "
+            "carries the signatures its aetiology is expected to produce; "
+            "POST /analyze/sample/{id} scores the engine against them."
+        ),
+        "samples": S.manifest(),
+    }
+
+
+@app.get("/samples/{sample_id}")
+def sample_detail(sample_id: str, download: bool = False):
+    """One sample's provenance, or the MAF itself with ?download=true."""
+    from app import samples as S
+    entry = S.get(sample_id)
+    if entry is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No sample {sample_id!r}. Available: {S.ids()}")
+    path = S.path_for(sample_id)
+    if path is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Sample {sample_id!r} is listed but its file is missing.")
+    if download:
+        return FileResponse(path, media_type="text/plain", filename=path.name)
+    return entry
+
+
+@app.post("/analyze/sample/{sample_id}")
+def analyze_sample(sample_id: str, seed: int = SEED, bootstrap: int = 20) -> dict:
+    """Run the full pipeline over one bundled sample and score the result.
+
+    Identical to POST /analyze on the same file, with one addition: the
+    response carries `expectation`, which says what the literature predicts
+    for this tumour and whether the engine recovered it. That turns the demo
+    into a test anyone can repeat.
+    """
+    from app import samples as S
+    text = S.read(sample_id)
+    if text is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"No sample {sample_id!r}. Available: {S.ids()}")
+    entry = S.get(sample_id) or {}
+    try:
+        result = analyze(text, entry.get("file"),
+                         AnalysisOptions(seed=seed, bootstrap=max(0, bootstrap)))
+    except IngestError as exc:
+        raise HTTPException(status_code=422, detail=unreadable_verdict(str(exc))) from exc
+    result["sample"] = entry
+    result["expectation"] = S.score_recovery(sample_id, result)
+    return result
+
+
 @app.post("/analyze")
 async def analyze_endpoint(
     file: UploadFile = File(..., description="A .maf or .vcf somatic mutation file"),
@@ -194,7 +266,7 @@ async def analyze_endpoint(
     try:
         text = decode_upload(raw, file.filename)
     except IngestError as exc:
-        raise HTTPException(status_code=422, detail=f"Could not read this file: {exc}") from exc
+        raise HTTPException(status_code=422, detail=unreadable_verdict(str(exc))) from exc
     options = AnalysisOptions(
         seed=seed,
         purity=purity,
@@ -206,7 +278,7 @@ async def analyze_endpoint(
     try:
         result = analyze(text, file.filename, options)
     except IngestError as exc:
-        raise HTTPException(status_code=422, detail=f"Could not read this file: {exc}") from exc
+        raise HTTPException(status_code=422, detail=unreadable_verdict(str(exc))) from exc
     except Exception as exc:  # noqa: BLE001
         log.exception("analysis failed for %s", file.filename)
         raise HTTPException(
