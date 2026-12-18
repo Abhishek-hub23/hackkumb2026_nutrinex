@@ -48,7 +48,7 @@ Or with `make`: `make install`, `make eval`, `make serve`, `make test`.
 | Gate | Target | Result |
 |---|---|---|
 | Signature recovery cosine similarity | ≥ 0.90 | **0.9902** over 500 synthetic mixed tumours (5 seeds × 100); 99.0% individually ≥ 0.90 |
-| Beat the top-10 canonical oncogene baseline | any lift | **0.9343 vs 0.8271** blind-split macro AUROC on **1,600 real TCGA tumours**, **+0.1072**, winning 5/5 seeds |
+| Beat the top-10 canonical oncogene baseline | any lift | **0.9310 vs 0.8048** blind-split macro AUROC on **1,600 real TCGA tumours**, **+0.1261**, winning 5/5 seeds |
 | Recover a hidden DNA-repair signature + low-VAF branch clone from an unseen `.maf` | both | **9/9 checks**, SBS3 at 15.8% (true 16.0%), branch CCF 0.099 (true 0.110) |
 | Hallucinated drug claims | 0 | **0** |
 
@@ -65,10 +65,40 @@ POST /analyze     multipart file upload (.maf / .vcf)  ->  one JSON object
 The frontend needs nothing else. Full contract for the React team:
 [`docs/FRONTEND_API.md`](docs/FRONTEND_API.md).
 
-Also available: `GET /` (the built-in board), `GET /health` (liveness and a
-reference-data check), `GET /reference` (what is bundled), `GET /evidence`
-(browse the therapy evidence table), `GET /demo/{name}` (the bundled fixtures),
-`GET /docs` (interactive OpenAPI docs).
+### The rest of the API
+
+| Endpoint | What it is for |
+|---|---|
+| `POST /analyze` | one tumour, the full analysis |
+| `POST /analyze/cohort` | a multi-sample file: one analysis per `Tumor_Sample_Barcode`, never pooled |
+| `POST /parse` | dry run of the reader. **Start here when a file "does not work"** — it reports which columns were recognised, what had to be derived, and every warning, without running an analysis |
+| `GET /` | the built-in offline board |
+| `GET /health` | liveness and reference-data check |
+| `GET /config` | seeds, thresholds, gate limits, bundled reference builds |
+| `GET /reference`, `GET /reference/tables` | what is bundled, with row counts |
+| `GET /signatures?q=` | the COSMIC catalogue in use, with aetiologies |
+| `GET /pathways` | pathway sets and the interaction graph |
+| `GET /evidence` | the therapy evidence table |
+| `GET /cohort` | the bundled TCGA benchmark cohort and its provenance |
+| `GET /gates` | the recorded pass/fail gate results, read from `results/` |
+| `GET /demo`, `GET /demo/{name}` | the bundled fixtures |
+| `GET /docs` | interactive OpenAPI docs |
+
+### Files with no CONTEXT column
+
+Most MAF exports do not carry a trinucleotide-context column, and without one a
+96-channel signature fit is impossible — a six-channel fallback produces
+confident nonsense. NutriNex bundles the exome reference sequence for **both
+GRCh37 and GRCh38**, two bits per base, 13 MB each, and reads the context out
+of it. The build is **not** taken from a column: the file's own reference
+alleles are checked against each candidate and the one that explains them wins,
+so a file with a missing, wrong or unfamiliar build label is handled the same
+as a correct one. A variant whose reference allele disagrees with the genome is
+left without context rather than given a guessed one.
+
+Positions outside the exome intervals are not covered. Set
+`NUTRINEX_GENOME_FASTA` to a full `.fai`-indexed genome FASTA and it takes
+priority, covering any position. Nothing is ever fetched at runtime.
 
 ### The built-in board
 
@@ -210,6 +240,31 @@ constants, not a treatment recommendation.
 
 ---
 
+## No hardcoded rules
+
+The submission rules forbid hardcoded demo files, lookup tables and hidden
+cheat triggers. Every clinical and biological rule this engine applies is a row
+in a TSV under `data/reference/`, carrying its own source and rationale, loaded
+by `app/reference_tables.py`:
+
+| File | What it decides |
+|---|---|
+| `therapy_evidence.tsv` | which therapies may ever be named, each with its citation |
+| `signature_corroboration.tsv` | which COSMIC signatures confirm a given gene's pathway actually failed |
+| `variant_impact.tsv` | how much functional weight each variant classification carries |
+| `excluded_signatures.tsv` | the artefact signatures kept out of the fitting set |
+| `baseline_genes_top10.tsv` | the mandatory naive comparison baseline |
+| `reactome_pathways.tsv`, `pathway_graph.tsv`, `signature_etiology.tsv` | the pathway sets, interaction graph and aetiologies |
+
+`GET /reference/tables` lists them with row counts and `GET /config` reports
+every threshold the engine runs on. There is no code path that treats one input
+differently from another, and no fixture is consulted during an analysis.
+
+Synthetic tumours are generated in `app/signatures/synth.py` for one purpose
+only: gate 1 is defined by the handbook as recovery of *known* signature
+weights, which can only be measured against tumours whose true weights were
+planted. They are never used to answer a request.
+
 ## What is bundled, and what we could not get
 
 Everything under `data/reference/` is committed. **The service makes zero
@@ -273,7 +328,7 @@ scripts/
   build_reference_tables.py
 app/static/            the self-contained built-in board
 docs/FRONTEND_API.md   the contract for the React team
-tests/                 48 tests
+tests/                 57 tests
 run_eval.py              the one reproducibility command
 EVAL_REPORT.md
 ```

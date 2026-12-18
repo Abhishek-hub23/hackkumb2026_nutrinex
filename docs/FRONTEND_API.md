@@ -247,7 +247,11 @@ score is awarded for:
 3. **Render `no_evidence_notice` when the therapy lists are empty.** An empty
    state saying "no therapy evidence matched this tumour" is a correct result,
    not a bug — do not hide it or show a generic "nothing found".
-4. **If `withheld` is true, do not render a therapy panel at all.** The lists are
+4. **Check `withheld_scope` before hiding anything.** `"all"` means a pooled
+   or unusable input and nothing clinical may be shown. `"signature_derived"`
+   means only the signature-based claims were removed: the therapy panel still
+   holds directly observed variant evidence and must still be rendered.
+5. **If `withheld_scope` is `"all"`, do not render a therapy panel at all.** The lists are
    empty by design, not because nothing matched. Show `withheld_reason` in its place.
    `withheld_therapy_count` says how many entries were removed, which is worth
    showing: "4 therapy matches withheld" is more honest than silence.
@@ -298,6 +302,22 @@ a sub-second end-to-end number is a good look on stage.
 
 ---
 
+## Other endpoints you will want
+
+| Endpoint | Use it for |
+|---|---|
+| `POST /analyze` | one tumour, the full analysis. This is the main call. |
+| `POST /analyze/cohort` | a multi-sample file. Returns one compact result per `Tumor_Sample_Barcode`. Fields: `input.n_samples_in_file`, `input.n_samples_analysed`, and `samples[]` with `sample_id`, `n_variants`, `resolution`, `signatures[]`, `n_clones`, `clones`, `significant_pathways`, `supported_therapies`, `withheld`, `headline`, `warnings`. Form fields: `max_samples` (default 50, cap 500), `seed`, `bootstrap`, `pathway_permutations`. |
+| `POST /parse` | a file-inspector view with no analysis: `columns_seen`, `n_snvs_with_trinucleotide_context`, `context_source_used`, `resolution_that_would_be_used`, `warnings`. Good for an upload preview, and the first thing to call when a user says their file does not work. |
+| `GET /config` | seeds, thresholds, gate limits, which reference builds are bundled. |
+| `GET /signatures?q=` | the COSMIC catalogue with aetiologies; use it to render a signature glossary. |
+| `GET /pathways` | pathway sets and graph size. |
+| `GET /evidence` | the whole therapy evidence table, for an "all evidence" page. |
+| `GET /reference/tables` | every bundled table with row counts, for a provenance panel. |
+| `GET /cohort` | the benchmark cohort summary and its provenance text. |
+| `GET /gates` | the recorded pass/fail results, for a results page that cannot drift from the evaluation. |
+| `GET /demo`, `GET /demo/{name}` | the bundled fixtures, so the UI can offer "load a demo case". |
+
 ## Degradation you must handle
 
 | Situation | How it shows up | What the UI should do |
@@ -311,6 +331,9 @@ a sub-second end-to-end number is a good look on stage.
 | A whole cohort file was uploaded | `headline_findings[0].kind === "not_reportable"`, `oncology_board.withheld === true`, `input.sample_ids.length > 1` | Banner at the top with `withheld_reason`. No therapy panel. Other panels dimmed and labelled advisory. |
 | Too few mutations to identify a signature | same `not_reportable` shape | Same banner. The weights are still in the response for inspection. |
 | Not GRCh37 | a `warnings` entry; `input` reports the build the file declared | Note the build. The signature fit is still valid, only the coordinates differ. |
+| No CONTEXT column | usually nothing: the context is read from the bundled reference and `signatures.resolution` stays `"SBS96"`. A `warnings` entry names the build used and how many SNVs were filled. | Show the warning. Do not label the result reduced-resolution; it is not. |
+| Context could not be derived | `signatures.resolution === "SBS6"` plus a warning | Label the signature panel reduced resolution, as before. |
+| Small file, hotspots present | `oncology_board.withheld === true` with `withheld_scope === "signature_derived"`, `headline_findings[0].kind === "signatures_not_reportable"` | Keep the therapy panel: those claims are variant-level and valid. Mark the signature panel advisory and show the notice. |
 | Comma-separated or preamble-laden file | a `warnings` entry, parsed anyway | Show the warning; no other action needed. |
 
 ## Errors

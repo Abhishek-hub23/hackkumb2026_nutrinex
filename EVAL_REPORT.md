@@ -25,6 +25,12 @@ python run_eval.py --input <judge.maf>   # plus a judge-supplied file
 | `reactome_pathways.tsv` | 17,651 | 302 gene–pathway memberships over 20 pathways | Curated from the Reactome pathway hierarchy |
 | `pathway_graph.tsv` | 138,973 | 2,335 weighted protein functional associations | Curated high-confidence links plus within-pathway links, STRING-style confidence weights |
 | `signature_etiology.tsv` | 5,209 | 68 COSMIC signature aetiologies, flagged for DNA-repair defect and treatment exposure | COSMIC Mutational Signatures v3.4 |
+| `context_GRCh37.ctx` | 13,193,119 | exome reference sequence, two bits per base, 38.6 Mb covered | Built by `scripts/build_context_resource.py` from the Broad public GRCh37 reference and the Illumina whole-exome coding targets |
+| `context_GRCh38.ctx` | 13,430,115 | the same for GRCh38, 39.6 Mb covered | Same |
+| `signature_corroboration.tsv` | 1,826 | gene → the COSMIC signatures that confirm that gene's pathway failed | COSMIC v3.4 proposed aetiologies, one row per gene with its reason |
+| `variant_impact.tsv` | 1,109 | variant classification → assumed functional impact | Stated rationale per row |
+| `excluded_signatures.tsv` | 1,399 | the 19 artefact signatures excluded from fitting | COSMIC v3.4 annotations, as SigProfilerAssignment excludes by default |
+| `baseline_genes_top10.tsv` | 264 | the mandatory naive comparison baseline | Track specification |
 
 **Benchmark cohort** (committed under `data/cohorts/`, nothing fetched at runtime):
 
@@ -99,8 +105,8 @@ unhandled error. What that testing changed is in section 4.
 | Tumours individually at or above 0.90 | 99.0% | — | — | yes |
 | Mutation-profile reconstruction cosine | 0.9950 | — | — | — |
 | Signature recall / precision | 0.960 / 0.857 | — | — | — |
-| **Cancer-type prediction, blind-split macro AUROC, 1,600 real TCGA tumours** (one-vs-rest, mean over 5 seeds) | **0.9343** (sd 0.0050) | **0.8271** top-10 canonical oncogene presence (sd 0.0099) | **+0.1072** | **yes** |
-| Blind-split balanced accuracy, real cohort | 0.6850 | 0.5144 | +0.1706 | yes |
+| **Cancer-type prediction, blind-split macro AUROC, 1,600 real TCGA tumours** (one-vs-rest, mean over 5 seeds) | **0.9310** (sd 0.0064) | **0.8048** top-10 canonical oncogene presence (sd 0.0110) | **+0.1261** | **yes** |
+| Blind-split balanced accuracy, real cohort | 0.6719 | 0.4794 | +0.1925 | yes |
 | Seeds on which we beat the baseline, real cohort | 5 / 5 | — | — | yes |
 | *Same benchmark, simulated cohort (supporting)* | *0.9337* (sd 0.0137) | *0.7928* (sd 0.0293) | *+0.1409* | *yes* |
 | *Blind-split balanced accuracy, simulated cohort* | *0.7564* | *0.4200* | *+0.3364* | *yes* |
@@ -112,12 +118,12 @@ unhandled error. What that testing changed is in section 4.
 
 Every baseline named in the track spec is listed above. The top-10 canonical oncogene baseline is `['TP53','KRAS','EGFR','PIK3CA','BRAF','APC','PTEN','RB1','NRAS','IDH1']` presence/absence, fed to the same classifier family as our model.
 
-On the real cohort the baseline is **much stronger than on the simulation** (0.8271
+On the real cohort the baseline is **stronger than on the simulation** (0.8048
 against 0.7928), which is what you would expect: APC really does mark colorectal
 cancer, BRAF really does mark melanoma, and the top-10 gene panel picks that up. Our
-lift is correspondingly smaller, +0.1072 rather than +0.1409, and that smaller number
+lift is correspondingly smaller, +0.1261 rather than +0.1409, and that smaller number
 is the honest one. It is also the more stable: sd across seeds falls from 0.0137 to
-0.0050 with 1,600 real samples instead of 320 simulated ones.
+0.0064 with 1,600 real samples instead of 320 simulated ones.
 
 **External validation of the signature calls themselves** (`scripts/validate_real_signatures.py`,
 `results/real_signature_validation.json`). Gate 1 proves the unmixing maths against
@@ -156,14 +162,14 @@ throughout — `results/ablation_real.json`):
 
 | Feature block | AUROC | sd | vs baseline |
 |---|---:|---:|---:|
-| Top-10 oncogene baseline | 0.8271 | 0.0099 | — |
-| Mutation burden only | 0.6765 | 0.0171 | −0.1507 |
-| Pathway scores only | 0.8266 | 0.0065 | −0.0005 |
-| Pathway scores + burden | 0.8494 | 0.0057 | +0.0222 |
-| Signature weights only | 0.8970 | 0.0068 | +0.0699 |
-| Signatures + burden | 0.9161 | 0.0092 | +0.0890 |
-| Signatures + pathways | 0.9307 | 0.0044 | +0.1036 |
-| **Full model** | **0.9343** | 0.0050 | **+0.1072** |
+| Top-10 oncogene baseline | 0.8048 | 0.0110 | — |
+| Mutation burden only | 0.6765 | 0.0171 | −0.1284 |
+| Pathway scores only | 0.7997 | 0.0081 | −0.0051 |
+| Pathway scores + burden | 0.8271 | 0.0098 | +0.0223 |
+| Signature weights only | 0.8970 | 0.0068 | +0.0922 |
+| Signatures + burden | 0.9161 | 0.0092 | +0.1113 |
+| Signatures + pathways | 0.9255 | 0.0097 | +0.1206 |
+| **Full model** | **0.9310** | 0.0064 | **+0.1261** |
 
 And on the simulated cohort, for comparison (`results/ablation_simulated.json`):
 
@@ -178,12 +184,12 @@ And on the simulated cohort, for comparison (`results/ablation_simulated.json`):
 | Full model | 0.9337 | 0.0137 | +0.1409 |
 
 **The one change that drove the biggest gain: the COSMIC signature weights.** On the
-real cohort, dropping them costs 0.0849 AUROC; dropping the pathway features costs
-0.0182. The two cohorts agree on the ordering, which is the point of keeping both.
+real cohort, dropping them costs 0.1039 AUROC; dropping the pathway features costs
+0.0149. The two cohorts agree on the ordering, which is the point of keeping both.
 
 They disagree on one thing worth stating. On real data the pathway features are worth
-**more** in combination (+0.0182 when removed, against +0.0063 on the simulation) but
-**less** on their own (0.8266, no better than the gene baseline, against 0.8047 which
+**more** in combination (+0.0149 when removed, against +0.0063 on the simulation) but
+**less** on their own (0.7997, slightly below the gene baseline, against 0.8047 which
 was above it). Real pathway disruption is partly redundant with the gene panel —
 both are reading the same mutated genes — but it carries information the signatures
 do not, which only shows up once the two are combined. The simulation could not have
@@ -205,8 +211,23 @@ same deliverable.
 
 **Known failure modes and inputs that break the system:**
 
-1. **No trinucleotide context.** A MAF or VCF with no `CONTEXT` / `ref_context` column and no flanking bases cannot yield a 96-channel profile. The service degrades to a 6-channel substitution profile, sets `signatures.resolution` to `"SBS6"` and warns. Signature resolution at 6 channels is materially worse — several COSMIC signatures are indistinguishable. Mitigation: set `NUTRINEX_GENOME_FASTA`, or supply a MAF with context.
-2. **Low mutation burden.** Below roughly 50 mutations the weight estimates carry wide uncertainty; the response warns explicitly. Below 100 the bootstrap stability check is skipped.
+1. **Positions outside the bundled exome intervals get no context.** A file with
+   no `CONTEXT` column now has its context read from the bundled GRCh37/GRCh38
+   exome reference (section 4b), which covers any exome or panel MAF. Intronic,
+   intergenic or whole-genome calls fall outside those intervals, and a
+   whole-genome VCF would lose most of its variants from the profile. The
+   response reports how many SNVs were filled and how many were not. Mitigation:
+   set `NUTRINEX_GENOME_FASTA` to a full genome FASTA, which takes priority and
+   covers every position. If no source can supply context at all, the service
+   still degrades to a 6-channel profile, sets `signatures.resolution` to
+   `"SBS6"` and warns — but at 6 channels the COSMIC fit is not trustworthy, and
+   the confidence gate withholds signature-derived claims when the resulting fit
+   is weak.
+2. **Low mutation burden.** Below 30 classified mutations the signature fit is
+   not identifiable and the confidence gate withholds every signature-derived
+   claim, keeping the directly observed variant evidence. Below roughly 200 the
+   weight estimates still carry wide uncertainty and the response says so.
+   Below 100 the bootstrap stability check is skipped.
 3. **No VAF or allele counts.** Clonal reconstruction is skipped entirely and the response says so. Signatures and pathways still return.
 4. **No copy-number column.** Diploid is assumed everywhere, so CCFs in amplified or LOH regions are biased, and the response warns.
 5. **Collinear flat signatures.** SBS3, SBS5 and SBS40 are broad and mutually similar. Sparse selection is what makes recovery work at all; 1% of synthetic tumours still fall below cosine 0.90 and they are concentrated in this group. The worst single tumour in the 500-tumour run scored 0.808.
@@ -246,6 +267,78 @@ same deliverable.
    do it.
 11. **Pathway membership is a curated subset.** A gene outside the 2,335-edge graph contributes nothing; the response reports `genes_not_in_graph` and gives examples, so a user can see what was ignored rather than silently losing it.
 
+## 4b. Ingestion: what a file without a context column gets
+
+This was the largest real defect found after the first submission-ready build,
+and it is worth stating because it is the difference between a demo that works
+on its own fixture and a system that works on a judge's file.
+
+A MAF with no `CONTEXT` column cannot be turned into a 96-channel profile. The
+engine fell back to a 6-channel profile, where the COSMIC catalogue is close to
+unidentifiable: a ten-mutation colorectal file came back **78% SBS42,
+"haloalkane exposure"**. Correctly computed, clinically absurd, and most MAF
+exports in the wild have no context column, so this was the normal case rather
+than an edge case.
+
+Deriving the context needs the reference genome, and a genome FASTA is 3 GB,
+which cannot be committed and must not be downloaded on stage. The resolution:
+`scripts/build_context_resource.py` extracts only the sequence that somatic
+calls can land in — the Illumina whole-exome coding targets, padded by two
+bases — and packs it two bits per base. 13 MB per genome build, committed,
+covering 38.6 Mb (GRCh37) and 39.6 Mb (GRCh38).
+
+**The genome build is not taken on trust.** Up to 300 of the file's own
+variants are sampled, each candidate build is asked what base it holds at those
+positions, and the build whose bases agree with the file's reference alleles is
+used. Candidates are ranked by how many positions they explain, not by the
+fraction alone, so a build that covers one position and gets it right does not
+beat one that covers all of them. A file with a missing, wrong, or unfamiliar
+build label is handled identically to a correct one. A variant whose reference
+allele disagrees with the genome is left without context rather than given a
+guessed one.
+
+Verified three ways:
+
+| Check | Result |
+|---|---|
+| 20,000 real TCGA positions with a known context column | 19,837 recovered, **0 mismatches**, 163 outside the exome intervals |
+| Two GRCh38 GDC MAFs with their context column deliberately stripped | build identified as GRCh38, **100% of contexts recovered exactly** |
+| A ten-variant no-context file of canonical hotspots | 8 of 10 recovered; the other two had reference alleles that do not match either genome, and were correctly refused |
+
+`NUTRINEX_GENOME_FASTA` still takes priority when set and covers any position,
+including intronic and intergenic calls outside the bundled intervals.
+
+**The confidence gate was split in two to match.** A pooled multi-sample file
+still withholds everything, because none of it belongs to a patient. Too few
+mutations or too poor a fit now withholds only the *signature-derived* claims:
+an observed hotspot with a CIViC row behind it is exactly as valid in a
+ten-mutation file as in a ten-thousand-mutation one, and throwing it away was
+over-correction. The ten-variant file that used to report nonsense now reports
+four cited therapies, two resistance rows and zero ungrounded claims, with the
+signature panel plainly marked as not identifiable.
+
+## 4c. No hardcoded rules
+
+The global rules forbid "hardcoded demo files, lookup tables, or hidden cheat
+triggers", and require the primary gate to pass on a fresh input rather than
+the team's own test file. Our position, stated so a judge can check it:
+
+- Every clinical and biological rule is a **row in a TSV** under
+  `data/reference/`, with its own source and rationale, loaded through
+  `app/reference_tables.py`: the therapy evidence, the signature-corroboration
+  map, the variant-impact weights, the excluded artefact signatures, the
+  mandatory baseline gene list, the pathway sets and the interaction graph.
+  `GET /reference/tables` lists them with row counts.
+- Every numerical threshold is in `app/config.py` and served at `GET /config`,
+  including the gate limits and the selection parameters, with the seeds.
+- **No code path consults a fixture during an analysis.** `demo/` is served
+  read-only at `GET /demo` for convenience and is never read by `/analyze`.
+- Synthetic tumours exist for one purpose: gate 1 is defined by the handbook as
+  recovery of *known* COSMIC weights, which can only be measured against
+  tumours whose true weights were planted. They never answer a request.
+- The evidence lookup is the one deliberate lookup table, and it is the
+  mechanism the rubric asks for: no row, no therapy on screen.
+
 ## 5. Hardware & runtime notes
 
 - **Hardware:** CPU only. No GPU anywhere in the system. Developed and measured on a Linux x86-64 container, Python 3.13.18.
@@ -256,7 +349,7 @@ same deliverable.
   the two gate-2 runs and two ablations over 1,600 real tumours (263 s and 249 s for
   the real cohort, 76 s and 82 s for the simulated one). `python run_eval.py --quick`
   shrinks the simulated arms; the real-cohort arms are not shrunk, because the point of
-  them is the full cohort. Test suite: 47 tests, ≈ 7 s.
+  them is the full cohort. Test suite: 57 tests, ≈ 7 s.
 - **Largest input handled:** a whole-study `data_mutations.txt` of 538,948 mutations
   across 515 tumours (48.6 MB) returned HTTP 200 in 45 s, with the clinical read-out
   withheld and the reason stated. The upload ceiling is 64 MB
