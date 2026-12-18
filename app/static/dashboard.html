@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriNex — Oncology Decision Board</title>
+<!--
+  Self-contained on purpose: no CDN, no build step, no external font.
+  Stage day runs offline, so a page that fetches a charting library from the
+  internet is a page that shows nothing. Everything here is vanilla JS and
+  inline SVG against the same POST /analyze the React frontend uses.
+-->
+<style>
+  :root{
+    --bg:#0d1117; --panel:#151b24; --panel-2:#1b222d; --line:#263040;
+    --text:#e6edf3; --dim:#8b97a8; --faint:#5d6878;
+    --accent:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149;
+    --repair:#bc8cff; --treat:#ff9e64;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);
+    font:15px/1.55 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{padding:22px 28px;border-bottom:1px solid var(--line);
+    display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  h1{margin:0;font-size:19px;letter-spacing:-.01em}
+  .sub{color:var(--dim);font-size:13px}
+  main{max-width:1180px;margin:0 auto;padding:24px 28px 80px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;
+    padding:20px;margin-bottom:18px}
+  .panel h2{margin:0 0 14px;font-size:14px;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--dim);font-weight:600}
+  button{background:var(--accent);color:#06121f;border:0;border-radius:7px;
+    padding:9px 18px;font-weight:600;font-size:14px;cursor:pointer}
+  button:disabled{opacity:.5;cursor:default}
+  button.ghost{background:var(--panel-2);color:var(--text);
+    border:1px solid var(--line);font-weight:500}
+  input[type=file]{color:var(--dim);font-size:14px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .grid{display:grid;gap:18px}
+  @media(min-width:860px){.grid.two{grid-template-columns:1fr 1fr}}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{text-align:left;color:var(--dim);font-weight:600;padding:7px 10px;
+    border-bottom:1px solid var(--line);font-size:12px;text-transform:uppercase;
+    letter-spacing:.05em}
+  td{padding:8px 10px;border-bottom:1px solid #1d2430;vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .num{text-align:right;font-variant-numeric:tabular-nums}
+  code,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+  .tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11px;
+    font-weight:600;letter-spacing:.03em}
+  .tag.repair{background:#2d1f44;color:var(--repair)}
+  .tag.treat{background:#3a2616;color:var(--treat)}
+  .tag.good{background:#132a18;color:var(--good)}
+  .tag.bad{background:#2d1517;color:var(--bad)}
+  .tag.warn{background:#2e2511;color:var(--warn)}
+  .finding{border-left:3px solid var(--accent);padding:10px 0 10px 14px;
+    margin-bottom:14px}
+  .finding.repair{border-color:var(--repair)}
+  .finding.branch{border-color:var(--warn)}
+  .finding.none{border-color:var(--faint)}
+  .finding b{display:block;margin-bottom:3px;font-size:14.5px}
+  .finding p{margin:0;color:var(--dim);font-size:13.5px}
+  .finding .src{color:var(--faint);font-size:12px;margin-top:5px}
+  .ev{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;
+    padding:14px;margin-bottom:12px}
+  .ev .hd{display:flex;justify-content:space-between;gap:12px;align-items:baseline;
+    flex-wrap:wrap;margin-bottom:6px}
+  .ev .drug{font-size:16px;font-weight:650}
+  .ev .cite{color:var(--dim);font-size:12.5px;margin-top:8px;
+    padding-top:8px;border-top:1px solid var(--line)}
+  .ev a{color:var(--accent)}
+  .muted{color:var(--dim)}
+  .warnbox{background:#2e2511;border:1px solid #4a3c15;border-radius:8px;
+    padding:12px 14px;color:#e8d9a8;font-size:13.5px}
+  .warnbox li{margin:4px 0}
+  .empty{color:var(--faint);font-style:italic;padding:8px 0}
+  .bar{height:7px;background:var(--panel-2);border-radius:4px;overflow:hidden;
+    min-width:70px}
+  .bar>i{display:block;height:100%;background:var(--accent)}
+  .kpi{display:flex;gap:26px;flex-wrap:wrap}
+  .kpi div span{display:block;color:var(--dim);font-size:11.5px;
+    text-transform:uppercase;letter-spacing:.06em}
+  .kpi div b{font-size:21px;font-variant-numeric:tabular-nums}
+  .spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);
+    border-top-color:var(--accent);border-radius:50%;animation:s .7s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+  .hide{display:none}
+  .disc{color:var(--faint);font-size:12.5px;margin-top:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>NutriNex</h1>
+  <div class="sub">Somatic mutational signature, clonal evolution and resistance forecaster
+    &nbsp;·&nbsp; HackKumbh 2026 MED-03</div>
+</header>
+
+<main>
+  <div class="panel">
+    <h2>Upload a tumour mutation file</h2>
+    <div class="row">
+      <input type="file" id="file" accept=".maf,.vcf,.txt">
+      <button id="go" disabled>Analyse</button>
+      <button class="ghost" id="demo">Load the demo case</button>
+      <span id="status" class="muted"></span>
+    </div>
+    <p class="muted" style="margin:12px 0 0;font-size:13px">
+      Accepts <code>.maf</code> or <code>.vcf</code>. A <code>CONTEXT</code> column
+      gives full 96-channel resolution; without one the engine falls back to a
+      6-channel profile and says so.
+    </p>
+  </div>
+
+  <div id="out" class="hide">
+    <div class="panel">
+      <h2>Summary</h2>
+      <div class="kpi" id="kpi"></div>
+    </div>
+
+    <div class="panel">
+      <h2>What the engine found</h2>
+      <div id="findings"></div>
+    </div>
+
+    <div id="warnwrap" class="panel hide">
+      <h2>Warnings — what degraded, and why</h2>
+      <div class="warnbox"><ul id="warnings" style="margin:0;padding-left:18px"></ul></div>
+    </div>
+
+    <div class="panel">
+      <h2>Mutational signatures</h2>
+      <div id="sbsplot"></div>
+      <table style="margin-top:16px"><thead><tr>
+        <th>Signature</th><th class="num">Weight</th><th class="num">Mutations</th>
+        <th>Proposed aetiology</th><th class="num">Stability</th>
+      </tr></thead><tbody id="sigs"></tbody></table>
+    </div>
+
+    <div class="grid two">
+      <div class="panel">
+        <h2>Clonal evolution</h2>
+        <div id="tree"></div>
+        <table style="margin-top:14px"><thead><tr>
+          <th>Clone</th><th>Role</th><th class="num">CCF</th>
+          <th class="num">Mutations</th><th>Drivers</th>
+        </tr></thead><tbody id="clones"></tbody></table>
+      </div>
+      <div class="panel">
+        <h2>Projected response (model, not observation)</h2>
+        <div id="fish"></div>
+        <div id="rotation" style="margin-top:12px"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Pathway disruption</h2>
+      <table><thead><tr>
+        <th>Pathway</th><th class="num">z</th><th class="num">p</th>
+        <th class="num">Members hit</th><th>Implicated by propagation</th>
+      </tr></thead><tbody id="paths"></tbody></table>
+    </div>
+
+    <div class="panel">
+      <h2>Grounded therapy evidence</h2>
+      <div id="policy" class="muted" style="font-size:13px;margin-bottom:14px"></div>
+      <div id="therapies"></div>
+      <div id="unconfirmed"></div>
+    </div>
+
+    <p class="disc" id="disclaimer"></p>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c =>
+  ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = x => (x*100).toFixed(1) + "%";
+
+$("file").onchange = () => { $("go").disabled = !$("file").files.length; };
+$("go").onclick = () => send($("file").files[0]);
+$("demo").onclick = async () => {
+  setStatus("fetching the demo file", true);
+  try {
+    const r = await fetch("/demo/stage_unseen.maf");
+    if (!r.ok) throw new Error("demo file not served (HTTP " + r.status + ")");
+    send(new File([await r.blob()], "stage_unseen.maf"));
+  } catch (e) { setStatus("could not load the demo: " + e.message); }
+};
+
+function setStatus(msg, busy) {
+  $("status").innerHTML = (busy ? '<span class="spin"></span> ' : "") + esc(msg);
+}
+
+async function send(file) {
+  $("go").disabled = true;
+  setStatus("analysing " + file.name, true);
+  const fd = new FormData();
+  fd.append("file", file);
+  try {
+    const r = await fetch("/analyze", { method: "POST", body: fd });
+    const body = await r.json();
+    if (!r.ok) throw new Error(body.detail || ("HTTP " + r.status));
+    render(body);
+    setStatus("done in " + Math.round(body.timings_ms.total_ms) + " ms");
+  } catch (e) {
+    setStatus("");
+    $("out").classList.add("hide");
+    alert("Analysis failed:\n\n" + e.message);
+  } finally {
+    $("go").disabled = !$("file").files.length;
+  }
+}
+
+function render(d) {
+  $("out").classList.remove("hide");
+  const s = d.signatures, c = d.clonal_evolution, b = d.oncology_board;
+
+  $("kpi").innerHTML = [
+    ["Variants", d.input.n_variants.toLocaleString()],
+    ["Format", d.input.detected_format + " · " + s.resolution],
+    ["Reconstruction cosine", s.reconstruction_cosine_similarity.toFixed(4)],
+    ["Signatures", s.sbs.length],
+    ["Clones", c ? c.n_clones : "—"],
+    ["Tumour purity", c ? c.purity.toFixed(2) : "—"],
+    ["Ungrounded claims", b.n_ungrounded_claims],
+    ["Runtime", Math.round(d.timings_ms.total_ms) + " ms"],
+  ].map(([k,v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
+
+  $("findings").innerHTML = d.headline_findings.map(f => {
+    const cls = f.kind.includes("repair") ? "repair"
+              : f.kind.includes("branch") ? "branch"
+              : f.kind.startsWith("no_") ? "none" : "";
+    return `<div class="finding ${cls}"><b>${esc(f.headline)}</b>
+      <p>${esc(f.detail)}</p><div class="src">${esc(f.evidence)}</div></div>`;
+  }).join("") || '<div class="empty">No headline findings.</div>';
+
+  if (d.warnings.length) {
+    $("warnwrap").classList.remove("hide");
+    $("warnings").innerHTML = d.warnings.map(w => `<li>${esc(w)}</li>`).join("");
+  } else $("warnwrap").classList.add("hide");
+
+  $("sbsplot").innerHTML = s.profile_96 ? sbsPlot(s.profile_96) :
+    '<p class="empty">Raw 96-channel profile not included in this response.</p>';
+
+  $("sigs").innerHTML = s.sbs.map(x => `<tr>
+    <td><b>${esc(x.signature)}</b>
+      ${x.dna_repair_defect ? `<span class="tag repair">${esc(x.dna_repair_defect)}</span>` : ""}
+      ${x.treatment_exposure ? `<span class="tag treat">prior ${esc(x.treatment_exposure)}</span>` : ""}</td>
+    <td class="num">${pct(x.weight)}<div class="bar"><i style="width:${(x.weight*100).toFixed(1)}%"></i></div></td>
+    <td class="num">${Math.round(x.mutations_attributed).toLocaleString()}</td>
+    <td class="muted">${esc(x.proposed_etiology)}</td>
+    <td class="num">${x.bootstrap_stability === null ? "—" : x.bootstrap_stability.toFixed(2)}</td>
+  </tr>`).join("");
+
+  if (c) {
+    $("tree").innerHTML = treeSvg(c);
+    $("clones").innerHTML = c.clones.map(x => `<tr>
+      <td class="mono">${x.clone_id}</td>
+      <td><span class="tag ${x.role === "trunk" ? "good" : "warn"}">${esc(x.role)}</span></td>
+      <td class="num">${x.ccf.toFixed(3)}</td>
+      <td class="num">${x.n_mutations.toLocaleString()}</td>
+      <td class="mono muted">${esc((x.driver_genes || []).join(", ")) || "—"}</td>
+    </tr>`).join("");
+    $("fish").innerHTML = fishSvg(c.fishplot);
+  } else {
+    $("tree").innerHTML = '<p class="empty">No clonal reconstruction: this file carries no usable VAF.</p>';
+    $("clones").innerHTML = ""; $("fish").innerHTML = "";
+  }
+
+  const rot = d.therapy_rotation;
+  $("rotation").innerHTML = (rot && rot.available && rot.recommended_rotation)
+    ? `<div class="muted" style="font-size:13.5px">
+        <b style="color:var(--text)">Recommended rotation:</b>
+        ${esc(rot.recommended_rotation.schedule.join(" → "))}<br>
+        Resistance reached at cycle
+        ${rot.recommended_rotation.time_to_resistance_cycles ?? "never within the horizon"}.
+        <div style="margin-top:8px;font-size:12.5px;color:var(--faint)">
+          ${esc(rot.model ? rot.model.caveat : "")}</div></div>`
+    : `<p class="empty">${esc((rot && rot.reason) || "No rotation simulated.")}</p>`;
+
+  const ps = d.pathways.pathways;
+  $("paths").innerHTML = ps.map(p => `<tr>
+    <td>${esc(p.pathway)} ${p.p_value <= 0.05 ? '<span class="tag good">significant</span>' : ""}</td>
+    <td class="num">${p.z_score.toFixed(2)}</td>
+    <td class="num">${p.p_value.toFixed(3)}</td>
+    <td class="num">${p.mutated_genes_in_pathway}/${p.genes_in_pathway}</td>
+    <td class="mono muted">${esc((p.implicated_by_propagation || []).slice(0,5).join(", ")) || "—"}</td>
+  </tr>`).join("");
+
+  $("policy").textContent = b.grounding_policy + " " + (b.corroboration_policy || "");
+
+  const groups = (b.supported_therapies || []).concat(b.therapies_with_resistance_evidence || []);
+  $("therapies").innerHTML = groups.length ? groups.map(g => {
+    const res = g.direction === "resistance";
+    return `<div class="ev">
+      <div class="hd">
+        <span class="drug">${esc(g.drug)}</span>
+        <span>
+          <span class="tag ${res ? "bad" : "good"}">${res ? "resistance" : "sensitivity"}</span>
+          <span class="tag warn">level ${esc(g.best_evidence_level)}</span>
+          ${g.signature_corroborated ? '<span class="tag repair">signature-corroborated</span>' : ""}
+        </span>
+      </div>
+      <div class="muted" style="font-size:13.5px">
+        ${g.n_supporting_biomarkers} supporting biomarker${g.n_supporting_biomarkers === 1 ? "" : "s"}:
+        ${esc(g.biomarkers.map(x => x.biomarker.gene_or_signature + " " + x.biomarker.alteration).join("; "))}
+      </div>
+      ${g.biomarkers.map(x => `<div class="cite">
+        ${esc(x.citation.reference)}
+        ${x.citation.pmid ? ` <a href="${esc(x.citation.url)}" target="_blank" rel="noopener">PMID ${esc(x.citation.pmid)}</a>`
+          : x.citation.doi ? ` <a href="https://doi.org/${esc(x.citation.doi)}" target="_blank" rel="noopener">doi:${esc(x.citation.doi)}</a>` : ""}
+        <span class="mono" style="color:var(--faint)"> [${esc(x.evidence_id)}]</span>
+      </div>`).join("")}
+    </div>`;
+  }).join("") : `<div class="warnbox">${esc(b.no_evidence_notice || "No therapy evidence matched this tumour.")}</div>`;
+
+  const un = b.unconfirmed_gene_level_findings || [];
+  $("unconfirmed").innerHTML = un.length ? `
+    <h2 style="margin-top:22px">Grounded, but not recommended</h2>
+    <p class="muted" style="font-size:13px;margin-top:-6px">
+      These rows matched on a gene call alone. The mutational signature profile
+      does not support the pathway actually having failed, so they are shown
+      rather than recommended.</p>
+    ${un.map(u => `<div class="ev" style="opacity:.78">
+      <div class="hd"><span class="drug" style="font-size:14px">${esc(u.drug)}</span>
+        <span class="tag warn">not corroborated</span></div>
+      <div class="muted" style="font-size:13px">
+        ${esc(u.biomarker.gene_or_signature)} ${esc(u.biomarker.alteration)} —
+        ${esc(u.signature_corroboration_detail)}</div>
+    </div>`).join("")}` : "";
+
+  $("disclaimer").textContent = b.disclaimer;
+  $("out").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- inline SVG, no library ---------- */
+
+const SUBS = ["C>A","C>G","C>T","T>A","T>C","T>G"];
+const SUBCOL = ["#30c5f0","#1b1f26","#e5484d","#c8cdd4","#8ec63f","#f2a0bd"];
+
+function sbsPlot(profile) {
+  // Canonical COSMIC channel order, so the plot is comparable to any paper figure.
+  const bases = ["A","C","G","T"], chans = [];
+  for (const s of SUBS) for (const a of bases) for (const b of bases)
+    chans.push(`${a}[${s}]${b}`);
+  const vals = chans.map(ch => profile[ch] || 0);
+  const max = Math.max(1, ...vals);
+  const W = 1120, H = 210, PAD = 38, bw = (W - PAD) / chans.length;
+  let bars = "", head = "";
+  vals.forEach((v, i) => {
+    const h = (v / max) * (H - 54);
+    bars += `<rect x="${(PAD + i*bw).toFixed(2)}" y="${(H - 24 - h).toFixed(2)}"
+      width="${(bw*0.82).toFixed(2)}" height="${h.toFixed(2)}"
+      fill="${SUBCOL[Math.floor(i/16)]}"><title>${chans[i]}: ${v}</title></rect>`;
+  });
+  SUBS.forEach((s, k) => {
+    const x = PAD + k*16*bw;
+    head += `<rect x="${x.toFixed(2)}" y="2" width="${(16*bw - 3).toFixed(2)}" height="15"
+        fill="${SUBCOL[k]}" rx="2"/>
+      <text x="${(x + 8*bw).toFixed(2)}" y="13.5" fill="#06121f" font-size="11"
+        font-weight="700" text-anchor="middle">${s}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
+      aria-label="96-channel trinucleotide mutation profile">
+    ${head}
+    <text x="4" y="${H - 24}" fill="#8b97a8" font-size="10">0</text>
+    <text x="4" y="34" fill="#8b97a8" font-size="10">${max}</text>
+    ${bars}
+    <text x="${W/2}" y="${H - 6}" fill="#5d6878" font-size="11" text-anchor="middle"
+      >96 trinucleotide channels, mutation counts</text>
+  </svg>`;
+}
+
+function treeSvg(c) {
+  const byId = {}; c.clones.forEach(x => byId[x.clone_id] = x);
+  const kids = {}; (c.tree_edges || []).forEach(e => {
+    (kids[e.parent === null ? "root" : e.parent] ||= []).push(e.child);
+  });
+  const W = 460, rowH = 62;
+  let y = 24, out = "", pos = {};
+  const walk = (id, depth) => {
+    const n = byId[id]; if (!n) return;
+    const x = 26 + depth * 96;
+    pos[id] = [x, y];
+    const r = 9 + n.ccf * 15;
+    out += `<circle cx="${x}" cy="${y}" r="${r.toFixed(1)}"
+        fill="${n.role === "trunk" ? "#3fb950" : "#d29922"}" fill-opacity=".85"/>
+      <text x="${x + r + 9}" y="${y - 2}" fill="#e6edf3" font-size="12.5"
+        font-weight="600">clone ${id} · CCF ${n.ccf.toFixed(3)}</text>
+      <text x="${x + r + 9}" y="${y + 13}" fill="#8b97a8" font-size="11.5"
+        >${n.role}, ${n.n_mutations.toLocaleString()} mutations</text>`;
+    y += rowH;
+    (kids[id] || []).forEach(k => walk(k, depth + 1));
+  };
+  (kids["root"] || c.clones.map(x => x.clone_id).slice(0,1)).forEach(r => walk(r, 0));
+  let lines = "";
+  (c.tree_edges || []).forEach(e => {
+    if (e.parent === null || !pos[e.parent] || !pos[e.child]) return;
+    const [x1,y1] = pos[e.parent], [x2,y2] = pos[e.child];
+    lines += `<path d="M${x1} ${y1} C ${x1} ${(y1+y2)/2}, ${x2} ${(y1+y2)/2}, ${x2} ${y2}"
+      stroke="#263040" stroke-width="2" fill="none"/>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${Math.max(y, 90)}" width="100%" role="img"
+    aria-label="clonal phylogeny">${lines}${out}</svg>`;
+}
+
+function fishSvg(fp) {
+  if (!fp || !fp.series || !fp.series.length) return "";
+  const W = 460, H = 190, L = 44, R = 14, T = 16, B = 34;
+  const n = fp.timepoints.length;
+  const x = i => L + (i / Math.max(n - 1, 1)) * (W - L - R);
+  const y = v => T + (1 - v) * (H - T - B);
+  const cols = ["#3fb950","#d29922","#f85149","#58a6ff","#bc8cff","#ff9e64"];
+  let out = "", legend = "";
+  fp.series.forEach((s, k) => {
+    const pts = s.fractions.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    const col = cols[k % cols.length];
+    out += `<polyline points="${pts}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
+    s.fractions.forEach((v, i) => {
+      out += `<circle cx="${x(i).toFixed(1)}" cy="${y(v).toFixed(1)}" r="3.5" fill="${col}">
+        <title>clone ${s.clone_id} at ${fp.timepoints[i]}: CCF ${v}</title></circle>`;
+    });
+    legend += `<rect x="${L + k*74}" y="${H - 13}" width="9" height="9" fill="${col}" rx="2"/>
+      <text x="${L + k*74 + 14}" y="${H - 5}" fill="#8b97a8" font-size="10.5"
+        >clone ${s.clone_id}</text>`;
+  });
+  let axis = "";
+  [0, 0.5, 1].forEach(v => {
+    axis += `<line x1="${L}" y1="${y(v)}" x2="${W-R}" y2="${y(v)}" stroke="#1d2430"/>
+      <text x="${L-7}" y="${y(v)+3.5}" fill="#8b97a8" font-size="10"
+        text-anchor="end">${v}</text>`;
+  });
+  fp.timepoints.forEach((t, i) => {
+    axis += `<text x="${x(i)}" y="${H - 20}" fill="#5d6878" font-size="10.5"
+      text-anchor="${i === 0 ? "start" : i === n-1 ? "end" : "middle"}"
+      >${esc(t.replace(/_/g, " "))}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
+    aria-label="projected clone fractions">${axis}${out}${legend}</svg>`;
+}
+</script>
+</body>
+</html>

@@ -13,9 +13,9 @@ import os
 
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
-from app.config import SEED
+from app.config import REPO_ROOT, SEED
 from app.evidence.lookup import load_evidence
 from app.ingest.parse import IngestError
 from app.pipeline import VERSION, AnalysisOptions, analyze
@@ -50,19 +50,57 @@ app.add_middleware(
 )
 
 
+STATIC_DIR = REPO_ROOT / "app" / "static"
+DEMO_DIR = REPO_ROOT / "demo"
+
+
 @app.get("/")
-def root() -> dict:
+def root():
+    """Serve the built-in board. The React frontend replaces this; until then
+    there is still something a judge can click."""
+    index = STATIC_DIR / "dashboard.html"
+    if index.exists():
+        return FileResponse(index, media_type="text/html")
+    return RedirectResponse("/api")
+
+
+@app.get("/api")
+def api_index() -> dict:
     return {
         "service": "NutriNex",
         "version": VERSION,
         "track": "HackKumbh 2026 MED-03",
         "endpoints": {
             "POST /analyze": "upload a .maf or .vcf, get the full analysis",
+            "GET /": "the built-in oncology decision board",
             "GET /health": "liveness and reference-data check",
             "GET /reference": "what reference data is bundled",
             "GET /evidence": "browse the therapy evidence table",
+            "GET /demo/{name}": "the bundled demo fixtures",
+            "GET /docs": "interactive OpenAPI docs",
         },
     }
+
+
+@app.get("/demo/{name}")
+def demo_file(name: str):
+    """Serve a bundled demo fixture, so the board's demo button works offline."""
+    # Resolve and confine to the demo directory: never serve an arbitrary path.
+    candidate = (DEMO_DIR / name).resolve()
+    if DEMO_DIR.resolve() not in candidate.parents or not candidate.is_file():
+        raise HTTPException(status_code=404, detail=f"No demo fixture named {name!r}.")
+    if candidate.suffix not in (".maf", ".vcf", ".json"):
+        raise HTTPException(status_code=404, detail="Not a demo fixture.")
+    return FileResponse(candidate, media_type="text/plain")
+
+
+@app.get("/demo")
+def demo_index() -> dict:
+    import json as _json
+    manifest = DEMO_DIR / "MANIFEST.json"
+    if manifest.exists():
+        return _json.loads(manifest.read_text(encoding="utf-8"))
+    return {"fixtures": [{"file": p.name} for p in sorted(DEMO_DIR.glob("*.maf"))]}
 
 
 @app.get("/health")

@@ -26,6 +26,12 @@ To analyse one file:
 python run_eval.py --input demo/stage_unseen.maf
 ```
 
+To open the built-in oncology board:
+
+```bash
+uvicorn app.main:app --port 8000     # then open http://localhost:8000
+```
+
 To start the API:
 
 ```bash
@@ -56,9 +62,23 @@ Full numbers, split hygiene, ablation and failure analysis: [`EVAL_REPORT.md`](E
 POST /analyze     multipart file upload (.maf / .vcf)  ->  one JSON object
 ```
 
-The frontend needs nothing else. Also available: `GET /health` (liveness and a
+The frontend needs nothing else. Full contract for the React team:
+[`docs/FRONTEND_API.md`](docs/FRONTEND_API.md).
+
+Also available: `GET /` (the built-in board), `GET /health` (liveness and a
 reference-data check), `GET /reference` (what is bundled), `GET /evidence`
-(browse the therapy evidence table).
+(browse the therapy evidence table), `GET /demo/{name}` (the bundled fixtures),
+`GET /docs` (interactive OpenAPI docs).
+
+### The built-in board
+
+`app/static/dashboard.html` is served at `/`. It is a complete working UI —
+96-bar signature plot, clone tree, fishplot, pathway table and cited therapy
+cards — in one self-contained file with **no CDN, no build step and no external
+font**, because stage day runs offline and a page that fetches a charting
+library from the internet shows nothing. The React/Next app on Vercel replaces
+it; until then there is something a judge can click. A test runs its rendering
+code against a real API response so it cannot silently drift from the contract.
 
 ```bash
 curl -X POST http://localhost:8000/analyze -F "file=@demo/stage_unseen.maf"
@@ -250,7 +270,9 @@ scripts/
   score_stage.py         gate 3 and 4, grades the real pipeline blind
   ablation.py            which feature block drives the lift
   build_reference_tables.py
-tests/                   22 tests
+app/static/            the self-contained built-in board
+docs/FRONTEND_API.md   the contract for the React team
+tests/                 35 tests
 run_eval.py              the one reproducibility command
 EVAL_REPORT.md
 ```

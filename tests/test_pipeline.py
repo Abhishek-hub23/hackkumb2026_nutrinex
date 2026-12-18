@@ -364,3 +364,31 @@ def test_analysis_never_500s_on_degenerate_input():
                                                         pathway_permutations=10))
         assert "signatures" in result
         assert result["oncology_board"]["n_ungrounded_claims"] == 0
+
+
+# ------------------------------------------------------------ static + demo
+
+def test_dashboard_and_demo_endpoints():
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+
+    r = client.get("/")
+    assert r.status_code == 200
+    assert "NutriNex" in r.text
+    # The board must not depend on anything fetched over the network: stage
+    # day is offline.
+    for bad in ("http://", "https://cdn", "cdnjs", "unpkg", "jsdelivr",
+                "googleapis", "<script src"):
+        assert bad not in r.text.replace('href="https://pubmed', ""), bad
+
+    assert client.get("/api").json()["version"]
+    assert "fixtures" in client.get("/demo").json()
+
+    d = client.get("/demo/stage_unseen.maf")
+    assert d.status_code == 200 and "Hugo_Symbol" in d.text
+
+    # Path traversal and non-fixture types must be refused.
+    for bad in ("../app/config.py", "..%2Fapp%2Fconfig.py", "MANIFEST.md"):
+        assert client.get(f"/demo/{bad}").status_code in (404, 400)
