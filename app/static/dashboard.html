@@ -61,6 +61,24 @@
   .finding.notreportable{border-color:#b3261e;background:#2a1412}
   .finding.notreportable b{color:#ff8a80}
   .finding.advisory{opacity:.72}
+  /* The input verdict. It sits above everything, because a number shown
+     without it reads as a result whatever the small print says. */
+  #verdict{border-radius:10px;padding:16px 18px;margin:0 0 18px;border:2px solid}
+  #verdict .vtitle{font-size:15px;font-weight:700;letter-spacing:.3px;
+    text-transform:uppercase;margin:0 0 6px}
+  #verdict p{margin:0;font-size:14px;line-height:1.5}
+  #verdict.ok{border-color:#1f7a3f;background:#0f2417;color:#b7f0c9}
+  #verdict.degraded{border-color:#b3801e;background:#2a2112;color:#ffd98a}
+  #verdict.rejected{border-color:#b3261e;background:#2a1412;color:#ff9c91}
+  #checks{list-style:none;margin:12px 0 0;padding:0;font-size:13px}
+  #checks li{display:flex;gap:10px;padding:4px 0;align-items:flex-start}
+  #checks .mark{flex:0 0 auto;font-weight:700;width:16px;text-align:center}
+  #checks .pass .mark{color:#4caf7d} #checks .warn .mark{color:#e0a92b}
+  #checks .fail .mark{color:#ff6b5e}
+  #checks .clabel{flex:0 0 240px;color:#cfd6e4}
+  #checks .cdetail{color:#9aa4b8}
+  .stale{opacity:.45;filter:grayscale(.7)}
+  .samplebtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .finding b{display:block;margin-bottom:3px;font-size:14.5px}
   .finding p{margin:0;color:var(--dim);font-size:13.5px}
   .finding .src{color:var(--faint);font-size:12px;margin-top:5px}
@@ -107,6 +125,7 @@
       <button class="ghost" id="demo">Load the demo case</button>
       <span id="status" class="muted"></span>
     </div>
+    <div class="samplebtns" id="samplebtns"></div>
     <p class="muted" style="margin:12px 0 0;font-size:13px">
       Accepts <code>.maf</code> or <code>.vcf</code>. A <code>CONTEXT</code> column
       gives full 96-channel resolution; without one the engine falls back to a
@@ -115,6 +134,8 @@
   </div>
 
   <div id="out" class="hide">
+    <div id="verdict"></div>
+
     <div class="panel">
       <h2>Summary</h2>
       <div class="kpi" id="kpi"></div>
@@ -191,6 +212,34 @@ $("demo").onclick = async () => {
   } catch (e) { setStatus("could not load the demo: " + e.message); }
 };
 
+// The bundled real tumours. Offering them as one-click buttons means the
+// service can be judged on genuine data without anyone hunting for a file,
+// and each button says which aetiology its tumour is known for.
+(async function loadSamples() {
+  try {
+    const r = await fetch("/samples");
+    if (!r.ok) return;
+    const data = await r.json();
+    const wrap = $("samplebtns");
+    wrap.innerHTML = (data.samples || []).map(s =>
+      `<button class="ghost" data-sample="${esc(s.id)}"
+        title="${esc(s.title)} \u2014 ${esc(s.sample_barcode)} \u2014 expects ${
+          esc((s.expected_signatures || []).join(", "))}"
+        >${esc(s.expected_etiology)}</button>`).join("");
+    wrap.querySelectorAll("button").forEach(btn => {
+      btn.onclick = async () => {
+        const id = btn.dataset.sample;
+        setStatus("fetching " + id, true);
+        try {
+          const f = await fetch("/samples/" + encodeURIComponent(id) + "?download=true");
+          if (!f.ok) throw new Error("HTTP " + f.status);
+          send(new File([await f.blob()], id + ".maf"));
+        } catch (e) { setStatus("could not load " + id + ": " + e.message); }
+      };
+    });
+  } catch (e) { /* samples are optional; the upload path still works */ }
+})();
+
 function setStatus(msg, busy) {
   $("status").innerHTML = (busy ? '<span class="spin"></span> ' : "") + esc(msg);
 }
@@ -203,7 +252,21 @@ async function send(file) {
   try {
     const r = await fetch("/analyze", { method: "POST", body: fd });
     const body = await r.json();
-    if (!r.ok) throw new Error(body.detail || ("HTTP " + r.status));
+    if (!r.ok) {
+      // A rejection is a result, not a crash. The server sends the same
+      // verdict shape for a file it could not read, so it renders through
+      // the same path instead of a browser alert.
+      const d = body && body.detail;
+      if (d && typeof d === "object" && d.status) {
+        $("out").classList.remove("hide");
+        document.querySelectorAll("#out .panel").forEach(p => p.classList.add("hide"));
+        renderVerdict(d);
+        setStatus("file rejected");
+        return;
+      }
+      throw new Error((typeof d === "string" ? d : null) || ("HTTP " + r.status));
+    }
+    document.querySelectorAll("#out .panel").forEach(p => p.classList.remove("hide"));
     render(body);
     setStatus("done in " + Math.round(body.timings_ms.total_ms) + " ms");
   } catch (e) {
@@ -215,14 +278,45 @@ async function send(file) {
   }
 }
 
+function renderVerdict(q) {
+  // Read before anything else on the page. A rejected file must not be able
+  // to put a cosine similarity in front of someone as though it were a
+  // finding, so the verdict is rendered first and the panels behind it are
+  // greyed out when it says the input is not usable.
+  const box = $("verdict");
+  if (!q) { box.className = ""; box.innerHTML = ""; return; }
+  const title = q.status === "ok" ? "File accepted"
+              : q.status === "degraded" ? "Partial result only"
+              : "File rejected";
+  const checks = (q.checks || []).map(c => {
+    const mark = c.status === "pass" ? "\u2713" : c.status === "warn" ? "!" : "\u2717";
+    return `<li class="${esc(c.status)}"><span class="mark">${mark}</span>` +
+           `<span class="clabel">${esc(c.label)}</span>` +
+           `<span class="cdetail">${esc(c.detail)}</span></li>`;
+  }).join("");
+  box.className = esc(q.status);
+  box.innerHTML = `<p class="vtitle">${esc(title)}</p><p>${esc(q.verdict)}</p>` +
+                  (checks ? `<ul id="checks">${checks}</ul>` : "");
+}
+
 function render(d) {
   $("out").classList.remove("hide");
   const s = d.signatures, c = d.clonal_evolution, b = d.oncology_board;
+  const q = d.input_quality || null;
+  renderVerdict(q);
+
+  // Grey out every result panel when the input was rejected, and label the
+  // signature numbers as diagnostics whenever they are not reportable.
+  const rejected = q && q.status === "rejected";
+  document.querySelectorAll("#out .panel").forEach(p =>
+    p.classList.toggle("stale", !!rejected));
 
   $("kpi").innerHTML = [
     ["Variants", d.input.n_variants.toLocaleString()],
     ["Format", d.input.detected_format + " · " + s.resolution],
-    ["Reconstruction cosine", s.reconstruction_cosine_similarity.toFixed(4)],
+    [s.reportable === false ? "Reconstruction cosine (diagnostic only)"
+                            : "Reconstruction cosine",
+     s.reconstruction_cosine_similarity.toFixed(4)],
     ["Signatures", s.sbs.length],
     ["Clones", c ? c.n_clones : "—"],
     ["Tumour purity", c ? c.purity.toFixed(2) : "—"],
@@ -233,7 +327,8 @@ function render(d) {
   $("findings").innerHTML = d.headline_findings.map(f => {
     // A withheld read-out must be the loudest thing on the page, and the
     // findings behind it must look advisory rather than reportable.
-    const cls = f.kind === "not_reportable" ? "notreportable"
+    const cls = (f.kind === "not_reportable" || f.kind === "input_rejected")
+              ? "notreportable"
               : f.advisory_only ? "advisory"
               : f.kind.includes("repair") ? "repair"
               : f.kind.includes("branch") ? "branch"
