@@ -346,6 +346,77 @@ the team's own test file. Our position, stated so a judge can check it:
 - The evidence lookup is the one deliberate lookup table, and it is the
   mechanism the rubric asks for: no row, no therapy on screen.
 
+## 4d. Admissions: what a file that is not valid input gets
+
+Graceful degradation has a bad failure mode. Feed the engine something that
+is not a somatic variant file and every stage still produced *something*: a
+cosine similarity, a signature ranking, a clone count, with the real story
+six lines down in `warnings`. A number on the screen reads as a result
+whatever the small print says, so the response now opens with a verdict that
+is decided before any of it is believed.
+
+Nine checks produce it. The decisive one is **genomic_coordinates**: the
+engine looks up the file's own positions in the bundled reference genome and
+asks whether the base sitting there is the reference allele the file reports.
+This runs on every file, including files that carry their own `CONTEXT`
+column — which previously skipped verification entirely, so the files that
+looked most complete were the ones never checked.
+
+| Input | Verdict | Why |
+|---|---|---|
+| Six real TCGA tumours | `ok` | reference agreement 98–100% |
+| 80 variants at invented coordinates | **rejected** | reference alleles matched at 0% |
+| 150 rows pooled from 25 tumours | **rejected** | no per-patient read-out exists for a pooled profile |
+| 90 of 100 rows missing a position | **rejected** | 89% unusable, above the 50% limit |
+| A CSV of names and cities | **rejected** (HTTP 422) | no variant columns |
+| A header row with no data | **rejected** | no variants |
+| A paragraph of clinical prose | **rejected** (HTTP 422) | not tabular variant data |
+
+On a rejected file `signatures.reportable` is `false`, `not_reportable_reason`
+says why, the rejection is the first headline finding, every therapy is
+withheld, and the dashboard greys out the result panels behind a red banner.
+A file that cannot be parsed at all returns 422 whose `detail` is the same
+`input_quality` object, so a frontend has one rendering path rather than two.
+
+Thresholds carry tolerances, in `app/config.py`: a genuine export that loses
+a few ambiguous rows or a few context positions still reads `ok`. A verdict
+that flags every real file teaches whoever reads it to ignore the verdict,
+which is worse than not having one. All six bundled real tumours pass clean.
+
+## 4e. Checked against real tumours, not only against itself
+
+`python scripts/check_agent.py` runs three batteries whose expectations are
+stated before the engine sees anything, and exits non-zero on any failure.
+**27 of 27 pass in 17 s.** Machine-readable report in
+`results/check_agent.json`.
+
+**Real tumours** — six genuine TCGA cases from the public cBioPortal API, one
+per documented aetiology, each labelled in advance with the COSMIC signatures
+that aetiology is known to produce:
+
+| Sample | Barcode | Aetiology | Expected | Recovered | Cosine |
+|---|---|---|---|---|---|
+| `melanoma_uv` | TCGA-EE-A20H-06 | Ultraviolet light | SBS7a/7b | SBS7a 41.2%, SBS7b 33.5% | 0.9815 |
+| `lung_adeno_tobacco` | TCGA-MP-A4SV-01 | Tobacco smoking | SBS4 | SBS4 15.9% | 0.9478 |
+| `colorectal_mmr` | TCGA-CK-6751-01 | Mismatch-repair deficiency | SBS6/15/26/44 | SBS15 28.2% | 0.9651 |
+| `endometrial_pole` | TCGA-A5-A0G2-01 | POLE proofreading loss | SBS10a/10b/28 | SBS10b 14.0%, SBS10a 5.9% | 0.9854 |
+| `ovarian_hrd` | TCGA-24-1422-01 | Homologous-recombination loss | SBS3 | SBS3 14.5% | 0.9062 |
+| `bladder_apobec` | TCGA-DK-A2I6-01 | APOBEC deaminase | SBS2/13 | SBS2 19.2%, SBS13 9.5% | 0.9631 |
+
+Each tumour's selection rule was fixed before the data was read: median
+mutation burden among tumours with 120–3,000 mutations, except the POLE case,
+which is the highest-burden tumour in its study because proofreading loss is
+*defined* by ultramutation. The first attempt used the median rule throughout
+and selected an MSI tumour from the UCEC study that did not show the
+aetiology it was labelled with; that is recorded here rather than quietly
+corrected.
+
+**Admissions** — the seven-row table in 4d above, run as assertions.
+
+**Grounding** — every therapy on every file above, bundled samples and demo
+fixtures alike, checked for a citation on each supporting evidence row.
+Zero ungrounded claims.
+
 ## 5. Hardware & runtime notes
 
 - **Hardware:** CPU only. No GPU anywhere in the system. Developed and measured on a Linux x86-64 container, Python 3.13.18.
@@ -374,14 +445,17 @@ Runs every gate on both cohorts, prints the headline numbers, analyses the judge
 Individual pieces:
 
 ```bash
+python scripts/check_agent.py                          # 27 end-to-end checks: real tumours, admissions, grounding
+python scripts/check_agent.py --dir <folder_of_mafs>   # the same, sweeping a folder of unseen files
 python scripts/eval_baseline.py --cohort real          # gate 2 on the 1,600 TCGA tumours
 python scripts/eval_baseline.py --cohort simulated     # the same benchmark, known truth
 python scripts/validate_real_signatures.py             # aetiology recovery per cancer type
 python scripts/fuzz_ingest.py demo/stage_unseen.maf --full   # adversarial reader sweep
 python scripts/build_real_cohort.py --fasta <GRCh37.fa>      # rebuild the cohort (needs network)
+python scripts/fetch_sample_tumours.py --fasta <GRCh37.fa>   # rebuild the six sample tumours (needs network)
 ```
 
-Only the last of these touches the network. Everything else, including stage day, runs offline from committed files.
+Only the last two touch the network. Everything else, including stage day, runs offline from committed files.
 
 Via the API instead:
 

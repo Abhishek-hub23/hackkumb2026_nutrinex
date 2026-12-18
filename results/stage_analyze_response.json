@@ -1,6 +1,86 @@
 {
   "nutrinex_version": "1.0.0",
   "seed": 42,
+  "input_quality": {
+    "status": "ok",
+    "verdict": "The file passed every input check. The full read-out below stands on its own.",
+    "signatures_reportable": true,
+    "n_failed": 0,
+    "n_warnings": 0,
+    "blocking_reasons": [],
+    "checks": [
+      {
+        "check": "variants_parsed",
+        "label": "Variants read from the file",
+        "status": "pass",
+        "detail": "2400 variants read.",
+        "value": 2400
+      },
+      {
+        "check": "row_integrity",
+        "label": "Rows that parsed cleanly",
+        "status": "pass",
+        "detail": "All 2400 rows parsed.",
+        "value": 0.0
+      },
+      {
+        "check": "genomic_coordinates",
+        "label": "Positions match a human reference build",
+        "status": "pass",
+        "detail": "Reference alleles agree with GRCh37 at 100% of 297 checked positions.",
+        "value": 1.0
+      },
+      {
+        "check": "single_tumour",
+        "label": "One tumour per file",
+        "status": "pass",
+        "detail": "A single tumour sample.",
+        "value": 1
+      },
+      {
+        "check": "substitutions",
+        "label": "Substitutions available to profile",
+        "status": "pass",
+        "detail": "2400 substitutions.",
+        "value": 2400
+      },
+      {
+        "check": "trinucleotide_context",
+        "label": "Trinucleotide context",
+        "status": "pass",
+        "detail": "Full 96-channel context for 2400 of 2400 substitutions.",
+        "value": 2400
+      },
+      {
+        "check": "signature_identifiability",
+        "label": "Mutations classified",
+        "status": "pass",
+        "detail": "2400 classified mutations.",
+        "value": 2400
+      },
+      {
+        "check": "catalogue_fit",
+        "label": "COSMIC catalogue explains the profile",
+        "status": "pass",
+        "detail": "Reconstruction cosine 0.992.",
+        "value": 0.9916
+      },
+      {
+        "check": "allele_fractions",
+        "label": "Variant allele fractions",
+        "status": "pass",
+        "detail": "2400 variants carry a usable VAF.",
+        "value": 2400
+      }
+    ],
+    "thresholds": {
+      "min_variants": 5,
+      "max_unusable_row_fraction": 0.5,
+      "min_reference_agreement": 0.8,
+      "min_mutations_for_signature_readout": 30,
+      "min_reconstruction_cosine": 0.8
+    }
+  },
   "input": {
     "filename": "stage_unseen.maf",
     "detected_format": "MAF",
@@ -40,6 +120,8 @@
     }
   ],
   "signatures": {
+    "reportable": true,
+    "not_reportable_reason": null,
     "resolution": "SBS96",
     "reference_catalogue": "COSMIC_v3.4_SBS_GRCh37",
     "candidate_signatures": 67,
@@ -1306,13 +1388,13 @@
   },
   "warnings": [],
   "timings_ms": {
-    "ingest_ms": 27.1,
-    "signatures_ms": 186.9,
-    "clonal_ms": 750.4,
-    "pathways_ms": 141.2,
+    "ingest_ms": 321.8,
+    "signatures_ms": 213.5,
+    "clonal_ms": 741.0,
+    "pathways_ms": 133.2,
     "evidence_ms": 0.9,
     "therapy_ms": 0.2,
-    "total_ms": 1106.7
+    "total_ms": 1410.6
   },
   "reproducibility": {
     "seed": 42,
