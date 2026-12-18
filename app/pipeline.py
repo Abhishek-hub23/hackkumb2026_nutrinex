@@ -168,6 +168,38 @@ def analyze(
     # ---- 7. headline findings ---------------------------------------
     findings = _headline_findings(fit, recon, pathways, matches)
 
+    # ---- 8. confidence gate -----------------------------------------
+    #
+    # Two inputs produce an answer that LOOKS confident and is not:
+    #
+    #   * a whole-cohort file, where hundreds of tumours have been pooled into
+    #     one profile. Every number is a cohort average and belongs to no
+    #     patient.
+    #   * a profile with too few mutations to identify, where the top
+    #     signature is whichever one happens to fit the noise.
+    #
+    # In both cases the right behaviour is to keep the numbers visible for
+    # inspection but withhold the clinical read-out, because an unsafe
+    # recommendation is worse than no recommendation.
+    gate = _confidence_gate(vs, profile, fit)
+    if gate is not None:
+        board = {
+            **board,
+            "supported_therapies": [],
+            "therapies_with_resistance_evidence": [],
+            "withheld": True,
+            "withheld_reason": gate["reason"],
+            "withheld_therapy_count": gate_count(board),
+            "no_evidence_notice": gate["reason"],
+        }
+        rotation = {"available": False, "reason": gate["reason"]}
+        findings = [{
+            "kind": "not_reportable",
+            "headline": gate["headline"],
+            "detail": gate["reason"],
+        }] + [dict(f, advisory_only=True) for f in findings]
+        warnings.insert(0, gate["reason"])
+
     return {
         "nutrinex_version": VERSION,
         "seed": opt.seed,
@@ -221,6 +253,61 @@ def analyze(
     }
 
 
+def gate_count(board: dict) -> int:
+    """How many therapy entries the confidence gate took off the board."""
+    return (len(board.get("supported_therapies") or [])
+            + len(board.get("therapies_with_resistance_evidence") or []))
+
+
+# Below this many classified mutations the top signature is not identifiable.
+MIN_MUTATIONS_FOR_CLINICAL_READOUT = 30
+# Below this reconstruction cosine the COSMIC catalogue does not explain the
+# profile, so no weight in it should drive a therapy decision.
+MIN_COSINE_FOR_CLINICAL_READOUT = 0.80
+# Minimum signature weight before a finding is put on the front page.
+MIN_WEIGHT_FOR_HEADLINE = 0.10
+
+
+def _confidence_gate(vs, profile, fit) -> dict | None:
+    """Decide whether this input may carry a clinical read-out at all."""
+    if len(vs.sample_ids) > 1:
+        return {
+            "headline": f"Not reportable: {len(vs.sample_ids)} tumours in one file",
+            "reason": (
+                f"This file contains {len(vs.sample_ids)} different tumour samples, "
+                "so every mutation has been pooled into a single profile. "
+                "Signature weights, the clone tree and any therapy match would be "
+                "a cohort average belonging to no individual patient, so the "
+                "clinical read-out has been withheld. Split the file by "
+                "Tumor_Sample_Barcode and upload one sample at a time."
+            ),
+        }
+    total = int(getattr(profile, "total", 0) or 0)
+    if total < MIN_MUTATIONS_FOR_CLINICAL_READOUT:
+        return {
+            "headline": f"Not reportable: only {total} usable mutations",
+            "reason": (
+                f"Only {total} mutations could be classified, below the "
+                f"{MIN_MUTATIONS_FOR_CLINICAL_READOUT} needed to tell one "
+                "signature from another. The weights below are shown for "
+                "inspection only and the clinical read-out has been withheld."
+            ),
+        }
+    cosine = float(getattr(fit, "reconstruction_cosine", 0.0) or 0.0)
+    if cosine < MIN_COSINE_FOR_CLINICAL_READOUT:
+        return {
+            "headline": f"Not reportable: profile poorly explained (cosine {cosine:.2f})",
+            "reason": (
+                f"The fitted signatures reconstruct this profile with cosine "
+                f"{cosine:.3f}, below the {MIN_COSINE_FOR_CLINICAL_READOUT:.2f} "
+                "threshold. The mutation pattern is not well described by the "
+                "COSMIC catalogue, which usually means too few mutations or a "
+                "sequencing artefact, so the clinical read-out has been withheld."
+            ),
+        }
+    return None
+
+
 def _evidence_gene_set() -> set[str]:
     from app.evidence.lookup import load_evidence
     return {r["gene"].upper() for r in load_evidence()}
@@ -231,9 +318,14 @@ def _headline_findings(fit, recon, pathways, matches) -> list[dict]:
     out: list[dict] = []
     etio = _signature_etiology()
 
+    # A signature holding a few per cent of the burden is within the noise of
+    # the fit. Announcing "mismatch repair deficiency" off a 5% weight is the
+    # kind of confident-but-wrong headline this pipeline must not produce, so
+    # a finding has to clear a floor before it reaches the front page.
     repair = [
         (s, w) for s, w in sorted(fit.weights.items(), key=lambda kv: -kv[1])
         if etio.get(s, {}).get("dna_repair_defect")
+        and w >= MIN_WEIGHT_FOR_HEADLINE
     ]
     if repair:
         s, w = repair[0]
@@ -254,6 +346,7 @@ def _headline_findings(fit, recon, pathways, matches) -> list[dict]:
     treatment = [
         (s, w) for s, w in sorted(fit.weights.items(), key=lambda kv: -kv[1])
         if etio.get(s, {}).get("treatment_exposure")
+        and w >= MIN_WEIGHT_FOR_HEADLINE
     ]
     if treatment:
         s, w = treatment[0]
