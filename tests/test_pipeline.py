@@ -270,3 +270,97 @@ def test_api_endpoints():
                        files={"file": ("t.maf", "garbage", "text/plain")}).status_code == 422
     assert client.post("/analyze",
                        files={"file": ("t.maf", "", "text/plain")}).status_code == 400
+
+
+# ------------------------------------------------------ robustness regressions
+
+def test_tcga_style_header_with_version_and_blank_lines():
+    """Real TCGA MAFs open with '#version 2.4' and may carry blank lines."""
+    maf = ("#version 2.4\t\n"
+           "\n"
+           "Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\n"
+           "\n"
+           "TP53\t17\t7577120\tG\tA\n"
+           "\n")
+    vs = parse_any(maf, "x.maf")
+    assert len(vs) == 1 and vs.variants[0].gene == "TP53"
+
+
+def test_identical_vafs_do_not_warn_or_crash():
+    """Duplicate CCF values must not make the mixture ask for more components
+    than there are distinct points."""
+    import warnings
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\ttumor_vaf\tCONTEXT\n")
+    maf += "".join(f"TP53\t17\t{100+i}\tC\tT\t0.3\tACG\n" for i in range(30))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", category=UserWarning)
+        recon = reconstruct(parse_any(maf, "x.maf"), seed=42)
+    assert recon is not None and len(recon.clones) == 1
+
+
+@pytest.mark.parametrize("text", [
+    "",
+    "this is not a mutation file",
+    "\x00\x01\x02 PK\x03\x04",
+    "Hugo_Symbol\tChromosome\n",
+])
+def test_malformed_input_raises_ingest_error_not_a_crash(text):
+    with pytest.raises(IngestError):
+        parse_any(text, "x.maf")
+
+
+@pytest.mark.parametrize("maf,expect", [
+    # VAF stored as a percentage
+    ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+     "Tumor_Seq_Allele2\ttumor_vaf\nTP53\t17\t100\tG\tA\t35.5\n", 0.355),
+    # VAF derived from allele counts
+    ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+     "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\nTP53\t17\t100\tG\tA\t75\t25\n", 0.25),
+])
+def test_vaf_normalisation(maf, expect):
+    assert parse_any(maf, "x.maf").variants[0].vaf == pytest.approx(expect, abs=1e-3)
+
+
+def test_chr_prefix_and_lowercase_alleles():
+    maf = ("Hugo_Symbol\tchromosome\tstart_position\treference_allele\t"
+           "tumor_seq_allele2\tCONTEXT\nTP53\tchr17\t7577120\tg\ta\ttGc\n")
+    v = parse_any(maf, "x.maf").variants[0]
+    assert v.chrom == "17" and v.ref == "G" and v.alt == "A"
+    assert v.sbs96 is not None
+
+
+def test_analysis_never_500s_on_degenerate_input():
+    """Everything that parses must produce a response, however degraded."""
+    degenerate = [
+        # a single variant
+        "Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+        "Tumor_Seq_Allele2\nTP53\t17\t100\tG\tA\n",
+        # zero sequencing depth
+        ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+         "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\tCONTEXT\n"
+         + "".join(f"TP53\t17\t{100+i}\tC\tT\t0\t0\tACG\n" for i in range(20))),
+        # NA in every optional field
+        ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+         "Tumor_Seq_Allele2\ttumor_vaf\ttotal_cn\tCONTEXT\n"
+         + "".join(f"TP53\t17\t{100+i}\tC\tT\tNA\tNA\tNA\n" for i in range(25))),
+        # implausible copy number
+        ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+         "Tumor_Seq_Allele2\ttumor_vaf\ttotal_cn\tCONTEXT\n"
+         + "".join(f"TP53\t17\t{100+i}\tC\tT\t0.3\t40\tACG\n" for i in range(20))),
+        # indels only
+        ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+         "Tumor_Seq_Allele2\ttumor_vaf\tVariant_Classification\n"
+         + "".join(f"BRCA1\t17\t{100+i}\t-\tA\t0.3\tFrame_Shift_Ins\n"
+                   for i in range(30))),
+        # a multi-allelic VCF record
+        ("##fileformat=VCFv4.2\n#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\t"
+         "FORMAT\tT\n17\t100\t.\tC\tT,G\t.\tPASS\tCONTEXT=ACG\tAD:AF\t"
+         "50,30,20:0.3\n"),
+    ]
+    for text in degenerate:
+        result = analyze(text, "x.maf", AnalysisOptions(bootstrap=0,
+                                                        pathway_permutations=10))
+        assert "signatures" in result
+        assert result["oncology_board"]["n_ungrounded_claims"] == 0

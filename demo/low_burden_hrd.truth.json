@@ -1,0 +1,55 @@
+{
+  "sample_id": "STAGE-UNSEEN-01",
+  "seed": 77003,
+  "file": "/home/user/nutrinex/demo/low_burden_hrd.maf",
+  "n_mutations": 150,
+  "true_signature_weights": {
+    "SBS1": 0.1091,
+    "SBS18": 0.2366,
+    "SBS3": 0.3336,
+    "SBS40a": 0.214,
+    "SBS5": 0.1066
+  },
+  "hidden_dna_repair_signature": "SBS3",
+  "hidden_signature_weight": 0.3336,
+  "true_clones": [
+    {
+      "clone_id": 0,
+      "true_ccf": 1.0,
+      "fraction_of_mutations": 0.62,
+      "role": "trunk"
+    },
+    {
+      "clone_id": 1,
+      "true_ccf": 0.52,
+      "fraction_of_mutations": 0.27,
+      "role": "branch"
+    },
+    {
+      "clone_id": 2,
+      "true_ccf": 0.14,
+      "fraction_of_mutations": 0.11,
+      "role": "branch"
+    }
+  ],
+  "resistant_branch": {
+    "clone_index": 2,
+    "true_ccf": 0.14,
+    "n_mutations": 12,
+    "median_vaf": 0.0476,
+    "driver_genes": [
+      "BRCA2",
+      "ATM"
+    ]
+  },
+  "gene_focus": "hr",
+  "trunk_driver_genes": [
+    "PALB2",
+    "RAD51C",
+    "FANCD2",
+    "BARD1",
+    "CHEK2"
+  ],
+  "canonical_hotspots_present": [],
+  "note": "Ground truth for scripts/score_stage.py. The analysis pipeline never reads this file."
+}

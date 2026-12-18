@@ -174,7 +174,12 @@ def _resolve(fieldnames: list[str]) -> dict[str, str]:
 
 
 def parse_maf(text: str) -> VariantSet:
-    lines = [ln for ln in text.splitlines() if not ln.startswith("#")]
+    # Real TCGA MAFs open with a "#version 2.4" line and can carry blank lines
+    # before the header, so drop comments and blanks before looking for it.
+    lines = [
+        ln for ln in text.splitlines()
+        if not ln.startswith("#") and ln.strip()
+    ]
     if not lines:
         raise IngestError("MAF file is empty")
 

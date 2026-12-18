@@ -1,7 +1,7 @@
 {
   "sample_id": "STAGE-UNSEEN-01",
   "seed": 20261219,
-  "file": "demo/stage_unseen.maf",
+  "file": "/home/user/nutrinex/demo/stage_unseen.maf",
   "n_mutations": 2400,
   "true_signature_weights": {
     "SBS1": 0.1265,
@@ -42,6 +42,7 @@
       "ATM"
     ]
   },
+  "gene_focus": "hr",
   "trunk_driver_genes": [
     "PALB2",
     "RAD51C",

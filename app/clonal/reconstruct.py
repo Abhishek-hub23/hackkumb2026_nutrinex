@@ -171,8 +171,11 @@ def _cluster_ccfs(ccfs: np.ndarray, seed: int, max_clones: int) -> tuple[np.ndar
 
     x = ccfs.reshape(-1, 1)
     n = x.shape[0]
-    upper = int(min(max_clones, max(1, n // MIN_CLUSTER_MUTATIONS)))
-    if upper <= 1 or n < 2 * MIN_CLUSTER_MUTATIONS:
+    # A mixture cannot resolve more components than there are distinct CCF
+    # values; asking for more makes sklearn warn and return a degenerate fit.
+    n_distinct = int(np.unique(np.round(ccfs, 6)).size)
+    upper = int(min(max_clones, max(1, n // MIN_CLUSTER_MUTATIONS), n_distinct))
+    if upper <= 1 or n < 2 * MIN_CLUSTER_MUTATIONS or n_distinct < 2:
         return np.zeros(n, dtype=int), 1
 
     best_labels, best_bic, best_k = np.zeros(n, dtype=int), float("inf"), 1

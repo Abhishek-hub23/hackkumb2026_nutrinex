@@ -60,6 +60,90 @@ TRUNK_DRIVERS = [
      "variant_classification": "Missense_Mutation"},
 ]
 
+# Gene focus presets. The non-passenger mutations concentrate in the machinery
+# that matches the tumour's biology -- an MMR-deficient tumour hits the
+# mismatch-repair genes, not the Fanconi pathway. Using one pool for every
+# tumour would make every demo report the same pathways, which is both wrong
+# and obvious to anyone reading it.
+GENE_FOCUS = {
+    "hr": [
+        "BRCA1", "BRCA2", "PALB2", "RAD51", "RAD51B", "RAD51C", "RAD51D",
+        "RAD52", "RAD54L", "BARD1", "BRIP1", "ABRAXAS1", "XRCC2", "XRCC3",
+        "MRE11", "RAD50", "NBN", "RBBP8", "BLM", "WRN",
+        "FANCA", "FANCB", "FANCC", "FANCD2", "FANCE", "FANCF", "FANCG",
+        "FANCI", "FANCL", "FANCM", "SLX4", "UBE2T", "ERCC4",
+        "ATM", "ATR", "CHEK1", "CHEK2", "TOPBP1", "CLSPN",
+    ],
+    "mmr": [
+        "MLH1", "MLH3", "MSH2", "MSH3", "MSH6", "PMS1", "PMS2", "EPCAM",
+        "EXO1", "RFC1", "PCNA", "LIG1", "POLD1",
+        "FBXW7", "ARID1A", "KMT2D", "TGFBR2", "SMAD4", "RNF43", "AXIN2",
+    ],
+    "pole": [
+        "POLE", "POLD1", "PCNA", "RAD18", "UBE2A", "POLH", "POLI", "POLK",
+        "REV1", "REV3L", "PRIMPOL",
+        "ARID1A", "ARID1B", "KMT2D", "PIK3R1", "CTNNB1",
+    ],
+    "ber": [
+        "OGG1", "MUTYH", "NTHL1", "APEX1", "XRCC1", "LIG3", "POLB", "PARP1",
+        "PARP2", "UNG", "SMUG1", "MBD4", "TDG", "NEIL1", "NEIL2", "NEIL3",
+    ],
+}
+
+# Which focus goes with which hidden signature, so --gene-focus auto does the
+# biologically consistent thing without the caller having to think about it.
+SIGNATURE_FOCUS = {
+    "SBS3": "hr",
+    "SBS6": "mmr", "SBS14": "mmr", "SBS15": "mmr", "SBS20": "mmr",
+    "SBS21": "mmr", "SBS26": "mmr", "SBS44": "mmr",
+    "SBS10a": "pole", "SBS10b": "pole", "SBS10c": "pole", "SBS10d": "pole",
+    "SBS30": "ber", "SBS36": "ber",
+}
+
+# Branch drivers per focus: the resistance allele that fits that biology.
+BRANCH_DRIVERS_BY_FOCUS = {
+    "hr": BRANCH_DRIVERS,
+    "mmr": [
+        {"gene": "MSH6", "clone": 2, "protein_change": "p.F1088fs*5",
+         "variant_classification": "Frame_Shift_Del"},
+        {"gene": "MLH1", "clone": 2, "protein_change": "p.R217C",
+         "variant_classification": "Missense_Mutation"},
+    ],
+    "pole": [
+        {"gene": "POLE", "clone": 2, "protein_change": "p.P286R",
+         "variant_classification": "Missense_Mutation"},
+        {"gene": "POLD1", "clone": 2, "protein_change": "p.S478N",
+         "variant_classification": "Missense_Mutation"},
+    ],
+    "ber": [
+        {"gene": "MUTYH", "clone": 2, "protein_change": "p.Y179C",
+         "variant_classification": "Missense_Mutation"},
+    ],
+}
+TRUNK_DRIVERS_BY_FOCUS = {
+    "hr": TRUNK_DRIVERS,
+    "mmr": [
+        {"gene": "MLH1", "clone": 0, "protein_change": "p.Q701*",
+         "variant_classification": "Nonsense_Mutation"},
+        {"gene": "MSH2", "clone": 0, "protein_change": "p.R680*",
+         "variant_classification": "Nonsense_Mutation"},
+        {"gene": "PMS2", "clone": 1, "protein_change": "p.R563*",
+         "variant_classification": "Nonsense_Mutation"},
+    ],
+    "pole": [
+        {"gene": "POLE", "clone": 0, "protein_change": "p.V411L",
+         "variant_classification": "Missense_Mutation"},
+        {"gene": "ARID1A", "clone": 0, "protein_change": "p.Q1334*",
+         "variant_classification": "Nonsense_Mutation"},
+    ],
+    "ber": [
+        {"gene": "MUTYH", "clone": 0, "protein_change": "p.G396D",
+         "variant_classification": "Missense_Mutation"},
+        {"gene": "NTHL1", "clone": 0, "protein_change": "p.Q90*",
+         "variant_classification": "Nonsense_Mutation"},
+    ],
+}
+
 # Genes that must never appear: the baseline's textbook hotspots.
 FORBIDDEN = ["TP53", "KRAS", "EGFR", "PIK3CA", "BRAF", "APC", "PTEN",
              "RB1", "NRAS", "IDH1"]
@@ -75,7 +159,13 @@ def main() -> int:
     ap.add_argument("--hidden-signature", default="SBS3")
     ap.add_argument("--branch-ccf", type=float, default=0.11)
     ap.add_argument("--depth", type=int, default=140)
+    ap.add_argument("--gene-focus", default="auto",
+                    choices=["auto", *GENE_FOCUS],
+                    help="which repair machinery the non-passenger mutations hit")
     args = ap.parse_args()
+
+    focus = (SIGNATURE_FOCUS.get(args.hidden_signature, "hr")
+             if args.gene_focus == "auto" else args.gene_focus)
 
     catalog = load_fitting_catalog()
     rng = np.random.default_rng(args.seed)
@@ -103,24 +193,18 @@ def main() -> int:
         purity=0.78,
     )
 
-    # The non-passenger mutations concentrate in the homologous-recombination
-    # and Fanconi machinery, which is what an HRD tumour actually looks like.
-    # Spreading them evenly across every cancer gene instead would leave no
-    # pathway enriched relative to any other, and the aggregator would
-    # correctly report nothing -- the signal has to be real to be found.
-    repair_focus = [
-        "BRCA1", "BRCA2", "PALB2", "RAD51", "RAD51B", "RAD51C", "RAD51D",
-        "RAD52", "RAD54L", "BARD1", "BRIP1", "ABRAXAS1", "XRCC2", "XRCC3",
-        "MRE11", "RAD50", "NBN", "RBBP8", "BLM", "WRN",
-        "FANCA", "FANCB", "FANCC", "FANCD2", "FANCE", "FANCF", "FANCG",
-        "FANCI", "FANCL", "FANCM", "SLX4", "UBE2T", "ERCC4",
-        "ATM", "ATR", "CHEK1", "CHEK2", "TOPBP1", "CLSPN",
-    ]
-    repair_focus = [g for g in repair_focus if g not in FORBIDDEN]
+    # The non-passenger mutations concentrate in the machinery that matches
+    # this tumour's biology. Spreading them evenly across every cancer gene
+    # would leave no pathway enriched relative to any other, and the
+    # aggregator would correctly report nothing -- the signal has to be real
+    # to be found.
+    repair_focus = [g for g in GENE_FOCUS[focus] if g not in FORBIDDEN]
+    trunk_drivers = TRUNK_DRIVERS_BY_FOCUS[focus]
+    branch_drivers = BRANCH_DRIVERS_BY_FOCUS[focus]
     assign_genes(
         tumour,
         seed=args.seed + 2,
-        driver_genes=TRUNK_DRIVERS + BRANCH_DRIVERS,
+        driver_genes=trunk_drivers + branch_drivers,
         exclude_canonical=True,
         background_pool=repair_focus,
         passenger_fraction=0.94,
@@ -155,9 +239,10 @@ def main() -> int:
             "true_ccf": args.branch_ccf,
             "n_mutations": len(branch_vafs),
             "median_vaf": round(float(np.median(branch_vafs)), 4) if branch_vafs else None,
-            "driver_genes": [d["gene"] for d in BRANCH_DRIVERS],
+            "driver_genes": [d["gene"] for d in branch_drivers],
         },
-        "trunk_driver_genes": [d["gene"] for d in TRUNK_DRIVERS],
+        "gene_focus": focus,
+        "trunk_driver_genes": [d["gene"] for d in trunk_drivers],
         "canonical_hotspots_present": [],
         "note": (
             "Ground truth for scripts/score_stage.py. The analysis pipeline "
@@ -173,6 +258,7 @@ def main() -> int:
           f"{truth['hidden_signature_weight']:.1%} of burden")
     print(f"  resistant branch    : CCF {args.branch_ccf}, "
           f"{len(branch_vafs)} mutations, median VAF {truth['resistant_branch']['median_vaf']}")
+    print(f"  gene focus          : {focus}")
     print(f"  canonical hotspots  : none (verified against {len(FORBIDDEN)} genes)")
     return 0
 

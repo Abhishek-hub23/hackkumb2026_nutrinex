@@ -169,10 +169,12 @@ def assign_signatures(
             "explained by the COSMIC catalogue (low mutation count, or an unusual "
             "sequencing artefact)."
         )
-    if total < 50:
+    if total < 200:
         notes.append(
-            f"Only {int(total)} mutations in the profile. Signature estimates below "
-            "~50 mutations carry wide uncertainty."
+            f"Only {int(total)} mutations in the profile. Signature weight "
+            f"estimates below roughly 200 mutations carry wide uncertainty: "
+            f"treat the ordering as indicative and check bootstrap_stability "
+            f"before acting on any single signature."
         )
 
     return SignatureFit(

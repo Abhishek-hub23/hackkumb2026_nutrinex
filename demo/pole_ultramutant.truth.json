@@ -1,0 +1,52 @@
+{
+  "sample_id": "STAGE-UNSEEN-01",
+  "seed": 77002,
+  "file": "/home/user/nutrinex/demo/pole_ultramutant.maf",
+  "n_mutations": 9000,
+  "true_signature_weights": {
+    "SBS1": 0.2279,
+    "SBS10a": 0.0898,
+    "SBS18": 0.1426,
+    "SBS40a": 0.2248,
+    "SBS5": 0.3149
+  },
+  "hidden_dna_repair_signature": "SBS10a",
+  "hidden_signature_weight": 0.0898,
+  "true_clones": [
+    {
+      "clone_id": 0,
+      "true_ccf": 1.0,
+      "fraction_of_mutations": 0.62,
+      "role": "trunk"
+    },
+    {
+      "clone_id": 1,
+      "true_ccf": 0.52,
+      "fraction_of_mutations": 0.27,
+      "role": "branch"
+    },
+    {
+      "clone_id": 2,
+      "true_ccf": 0.25,
+      "fraction_of_mutations": 0.11,
+      "role": "branch"
+    }
+  ],
+  "resistant_branch": {
+    "clone_index": 2,
+    "true_ccf": 0.25,
+    "n_mutations": 975,
+    "median_vaf": 0.0916,
+    "driver_genes": [
+      "POLE",
+      "POLD1"
+    ]
+  },
+  "gene_focus": "pole",
+  "trunk_driver_genes": [
+    "POLE",
+    "ARID1A"
+  ],
+  "canonical_hotspots_present": [],
+  "note": "Ground truth for scripts/score_stage.py. The analysis pipeline never reads this file."
+}
