@@ -61,9 +61,22 @@ ordered by importance.
   "evidence": "COSMIC Mutational Signatures v3.4" }
 ```
 
-`kind` is one of `dna_repair_deficiency`, `prior_treatment_exposure`,
-`low_ccf_resistant_branch`, `pathway_disruption`, `grounded_therapy`,
-`no_grounded_therapy`. Colour-code on `kind`; never parse `headline`.
+`kind` is one of `not_reportable`, `dna_repair_deficiency`,
+`prior_treatment_exposure`, `low_ccf_resistant_branch`, `pathway_disruption`,
+`grounded_therapy`, `no_grounded_therapy`. Colour-code on `kind`; never parse
+`headline`.
+
+**`not_reportable` is special and must be handled.** When it appears it is always
+first, and it means the input cannot carry a per-patient clinical read-out at all:
+the file held more than one tumour sample, or fewer than 30 classified mutations, or
+the profile reconstructs below cosine 0.80. Render it as a prominent warning banner,
+not as another finding card. It carries no `evidence` field, so guard against
+rendering `undefined`.
+
+Every other finding in the same response then carries `"advisory_only": true`. Render
+those dimmed and clearly not actionable. The signature, clone and pathway panels still
+hold real numbers and should still be shown — they are useful for inspection — but
+nothing in that response is a recommendation.
 
 ### `signatures`
 
@@ -211,7 +224,10 @@ reasoning beyond a gene list.
   "prognostic_evidence":                [ /* flat biomarker objects */ ],
   "n_ungrounded_claims": 0,
   "disclaimer": "Research and decision-support output. Not a diagnosis ...",
-  "no_evidence_notice": "..."    // present only when nothing matched
+  "no_evidence_notice": "...",   // present when nothing matched, or when withheld
+  "withheld": true,              // present only when the read-out was withheld
+  "withheld_reason": "This file contains 515 different tumour samples ...",
+  "withheld_therapy_count": 4    // how many therapy entries were removed
 }
 ```
 
@@ -231,6 +247,11 @@ score is awarded for:
 3. **Render `no_evidence_notice` when the therapy lists are empty.** An empty
    state saying "no therapy evidence matched this tumour" is a correct result,
    not a bug — do not hide it or show a generic "nothing found".
+4. **If `withheld` is true, do not render a therapy panel at all.** The lists are
+   empty by design, not because nothing matched. Show `withheld_reason` in its place.
+   `withheld_therapy_count` says how many entries were removed, which is worth
+   showing: "4 therapy matches withheld" is more honest than silence.
+   `therapy_rotation.available` is `false` with the same reason.
 
 Badge `signature_corroborated: true`, and show `direction` as
 sensitivity (green) vs resistance (red).
@@ -287,6 +308,10 @@ a sub-second end-to-end number is a good look on stage.
 | Few mutations | a `warnings` entry; `bootstrap_stability` may be `null` | Mark signature weights as uncertain. |
 | Nothing actionable | therapy lists empty, `no_evidence_notice` present | Render the notice. This is a correct answer. |
 | Too few indels | a `warnings` entry; `signatures.indel === null` | Hide the indel panel. |
+| A whole cohort file was uploaded | `headline_findings[0].kind === "not_reportable"`, `oncology_board.withheld === true`, `input.sample_ids.length > 1` | Banner at the top with `withheld_reason`. No therapy panel. Other panels dimmed and labelled advisory. |
+| Too few mutations to identify a signature | same `not_reportable` shape | Same banner. The weights are still in the response for inspection. |
+| Not GRCh37 | a `warnings` entry; `input` reports the build the file declared | Note the build. The signature fit is still valid, only the coordinates differ. |
+| Comma-separated or preamble-laden file | a `warnings` entry, parsed anyway | Show the warning; no other action needed. |
 
 ## Errors
 
