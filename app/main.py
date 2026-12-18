@@ -86,6 +86,7 @@ def api_index() -> dict:
             "GET /evidence": "browse the therapy evidence table",
             "GET /cohort": "the bundled TCGA benchmark cohort summary",
             "GET /gates": "the recorded pass/fail gate results",
+            "GET /gates/{name}": "one gate result in full",
             "GET /demo": "the bundled demo fixtures",
             "GET /demo/{name}": "one demo fixture",
             "GET /samples": "bundled real TCGA tumours with provenance",
@@ -488,6 +489,23 @@ def gates_endpoint() -> dict:
             "summary": summary,
         }
     return out
+
+
+@app.get("/gates/{name}")
+def gate_detail(name: str) -> dict:
+    """One gate result in full, nested values included. `/gates` lists the names."""
+    import json as _json
+
+    # Same confinement as /demo/{name}: never serve a path outside results/.
+    results_dir = (REPO_ROOT / "results").resolve()
+    candidate = (results_dir / f"{name}.json").resolve()
+    if candidate.parent != results_dir or not candidate.is_file():
+        raise HTTPException(status_code=404, detail=f"No recorded result named {name!r}.")
+    try:
+        payload = _json.loads(candidate.read_text(encoding="utf-8"))
+    except ValueError as exc:
+        raise HTTPException(status_code=500, detail=f"{name}.json is not valid JSON: {exc}") from exc
+    return payload if isinstance(payload, dict) else {"rows": payload}
 
 
 # ------------------------------------------------------------------ parsing

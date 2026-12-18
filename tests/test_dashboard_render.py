@@ -100,6 +100,53 @@ def test_dashboard_renders_a_real_response(tmp_path):
     assert problems == [], problems
 
 
+SBS6_TAIL = r"""
+const data = require(process.argv[2]);
+render(data);
+const problems = [];
+const plot = __els["sbsplot"].innerHTML;
+if (!/<svg/.test(plot)) problems.push("no svg drawn for the SBS6 fallback");
+const bars = (plot.match(/<rect/g)||[]).length;
+if (bars < 6) problems.push("expected 6 substitution bars, got " + bars);
+if (/NaN|undefined|Infinity/.test(plot)) problems.push("NaN or undefined in SBS6 plot");
+if (!/Diagnostic only/.test(__els["sigdiag"].textContent))
+  problems.push("no diagnostic-only notice on the signature panel");
+if (__els["sigtag"].classList.contains("hide"))
+  problems.push("diagnostic-only tag stayed hidden");
+console.log(JSON.stringify(problems));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_dashboard_draws_the_sbs6_fallback(tmp_path):
+    """A context-less file must draw a 6-bar chart, not an empty 96-channel one.
+
+    Positions 1..14 sit outside every bundled exome interval, so no context
+    can be derived and the engine falls back to SBS6 — exactly the input that
+    used to render an empty graph.
+    """
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\n")
+    rows = "".join(f"GENE{i}\t1\t{i}\tC\tT\t60\t40\n" for i in range(1, 15))
+    result = analyze(header + rows, "small.maf",
+                     AnalysisOptions(bootstrap=0, pathway_permutations=20))
+    assert result["signatures"]["resolution"] == "SBS6"
+    assert result["signatures"]["reportable"] is False
+
+    payload = tmp_path / "sbs6.json"
+    payload.write_text(json.dumps(result), encoding="utf-8")
+    html = DASHBOARD.read_text(encoding="utf-8")
+    js = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
+    script = tmp_path / "check_sbs6.js"
+    script.write_text(HARNESS + js + SBS6_TAIL, encoding="utf-8")
+
+    proc = subprocess.run(["node", str(script), str(payload)],
+                          text=True, capture_output=True, timeout=120)
+    assert proc.returncode == 0, f"node failed:\n{proc.stderr}"
+    problems = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert problems == [], problems
+
+
 def test_dashboard_has_no_external_dependencies():
     """Stage day is offline: a board that fetches a library shows nothing."""
     html = DASHBOARD.read_text(encoding="utf-8")

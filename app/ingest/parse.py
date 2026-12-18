@@ -654,12 +654,15 @@ def fill_missing_context(vs: "VariantSet") -> None:
     #     means the file is not on a human build we know, or is not human
     #     somatic variant data at all.
     report = probe_sources(probe)
-    vs.reference_positions_checked = max(
-        (r["checked"] for r in report.values()), default=0)
-    if report:
-        best_frac = max((r["agreement"] for r in report.values()
-                         if r["checked"]), default=None)
-        vs.reference_agreement = best_frac
+    # Record agreement and coverage from the SAME build. Mixing one build's
+    # fraction with another build's checked count describes a comparison that
+    # never happened, and the quality verdict downstream repeats both numbers.
+    best_probe = max(
+        ((name, r) for name, r in report.items() if r["checked"]),
+        key=lambda kv: (kv[1]["agreed"], kv[1]["agreement"]), default=None)
+    if best_probe is not None:
+        vs.reference_agreement = best_probe[1]["agreement"]
+        vs.reference_positions_checked = best_probe[1]["checked"]
 
     chosen = choose_source(probe, report=report)
     if chosen is None:
@@ -806,12 +809,21 @@ def _add_ingest_warnings(vs: VariantSet, had_context_column: bool) -> None:
                 + "). Positions from different builds are not comparable."
             )
         elif not (builds & {"grch37", "hg19", "37", "b37"}):
-            vs.warnings.append(
-                f"Genome build is {vs.genome_builds[0]}, not GRCh37. The COSMIC "
-                "catalogue is GRCh37, but the SBS-96 channels come from the "
-                "trinucleotide context carried in the file, so the signature fit "
-                "is still valid. Only the genomic coordinates differ."
-            )
+            if n_ctx:
+                vs.warnings.append(
+                    f"Genome build is {vs.genome_builds[0]}, not GRCh37. The COSMIC "
+                    "catalogue is GRCh37, but the SBS-96 channels come from the "
+                    "trinucleotide context resolved for this file, so the signature "
+                    "fit is still valid. Only the genomic coordinates differ."
+                )
+            else:
+                vs.warnings.append(
+                    f"Genome build is {vs.genome_builds[0]}, not GRCh37, and no "
+                    "trinucleotide context could be resolved for any SNV. The "
+                    "signature fit is on the 6-channel fallback and is not "
+                    "reliable; supply a CONTEXT column or coordinates on a "
+                    "bundled build."
+                )
 
     if not vs.variants:
         vs.warnings.append(

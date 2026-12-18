@@ -1,11 +1,13 @@
 # NutriNex. Everything a judge or a teammate needs, one command each.
 PY ?= python
+UVICORN ?= $(shell [ -x .venv/bin/uvicorn ] && echo .venv/bin/uvicorn || echo uvicorn)
 
-.PHONY: help install serve eval gate1 gate2 gate3 ablation stage test reference clean
+.PHONY: help install serve dev eval gate1 gate2 gate3 ablation stage test reference clean
 
 help:
 	@echo "make install    install dependencies"
 	@echo "make serve      run the API on http://localhost:8000 (docs at /docs)"
+	@echo "make dev        run the API and the React frontend together (http://localhost:5173)"
 	@echo "make eval       THE reproducibility command: runs all gates, writes results/"
 	@echo "make gate1      signature recovery harness (target: cosine >= 0.90)"
 	@echo "make gate2      beat the top-10 oncogene baseline on held-out data"
@@ -21,6 +23,9 @@ install:
 
 serve:
 	uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+dev:
+	@trap 'kill 0' INT TERM EXIT; $(UVICORN) app.main:app --reload --port 8000 & (cd frontend && npm run dev)
 
 eval:
 	$(PY) run_eval.py

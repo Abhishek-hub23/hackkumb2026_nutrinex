@@ -95,6 +95,9 @@
     padding:12px 14px;color:#e8d9a8;font-size:13.5px}
   .warnbox li{margin:4px 0}
   .empty{color:var(--faint);font-style:italic;padding:8px 0}
+  summary.warnsummary{cursor:pointer;font-size:14px;text-transform:uppercase;
+    letter-spacing:.08em;color:var(--dim);font-weight:600}
+  summary.warnsummary:hover{color:var(--text)}
   .bar{height:7px;background:var(--panel-2);border-radius:4px;overflow:hidden;
     min-width:70px}
   .bar>i{display:block;height:100%;background:var(--accent)}
@@ -147,12 +150,16 @@
     </div>
 
     <div id="warnwrap" class="panel hide">
-      <h2>Warnings — what degraded, and why</h2>
-      <div class="warnbox"><ul id="warnings" style="margin:0;padding-left:18px"></ul></div>
+      <details open>
+        <summary class="warnsummary">Warnings — what degraded, and why
+          (<span id="warncount">0</span>)</summary>
+        <div class="warnbox" style="margin-top:12px"><ul id="warnings" style="margin:0;padding-left:18px"></ul></div>
+      </details>
     </div>
 
     <div class="panel">
-      <h2>Mutational signatures</h2>
+      <h2>Mutational signatures <span id="sigtag" class="tag warn hide">diagnostic only</span></h2>
+      <div id="sigdiag" class="warnbox hide" style="margin-bottom:14px"></div>
       <div id="sbsplot"></div>
       <table style="margin-top:16px"><thead><tr>
         <th>Signature</th><th class="num">Weight</th><th class="num">Mutations</th>
@@ -163,6 +170,7 @@
     <div class="grid two">
       <div class="panel">
         <h2>Clonal evolution</h2>
+        <div id="vafhist"></div>
         <div id="tree"></div>
         <table style="margin-top:14px"><thead><tr>
           <th>Clone</th><th>Role</th><th class="num">CCF</th>
@@ -342,11 +350,21 @@ function render(d) {
 
   if (d.warnings.length) {
     $("warnwrap").classList.remove("hide");
+    $("warncount").textContent = d.warnings.length;
     $("warnings").innerHTML = d.warnings.map(w => `<li>${esc(w)}</li>`).join("");
   } else $("warnwrap").classList.add("hide");
 
-  $("sbsplot").innerHTML = s.profile_96 ? sbsPlot(s.profile_96) :
-    '<p class="empty">Raw 96-channel profile not included in this response.</p>';
+  // The plot must follow the profile the engine actually built: feeding an
+  // SBS6 fallback into the 96-channel plot draws an empty chart. Whatever
+  // was observed is drawn; the reporting thresholds govern the labelling.
+  const diag = s.reportable === false;
+  $("sigtag").classList.toggle("hide", !diag);
+  $("sigdiag").classList.toggle("hide", !diag);
+  if (diag) $("sigdiag").textContent = "Diagnostic only: " +
+    (s.not_reportable_reason || "this input did not meet the reporting thresholds.");
+  $("sbsplot").innerHTML = s.profile_96
+    ? (s.resolution === "SBS6" ? sbs6Plot(s.profile_96) : sbsPlot(s.profile_96))
+    : '<p class="empty">Raw profile not included in this response.</p>';
 
   $("sigs").innerHTML = s.sbs.map(x => `<tr>
     <td><b>${esc(x.signature)}</b>
@@ -359,6 +377,7 @@ function render(d) {
   </tr>`).join("");
 
   if (c) {
+    $("vafhist").innerHTML = c.vaf_histogram ? vafHist(c.vaf_histogram, c.purity) : "";
     $("tree").innerHTML = treeSvg(c);
     $("clones").innerHTML = c.clones.map(x => `<tr>
       <td class="mono">${x.clone_id}</td>
@@ -370,7 +389,7 @@ function render(d) {
     $("fish").innerHTML = fishSvg(c.fishplot);
   } else {
     $("tree").innerHTML = '<p class="empty">No clonal reconstruction: this file carries no usable VAF.</p>';
-    $("clones").innerHTML = ""; $("fish").innerHTML = "";
+    $("clones").innerHTML = ""; $("fish").innerHTML = ""; $("vafhist").innerHTML = "";
   }
 
   const rot = d.therapy_rotation;
@@ -474,6 +493,66 @@ function sbsPlot(profile) {
     ${bars}
     <text x="${W/2}" y="${H - 6}" fill="#5d6878" font-size="11" text-anchor="middle"
       >96 trinucleotide channels, mutation counts</text>
+  </svg>`;
+}
+
+function sbs6Plot(profile) {
+  // Fallback profile: six substitution classes, no trinucleotide context.
+  // Drawn honestly as six bars rather than an empty 96-channel chart.
+  const vals = SUBS.map(s => profile[s] || 0);
+  const max = Math.max(1, ...vals);
+  const W = 1120, H = 220, PAD = 38, bw = (W - PAD) / SUBS.length;
+  let bars = "";
+  vals.forEach((v, i) => {
+    const h = (v / max) * (H - 70);
+    const x = PAD + i * bw + bw * 0.18, w = bw * 0.64;
+    bars += `<rect x="${x.toFixed(2)}" y="${(H - 30 - h).toFixed(2)}"
+      width="${w.toFixed(2)}" height="${h.toFixed(2)}"
+      fill="${SUBCOL[i]}" stroke="#3a4556"><title>${SUBS[i]}: ${v}</title></rect>
+      <text x="${(x + w/2).toFixed(2)}" y="${(H - 36 - h).toFixed(2)}"
+        fill="#e6edf3" font-size="12.5" text-anchor="middle">${v}</text>
+      <text x="${(x + w/2).toFixed(2)}" y="${H - 10}" fill="#8b97a8"
+        font-size="12.5" text-anchor="middle">${SUBS[i]}</text>`;
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
+      aria-label="6-channel substitution profile">
+    <text x="${W/2}" y="14" fill="#5d6878" font-size="11" text-anchor="middle"
+      >6 substitution classes, mutation counts — no trinucleotide context in this file</text>
+    <text x="4" y="${H - 30}" fill="#8b97a8" font-size="10">0</text>
+    <text x="4" y="44" fill="#8b97a8" font-size="10">${max}</text>
+    ${bars}
+  </svg>`;
+}
+
+function vafHist(hist, purity) {
+  // Observed VAF distribution: the raw evidence the clone tree is built from,
+  // worth showing even when only one cluster could be resolved.
+  const counts = hist.counts || [];
+  const n = counts.length; if (!n) return "";
+  const max = Math.max(1, ...counts);
+  const W = 460, H = 150, L = 34, R = 10, T = 18, B = 26;
+  const bw = (W - L - R) / n;
+  let bars = "";
+  counts.forEach((v, i) => {
+    const h = (v / max) * (H - T - B);
+    bars += `<rect x="${(L + i*bw + 1).toFixed(2)}" y="${(H - B - h).toFixed(2)}"
+      width="${Math.max(bw - 2, 1).toFixed(2)}" height="${h.toFixed(2)}" fill="#58a6ff"
+      fill-opacity=".8"><title>VAF ${(i/n).toFixed(2)}–${((i+1)/n).toFixed(2)}: ${v} mutations</title></rect>`;
+  });
+  let marker = "";
+  if (purity > 0) {
+    const x = L + Math.min(purity / 2, 1) * (W - L - R);
+    marker = `<line x1="${x.toFixed(1)}" y1="${T - 4}" x2="${x.toFixed(1)}" y2="${H - B}"
+      stroke="#3fb950" stroke-dasharray="4 3" stroke-width="1.5"/>
+      <text x="${(x + 5).toFixed(1)}" y="${T - 6}" fill="#3fb950" font-size="10"
+        >purity/2</text>`;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img"
+      aria-label="observed VAF distribution">
+    <text x="${L}" y="${H - 8}" fill="#5d6878" font-size="10.5">VAF 0</text>
+    <text x="${W - R}" y="${H - 8}" fill="#5d6878" font-size="10.5" text-anchor="end">1</text>
+    <text x="4" y="${T + 4}" fill="#8b97a8" font-size="10">${max}</text>
+    ${bars}${marker}
   </svg>`;
 }
 

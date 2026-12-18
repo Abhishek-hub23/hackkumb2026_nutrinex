@@ -92,6 +92,14 @@ class ClonalReconstruction:
         return [c for c in self.clones if c.role != "trunk"]
 
     def to_dict(self) -> dict:
+        # Binned server-side so the board can draw the observed VAF/CCF
+        # distributions without shipping every mutation in the response.
+        def _hist(values: list[float]) -> dict:
+            counts, _ = np.histogram(np.clip(values, 0.0, 1.0),
+                                     bins=20, range=(0.0, 1.0))
+            return {"n_bins": 20, "range": [0.0, 1.0],
+                    "counts": [int(c) for c in counts]}
+
         return {
             "purity": round(self.purity, 4),
             "purity_source": self.purity_source,
@@ -99,6 +107,8 @@ class ClonalReconstruction:
             "clones": [c.to_dict() for c in self.clones],
             "tree_edges": [{"parent": p, "child": c} for p, c in self.tree_edges],
             "fishplot": self.fishplot,
+            "vaf_histogram": _hist([m.vaf for m in self.mutations]),
+            "ccf_histogram": _hist([m.ccf for m in self.mutations]),
             "seed": self.seed,
             "warnings": self.warnings,
         }

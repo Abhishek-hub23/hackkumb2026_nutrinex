@@ -142,8 +142,9 @@ nothing in that response is a recommendation.
       "reference": "COSMIC Mutational Signatures v3.4" }
   ],
   "indel": { "signatures": [...] } | null,
-  "profile_96": { "A[C>A]A": 31, ... }      // only non-zero channels
-}
+  "profile_96": { "A[C>A]A": 31, ... }      // only non-zero channels;
+}                                           // when resolution is "SBS6" the keys
+                                            // are the 6 classes: "C>A", ...
 ```
 
 - **Signature table:** `weight` as a bar. Badge any row where
@@ -160,6 +161,8 @@ nothing in that response is a recommendation.
   ```
 
   Colour in blocks of 16 — that is the convention every COSMIC figure uses.
+  **When `resolution === "SBS6"`** the same field holds 6 substitution-class
+  counts instead; draw a 6-bar chart, not an empty 96-channel one.
 - `bootstrap_stability` is how often the signature survived resampling. Below
   ~0.6, show it as uncertain. `null` means the check was skipped (too few
   mutations, or `bootstrap=0`).
@@ -191,7 +194,9 @@ will say why.
                   "parent": null, "n_mutations": 1489,
                   "driver_genes": ["BRCA1"],
                   "fractions": [0.898, 0.1616] } ]
-  }
+  },
+  "vaf_histogram": { "n_bins": 20, "range": [0, 1], "counts": [0, 3, ...] },
+  "ccf_histogram": { "n_bins": 20, "range": [0, 1], "counts": [1, 0, ...] }
 }
 ```
 
@@ -204,6 +209,10 @@ will say why.
   carries that wording.
 - A clone's `signature_weights` is the interesting bit: a treatment signature
   appearing only in a low-CCF branch is therapy-driven evolution.
+- **VAF/CCF histograms:** 20 equal bins over [0, 1], binned server-side.
+  These are *observed* distributions — draw them even when only one clone
+  resolved. The dashed marker at `purity/2` is the expected clonal
+  heterozygous peak.
 
 ### `pathways`
 
@@ -368,7 +377,7 @@ a sub-second end-to-end number is a good look on stage.
 
 | Situation | How it shows up | What the UI should do |
 |---|---|---|
-| No trinucleotide context | `signatures.resolution === "SBS6"` | Label the signature panel as reduced resolution; the 96-bar plot has only 6 channels. `warnings` explains. |
+| No trinucleotide context | `signatures.resolution === "SBS6"` | Label the signature panel as reduced resolution and draw `profile_96` as a **6-bar substitution chart** — the 96-channel layout renders empty. `warnings` explains. |
 | No VAF / allele counts | `clonal_evolution === null` | Hide the tree and fishplot panels, show the warning instead of an empty chart. |
 | No copy-number column | a `warnings` entry | Note that CCFs assume diploid. |
 | Few mutations | a `warnings` entry; `bootstrap_stability` may be `null` | Mark signature weights as uncertain. |
@@ -376,7 +385,7 @@ a sub-second end-to-end number is a good look on stage.
 | Too few indels | a `warnings` entry; `signatures.indel === null` | Hide the indel panel. |
 | A whole cohort file was uploaded | `headline_findings[0].kind === "not_reportable"`, `oncology_board.withheld === true`, `input.sample_ids.length > 1` | Banner at the top with `withheld_reason`. No therapy panel. Other panels dimmed and labelled advisory. |
 | Too few mutations to identify a signature | same `not_reportable` shape | Same banner. The weights are still in the response for inspection. |
-| Not GRCh37 | a `warnings` entry; `input` reports the build the file declared | Note the build. The signature fit is still valid, only the coordinates differ. |
+| Not GRCh37 | a `warnings` entry; `input` reports the build the file declared | Note the build. With context resolved the signature fit is still valid, only the coordinates differ; without context the warning says the fit is on the 6-channel fallback. |
 | No CONTEXT column | usually nothing: the context is read from the bundled reference and `signatures.resolution` stays `"SBS96"`. A `warnings` entry names the build used and how many SNVs were filled. | Show the warning. Do not label the result reduced-resolution; it is not. |
 | Context could not be derived | `signatures.resolution === "SBS6"` plus a warning | Label the signature panel reduced resolution, as before. |
 | Small file, hotspots present | `oncology_board.withheld === true` with `withheld_scope === "signature_derived"`, `headline_findings[0].kind === "signatures_not_reportable"` | Keep the therapy panel: those claims are variant-level and valid. Mark the signature panel advisory and show the notice. |
