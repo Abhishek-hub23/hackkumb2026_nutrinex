@@ -17,7 +17,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 
 from app.config import REPO_ROOT, SEED
 from app.evidence.lookup import load_evidence
-from app.ingest.parse import IngestError
+from app.ingest.parse import IngestError, decode_upload
 from app.pipeline import VERSION, AnalysisOptions, analyze
 from app.signatures.catalog import load_fitting_catalog, load_sbs_catalog
 
@@ -181,7 +181,10 @@ async def analyze_endpoint(
             ),
         )
 
-    text = raw.decode("utf-8", errors="replace")
+    try:
+        text = decode_upload(raw, file.filename)
+    except IngestError as exc:
+        raise HTTPException(status_code=422, detail=f"Could not read this file: {exc}") from exc
     options = AnalysisOptions(
         seed=seed,
         purity=purity,

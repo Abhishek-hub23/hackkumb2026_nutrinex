@@ -7,6 +7,7 @@ carry, and stage day gives us a file we have never seen.
 from __future__ import annotations
 
 import csv
+import gzip
 import io
 import re
 from dataclasses import dataclass, field
@@ -52,6 +53,7 @@ class VariantSet:
     sample_ids: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     columns_seen: list[str] = field(default_factory=list)
+    genome_builds: list[str] = field(default_factory=list)
 
     def snvs(self) -> list[Variant]:
         return [v for v in self.variants if v.kind == "SNV"]
@@ -142,40 +144,160 @@ def _assign_sbs96(v: Variant) -> None:
 # ----------------------------------------------------------------- MAF
 
 # Column aliases, lowercased. First match wins.
+# Column aliases are matched after lowercasing and stripping every character
+# that is not a letter or a digit, so "Start Position", "start-position",
+# "START_POSITION" and "Start.Position" all land on the same canonical field.
+# The lists below are therefore written in their already-normalised form.
 _MAF_ALIASES = {
-    "chrom": ["chromosome", "chrom", "chr"],
-    "start": ["start_position", "start_pos", "pos", "position", "start"],
-    "ref": ["reference_allele", "ref", "ref_allele"],
-    "alt": ["tumor_seq_allele2", "tumor_seq_allele_2", "alt", "alt_allele",
-            "variant_allele", "tumor_seq_allele1"],
-    "gene": ["hugo_symbol", "gene", "gene_symbol", "symbol"],
-    "sample": ["tumor_sample_barcode", "sample_id", "sample", "tumor_sample_id"],
-    "vaf": ["tumor_vaf", "vaf", "i_tumorvaf", "t_vaf", "tumor_f", "allele_frequency", "af"],
-    "ref_count": ["t_ref_count", "tumor_ref_count", "ref_count", "t_ref"],
-    "alt_count": ["t_alt_count", "tumor_alt_count", "alt_count", "t_alt"],
-    "total_cn": ["total_cn", "tcn", "copy_number", "cn", "total_copy_number", "nmaj_nmin_total"],
-    "minor_cn": ["minor_cn", "lcn", "minor_copy_number", "nmin"],
-    "context": ["context", "ref_context", "trinucleotide", "trinuc", "tri_nucleotide_context",
-                "flanking_bps", "sequence_context"],
-    "variant_class": ["variant_classification", "consequence", "effect", "variant_class"],
-    "protein_change": ["hgvsp_short", "protein_change", "amino_acid_change", "hgvsp"],
+    "chrom": ["chromosome", "chrom", "chr", "contig", "seqnames", "chrposref"],
+    "start": ["startposition", "startpos", "pos", "position", "start",
+              "genomicposition", "startposition1based", "hg19start", "hg38start"],
+    "ref": ["referenceallele", "ref", "refallele", "referencebase", "reference",
+            "normalallele"],
+    # Tumor_Seq_Allele1 is last on purpose: in most MAFs it simply repeats the
+    # reference allele, so it is only ever a fallback.
+    "alt": ["tumorseqallele2", "alt", "altallele", "alternateallele",
+            "variantallele", "mutantallele", "observedallele", "altbase",
+            "variant", "tumorseqallele1"],
+    "gene": ["hugosymbol", "gene", "genesymbol", "symbol", "genename",
+             "hugogenesymbol", "hgncsymbol"],
+    "sample": ["tumorsamplebarcode", "sampleid", "sample", "tumorsampleid",
+               "tumorsampleuuid", "caseid", "patient", "patientid",
+               "donorid", "specimenid"],
+    "vaf": ["tumorvaf", "vaf", "itumorvaf", "tvaf", "tumorf", "allelefrequency",
+            "af", "variantallelefrequency", "variantallelefraction", "tumoraf",
+            "tumourvaf", "freq"],
+    "ref_count": ["trefcount", "tumorrefcount", "refcount", "tref",
+                  "tumourrefcount", "refreads", "refdepth", "nrefreads"],
+    "alt_count": ["taltcount", "tumoraltcount", "altcount", "talt",
+                  "tumouraltcount", "altreads", "altdepth", "naltreads",
+                  "variantreads", "mutantreads"],
+    "depth": ["tdepth", "tumordepth", "depth", "totaldepth", "coverage",
+              "readdepth", "dp", "tumourdepth"],
+    "total_cn": ["totalcn", "tcn", "copynumber", "cn", "totalcopynumber",
+                 "nmajnmintotal", "cnt", "absolutecn", "ploidylocal"],
+    "minor_cn": ["minorcn", "lcn", "minorcopynumber", "nmin", "minorallelecn"],
+    "major_cn": ["majorcn", "majorcopynumber", "nmaj", "majorallelecn"],
+    "context": ["context", "refcontext", "trinucleotide", "trinuc",
+                "trinucleotidecontext", "flankingbps", "sequencecontext",
+                "genomiccontext", "sbs96context", "flank"],
+    "variant_class": ["variantclassification", "consequence", "effect",
+                      "variantclass", "variantconsequence", "mutationtype",
+                      "effectimpact", "annotation"],
+    "protein_change": ["hgvspshort", "proteinchange", "aminoacidchange", "hgvsp",
+                       "aachange", "proteinalteration", "aamutation"],
+    "build": ["ncbibuild", "build", "genomebuild", "assembly", "reference_genome",
+              "referencegenome", "grch"],
+    "variant_type": ["varianttype", "mutationclass", "type"],
 }
 
 
+_VENDOR_PREFIXES = {"i", "t", "x", "n", "tumor", "tumour", "my", "cust"}
+
+
+def _split_tokens(name: str) -> list[str]:
+    """Split a column name on any non-alphanumeric run, lowercased."""
+    out, cur = [], []
+    for ch in str(name).lower():
+        if ch.isalnum():
+            cur.append(ch)
+        elif cur:
+            out.append("".join(cur))
+            cur = []
+    if cur:
+        out.append("".join(cur))
+    return out
+
+
+def _norm_header(name: str) -> str:
+    """Lowercase and drop every non-alphanumeric character.
+
+    Real files spell the same column as Start_Position, "Start Position",
+    start.position, START-POSITION or i_Start_Position; this folds them all
+    together so one alias covers the lot.
+    """
+    return "".join(ch for ch in str(name).lower() if ch.isalnum())
+
+
 def _resolve(fieldnames: list[str]) -> dict[str, str]:
-    lower = {f.lower().strip(): f for f in fieldnames if f}
-    out = {}
+    """Map canonical field -> the actual column name in this file."""
+    norm: dict[str, str] = {}
+    for f in fieldnames:
+        if not f:
+            continue
+        key = _norm_header(f)
+        if key and key not in norm:          # first spelling wins
+            norm[key] = f
+    out: dict[str, str] = {}
     for canon, aliases in _MAF_ALIASES.items():
         for a in aliases:
-            if a in lower:
-                out[canon] = lower[a]
+            if a in norm:
+                out[canon] = norm[a]
+                break
+        if canon in out:
+            continue
+        # Second pass: tolerate a vendor prefix on an otherwise exact match,
+        # e.g. i_Start_Position or x.Reference_Allele. The prefix must be one
+        # of a known short list and must be its own token in the original
+        # name, so gnomAD_AF never gets mistaken for the tumour VAF.
+        for a in aliases:
+            if len(a) < 5:
+                continue
+            hit = None
+            for f in fieldnames:
+                if not f:
+                    continue
+                tokens = [t for t in _split_tokens(f) if t]
+                if len(tokens) < 2:
+                    continue
+                if tokens[0] in _VENDOR_PREFIXES and "".join(tokens[1:]) == a:
+                    hit = f
+                    break
+            if hit is not None:
+                out[canon] = hit
                 break
     return out
+
+
+_DELIMITERS = ("\t", ",", ";", "|")
+
+
+def _sniff_delimiter(lines: list[str]) -> str:
+    """Pick the separator that splits the candidate header into most fields.
+
+    MAFs are tab-separated by spec, but files that have been through Excel,
+    R's write.csv or a LIMS export arrive comma- or semicolon-separated.
+    """
+    best, best_n = "\t", 0
+    for d in _DELIMITERS:
+        n = min(len(ln.split(d)) for ln in lines[:5]) if lines else 0
+        if n > best_n:
+            best, best_n = d, n
+    return best
+
+
+def _find_header(lines: list[str], delimiter: str) -> int:
+    """Index of the first line that looks like a usable header.
+
+    Some exports carry a title line, a provenance line or a blank-ish banner
+    before the real header, with no leading '#'. Rather than trusting the
+    first line, take the first one whose columns resolve the four fields we
+    cannot work without.
+    """
+    for i, line in enumerate(lines[:50]):
+        fields = [f.strip().strip('"').strip("'") for f in line.split(delimiter)]
+        cols = _resolve(fields)
+        if all(k in cols for k in ("chrom", "start", "ref", "alt")):
+            return i
+    return 0
 
 
 def parse_maf(text: str) -> VariantSet:
     # Real TCGA MAFs open with a "#version 2.4" line and can carry blank lines
     # before the header, so drop comments and blanks before looking for it.
+    # A UTF-8 BOM from an Excel round-trip would otherwise corrupt the first
+    # column name, so strip that too.
+    text = text.lstrip("\ufeff")
     lines = [
         ln for ln in text.splitlines()
         if not ln.startswith("#") and ln.strip()
@@ -183,36 +305,71 @@ def parse_maf(text: str) -> VariantSet:
     if not lines:
         raise IngestError("MAF file is empty")
 
-    reader = csv.DictReader(io.StringIO("\n".join(lines)), delimiter="\t")
+    delimiter = _sniff_delimiter(lines)
+    header_idx = _find_header(lines, delimiter)
+    lines = lines[header_idx:]
+
+    reader = csv.DictReader(io.StringIO("\n".join(lines)), delimiter=delimiter)
     if not reader.fieldnames:
         raise IngestError("MAF file has no header row")
+    # Excel and R exports quote header cells; csv only strips quotes it owns.
+    reader.fieldnames = [(f or "").strip().strip('"').strip("'")
+                         for f in reader.fieldnames]
 
     cols = _resolve(reader.fieldnames)
     vs = VariantSet(source_format="MAF", columns_seen=list(reader.fieldnames))
 
-    for key in ("chrom", "start", "ref", "alt"):
-        if key not in cols:
-            raise IngestError(
-                f"MAF is missing a required column for '{key}'. "
-                f"Expected one of {_MAF_ALIASES[key]}; saw {reader.fieldnames[:12]}"
-            )
+    missing = [k for k in ("chrom", "start", "ref", "alt") if k not in cols]
+    if missing:
+        raise IngestError(
+            "MAF is missing a required column for "
+            + ", ".join(f"'{k}'" for k in missing)
+            + ". Expected one of "
+            + "; ".join(f"{k}: {_MAF_ALIASES[k][:6]}" for k in missing)
+            + f". The columns I saw were {reader.fieldnames[:15]}"
+        )
 
+    allele1_col = next((f for f in reader.fieldnames
+                        if _norm_header(f) == "tumorseqallele1"), None)
     samples: set[str] = set()
+    builds: set[str] = set()
+    skipped_no_position = 0
+    skipped_no_allele = 0
+    skipped_ambiguous_base = 0
+    skipped_reference_only = 0
+    context_checked = 0
+    context_agreed = 0
+
     for row in reader:
-        ref = (row.get(cols["ref"]) or "").strip()
-        alt = (row.get(cols["alt"]) or "").strip()
+        ref = (row.get(cols["ref"]) or "").strip().strip('"')
+        alt = (row.get(cols["alt"]) or "").strip().strip('"')
         # Some MAFs leave Tumor_Seq_Allele2 equal to the reference and carry the
         # variant in Tumor_Seq_Allele1 instead.
-        if alt == ref and "tumor_seq_allele1" in {c.lower() for c in reader.fieldnames}:
-            for f in reader.fieldnames:
-                if f.lower() == "tumor_seq_allele1":
-                    cand = (row.get(f) or "").strip()
-                    if cand and cand != ref:
-                        alt = cand
-                    break
+        if alt == ref and allele1_col:
+            cand = (row.get(allele1_col) or "").strip()
+            if cand and cand != ref:
+                alt = cand
         pos = _i(row.get(cols["start"]))
-        if pos is None or not ref or not alt:
+        if pos is None:
+            skipped_no_position += 1
             continue
+        if not ref or not alt:
+            skipped_no_allele += 1
+            continue
+        if ref.upper() == alt.upper():
+            # Not a variant: the alternate column is repeating the reference.
+            skipped_reference_only += 1
+            continue
+        if "N" in ref.upper() or "N" in alt.upper():
+            # An N in either allele carries no substitution information and
+            # would pollute the SBS profile.
+            skipped_ambiguous_base += 1
+            continue
+
+        if "build" in cols:
+            b = (row.get(cols["build"]) or "").strip()
+            if b:
+                builds.add(b)
 
         v = Variant(
             chrom=_norm_chrom(row.get(cols["chrom"], "")),
@@ -233,21 +390,91 @@ def parse_maf(text: str) -> VariantSet:
         )
         v.kind = _classify(v.ref, v.alt)
 
+        # Total copy number is sometimes only given as major + minor.
+        if v.total_cn is None and "major_cn" in cols and "minor_cn" in cols:
+            maj = _i(row.get(cols["major_cn"]))
+            mino = _i(row.get(cols["minor_cn"]))
+            if maj is not None and mino is not None:
+                v.total_cn = maj + mino
+
         vaf = _f(row.get(cols["vaf"])) if "vaf" in cols else None
         if vaf is not None and vaf > 1.0:
             vaf = vaf / 100.0  # some exports store a percentage
         if vaf is None and v.ref_count is not None and v.alt_count is not None:
             d = v.ref_count + v.alt_count
             vaf = (v.alt_count / d) if d > 0 else None
+        if vaf is None and v.alt_count is not None and "depth" in cols:
+            # alt count plus total depth, with no explicit ref count
+            depth = _i(row.get(cols["depth"]))
+            if depth and depth > 0:
+                vaf = v.alt_count / depth
+        if vaf is not None and not (0.0 <= vaf <= 1.0):
+            vaf = None
         v.vaf = vaf
+
+        # Validate the context column rather than trusting it: its middle base
+        # must be the reference base. A column that is offset, even-length or
+        # actually holding something else would silently produce a wrong
+        # 96-channel profile, which is worse than no profile at all.
+        if v.kind == "SNV" and v.context:
+            flanks_ctx = str(v.context).strip().upper()
+            if len(flanks_ctx) >= 3 and len(flanks_ctx) % 2 == 1:
+                context_checked += 1
+                if flanks_ctx[len(flanks_ctx) // 2] == v.ref:
+                    context_agreed += 1
 
         _assign_sbs96(v)
         if v.sample:
             samples.add(v.sample)
         vs.variants.append(v)
 
+    # If the context column disagrees with the reference allele more often than
+    # not, it is not the column we think it is. Drop it and fall back to the
+    # 6-channel profile with a clear note.
+    context_unreliable = False
+    if context_checked >= 20 and context_agreed / context_checked < 0.70:
+        context_unreliable = True
+        for v in vs.variants:
+            v.context = None
+            v.sbs96 = None
+
     vs.sample_ids = sorted(samples)
+    vs.genome_builds = sorted(builds)
     _add_ingest_warnings(vs, had_context_column="context" in cols)
+
+    if delimiter != "\t":
+        name = {",": "comma", ";": "semicolon", "|": "pipe"}.get(delimiter, delimiter)
+        vs.warnings.append(
+            f"This file is {name}-separated rather than tab-separated. "
+            "It was read anyway; MAF files are normally tab-separated."
+        )
+    if header_idx:
+        vs.warnings.append(
+            f"Skipped {header_idx} line(s) of preamble before the header row."
+        )
+    if context_unreliable:
+        vs.warnings.append(
+            f"The context column disagreed with the reference allele in "
+            f"{context_checked - context_agreed} of {context_checked} checked SNVs, "
+            "so it was discarded and a 6-channel profile used instead. "
+            "Check that the column holds the genomic sequence centred on the variant."
+        )
+    skipped = (skipped_no_position + skipped_no_allele + skipped_ambiguous_base
+               + skipped_reference_only)
+    if skipped:
+        parts = []
+        if skipped_no_position:
+            parts.append(f"{skipped_no_position} with no readable position")
+        if skipped_no_allele:
+            parts.append(f"{skipped_no_allele} with a missing allele")
+        if skipped_ambiguous_base:
+            parts.append(f"{skipped_ambiguous_base} with an ambiguous base (N)")
+        if skipped_reference_only:
+            parts.append(f"{skipped_reference_only} where the alternate allele "
+                         "matched the reference")
+        vs.warnings.append(
+            f"Skipped {skipped} unusable row(s): " + ", ".join(parts) + "."
+        )
     return vs
 
 
@@ -385,6 +612,40 @@ def _add_ingest_warnings(vs: VariantSet, had_context_column: bool) -> None:
     if not had_context_column and n_ctx:
         vs.warnings.append("Trinucleotide context was recovered from flanking-base fields.")
 
+    # A whole-cohort file dropped in by mistake is the single most likely way
+    # to get a confident but meaningless answer, so say so loudly.
+    if len(vs.sample_ids) > 1:
+        shown = ", ".join(vs.sample_ids[:4])
+        more = f" and {len(vs.sample_ids) - 4} more" if len(vs.sample_ids) > 4 else ""
+        vs.warnings.append(
+            f"This file contains {len(vs.sample_ids)} different tumour samples "
+            f"({shown}{more}). NutriNex analyses one tumour at a time, so every "
+            "sample has been pooled into a single profile. The signature mix and "
+            "the clone tree are NOT valid for any individual patient. Split the "
+            "file by Tumor_Sample_Barcode and upload one sample at a time."
+        )
+
+    if vs.genome_builds:
+        builds = {b.lower().replace("_", "").replace(".", "") for b in vs.genome_builds}
+        if len(vs.genome_builds) > 1:
+            vs.warnings.append(
+                "This file mixes genome builds (" + ", ".join(vs.genome_builds)
+                + "). Positions from different builds are not comparable."
+            )
+        elif not (builds & {"grch37", "hg19", "37", "b37"}):
+            vs.warnings.append(
+                f"Genome build is {vs.genome_builds[0]}, not GRCh37. The COSMIC "
+                "catalogue is GRCh37, but the SBS-96 channels come from the "
+                "trinucleotide context carried in the file, so the signature fit "
+                "is still valid. Only the genomic coordinates differ."
+            )
+
+    if not vs.variants:
+        vs.warnings.append(
+            "No usable variants were read from this file. Check that it is a MAF "
+            "or VCF with chromosome, position, reference and alternate columns."
+        )
+
 
 def sniff_format(text: str, filename: str | None = None) -> str:
     head = text.lstrip()
@@ -394,18 +655,48 @@ def sniff_format(text: str, filename: str | None = None) -> str:
         low = filename.lower()
         if low.endswith(".vcf") or low.endswith(".vcf.gz"):
             return "VCF"
-        if low.endswith(".maf") or low.endswith(".maf.gz") or low.endswith(".txt"):
-            return "MAF"
-    # Fall back on structure: a VCF has a #CHROM line, a MAF has a tab header
-    # whose first field names a chromosome column.
+        for ext in (".maf", ".maf.gz", ".txt", ".tsv", ".csv", ".csv.gz",
+                    ".tsv.gz", ".txt.gz"):
+            if low.endswith(ext):
+                return "MAF"
+    # Fall back on structure: a VCF has a #CHROM line, a MAF has a delimited
+    # header. Any of the usual separators counts, because exports that have
+    # been through Excel or R are comma- or semicolon-separated.
     for line in text.splitlines()[:200]:
         if line.startswith("#CHROM"):
             return "VCF"
         if line.startswith("#"):
             continue
-        if "\t" in line:
+        if any(d in line for d in _DELIMITERS):
             return "MAF"
-    raise IngestError("Could not tell whether this file is a MAF or a VCF")
+    raise IngestError(
+        "Could not tell whether this file is a MAF or a VCF. A MAF needs a "
+        "delimited header row with chromosome, position, reference and "
+        "alternate columns; a VCF needs its ##fileformat=VCF line."
+    )
+
+
+def decode_upload(raw: bytes, filename: str | None = None) -> str:
+    """Turn uploaded bytes into text, transparently un-gzipping if needed.
+
+    People upload the .maf.gz straight off the GDC portal, and a BOM-prefixed
+    UTF-16 export out of Excel is not unheard of either. Neither should be an
+    unhandled error.
+    """
+    if raw[:2] == b"\x1f\x8b":
+        try:
+            raw = gzip.decompress(raw)
+        except OSError as exc:
+            raise IngestError(
+                "This looks like a gzip file but it could not be decompressed "
+                f"({exc}). Try uploading the uncompressed .maf or .vcf."
+            ) from exc
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        try:
+            return raw.decode("utf-16")
+        except UnicodeDecodeError:
+            pass
+    return raw.decode("utf-8", errors="replace")
 
 
 def parse_any(text: str, filename: str | None = None) -> VariantSet:
