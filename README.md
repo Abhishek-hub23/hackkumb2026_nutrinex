@@ -328,7 +328,7 @@ scripts/
   build_reference_tables.py
 app/static/            the self-contained built-in board
 docs/FRONTEND_API.md   the contract for the React team
-tests/                 57 tests
+tests/                 59 tests
 run_eval.py              the one reproducibility command
 EVAL_REPORT.md
 ```

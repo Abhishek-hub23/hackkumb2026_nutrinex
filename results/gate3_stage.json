@@ -79,6 +79,7 @@
         "ANK2",
         "ANK3",
         "APOB",
+        "ATM",
         "ATR",
         "BARD1",
         "BLM",
@@ -86,6 +87,7 @@
         "BRIP1",
         "CACNA1E",
         "CHEK1",
+        "CHEK2",
         "CLSPN",
         "CNTNAP2",
         "CNTNAP5",
@@ -107,9 +109,7 @@
         "FANCC",
         "FANCD2",
         "FANCE",
-        "FANCG",
-        "FANCI",
-        "FANCL"
+        "FANCF"
       ],
       "driver_genes": [
         "BRCA1"
@@ -140,12 +140,13 @@
         "ANK3",
         "APOB",
         "ATM",
-        "ATR",
-        "BARD1",
         "BLM",
         "BRCA1",
+        "BRCA2",
         "CACNA1E",
+        "CHEK1",
         "CHEK2",
+        "CLSPN",
         "CNTNAP2",
         "CNTNAP5",
         "COL11A1",
@@ -165,14 +166,14 @@
         "FANCE",
         "FANCF",
         "FANCI",
+        "FANCL",
+        "FANCM",
         "FAT1",
-        "FAT3",
-        "FAT4",
-        "FBN1",
-        "FBN2"
+        "FAT3"
       ],
       "driver_genes": [
-        "BRCA1"
+        "BRCA1",
+        "BRCA2"
       ],
       "signature_weights": {
         "SBS5": 0.2973,
@@ -196,43 +197,42 @@
         "AHNAK2",
         "ALB",
         "ANK2",
+        "ANK3",
         "APOB",
         "ATM",
         "ATR",
-        "BARD1",
-        "BRCA1",
+        "BLM",
         "BRCA2",
         "CACNA1E",
         "CHEK1",
-        "CHEK2",
+        "CLSPN",
         "CNTNAP2",
         "CNTNAP5",
         "COL11A1",
         "COL22A1",
-        "COL6A3",
         "CSMD1",
+        "CSMD3",
         "DMD",
         "DNAH11",
         "DNAH17",
         "DNAH5",
         "DNAH8",
         "DST",
-        "EEF1A1",
-        "ERCC4",
-        "FANCB",
-        "FANCE",
-        "FANCG",
         "FANCL",
-        "FANCM",
         "FAT1",
-        "FAT3",
         "FAT4",
         "FBN1",
         "FBN2",
-        "FLG"
+        "FLG",
+        "FLG2",
+        "GAPDH",
+        "GOLGA6L2",
+        "GRIN2A",
+        "GRIN2B",
+        "HMCN1",
+        "KCNQ3"
       ],
       "driver_genes": [
-        "BRCA1",
         "BRCA2"
       ],
       "signature_weights": {
@@ -246,5 +246,5 @@
   "therapies_named": [
     "Olaparib"
   ],
-  "runtime_ms": 1139.9
+  "runtime_ms": 1106.7
 }

@@ -335,7 +335,14 @@ the team's own test file. Our position, stated so a judge can check it:
   read-only at `GET /demo` for convenience and is never read by `/analyze`.
 - Synthetic tumours exist for one purpose: gate 1 is defined by the handbook as
   recovery of *known* COSMIC weights, which can only be measured against
-  tumours whose true weights were planted. They never answer a request.
+  tumours whose true weights were planted. They never answer a request. They
+  are also not coordinate-fiction: in the demo fixtures every mutation sits at
+  a genuine coordinate **inside the gene it is labelled with**, chosen so the
+  reference trinucleotide there really is the one its signature channel
+  requires (2,351 of 2,400 in the stage fixture; the remainder are symbols
+  GENCODE does not carry). Gene, coordinate, reference base and channel all
+  agree, which is why `demo/no_context.maf` can have its context read back out
+  of the reference exactly as a real file would.
 - The evidence lookup is the one deliberate lookup table, and it is the
   mechanism the rubric asks for: no row, no therapy on screen.
 
@@ -349,7 +356,7 @@ the team's own test file. Our position, stated so a judge can check it:
   the two gate-2 runs and two ablations over 1,600 real tumours (263 s and 249 s for
   the real cohort, 76 s and 82 s for the simulated one). `python run_eval.py --quick`
   shrinks the simulated arms; the real-cohort arms are not shrunk, because the point of
-  them is the full cohort. Test suite: 57 tests, ≈ 7 s.
+  them is the full cohort. Test suite: 59 tests, ≈ 7 s.
 - **Largest input handled:** a whole-study `data_mutations.txt` of 538,948 mutations
   across 515 tumours (48.6 MB) returned HTTP 200 in 45 s, with the clinical read-out
   withheld and the reason stated. The upload ceiling is 64 MB
