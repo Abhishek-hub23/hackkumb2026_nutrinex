@@ -173,31 +173,68 @@ def analyze(
     # Two inputs produce an answer that LOOKS confident and is not:
     #
     #   * a whole-cohort file, where hundreds of tumours have been pooled into
-    #     one profile. Every number is a cohort average and belongs to no
-    #     patient.
-    #   * a profile with too few mutations to identify, where the top
-    #     signature is whichever one happens to fit the noise.
-    #
-    # In both cases the right behaviour is to keep the numbers visible for
-    # inspection but withhold the clinical read-out, because an unsafe
-    # recommendation is worse than no recommendation.
+    #     one profile. Nothing in it belongs to a patient, so nothing clinical
+    #     may be reported.
+    #   * a profile with too few mutations, or too poor a fit, to identify a
+    #     signature. Here the signature-derived conclusions are unsafe, but a
+    #     directly observed hotspot is not: a KRAS G12D with a CIViC row behind
+    #     it is just as real in a ten-mutation file as in a ten-thousand one.
+    #     So the gate removes the signature-derived claims and keeps the
+    #     variant-level ones, rather than throwing the whole answer away.
     gate = _confidence_gate(vs, profile, fit)
     if gate is not None:
-        board = {
-            **board,
-            "supported_therapies": [],
-            "therapies_with_resistance_evidence": [],
-            "withheld": True,
-            "withheld_reason": gate["reason"],
-            "withheld_therapy_count": gate_count(board),
-            "no_evidence_notice": gate["reason"],
-        }
-        rotation = {"available": False, "reason": gate["reason"]}
-        findings = [{
-            "kind": "not_reportable",
-            "headline": gate["headline"],
-            "detail": gate["reason"],
-        }] + [dict(f, advisory_only=True) for f in findings]
+        if gate["scope"] == "all":
+            withheld = gate_count(board)
+            board = {
+                **board,
+                "supported_therapies": [],
+                "therapies_with_resistance_evidence": [],
+                "withheld": True,
+                "withheld_scope": "all",
+                "withheld_reason": gate["reason"],
+                "withheld_therapy_count": withheld,
+                "no_evidence_notice": gate["reason"],
+            }
+            rotation = {"available": False, "reason": gate["reason"]}
+            findings = [{
+                "kind": "not_reportable",
+                "headline": gate["headline"],
+                "detail": gate["reason"],
+            }] + [dict(f, advisory_only=True) for f in findings]
+        else:
+            before = gate_count(board)
+            matches = [m for m in matches if m.matched_on != "signature"]
+            board = build_oncology_board(matches, n_variants=len(vs))
+            board = {
+                **board,
+                "withheld": True,
+                "withheld_scope": "signature_derived",
+                "withheld_reason": gate["reason"],
+                "withheld_therapy_count": max(0, before - gate_count(board)),
+            }
+            rotation = {"available": False, "reason": gate["reason"]}
+            if recon is not None:
+                rotation = search_rotations(
+                    recon,
+                    [m.row for m in matches if m.is_actionable],
+                    cycles=opt.therapy_cycles,
+                    seed=opt.seed,
+                )
+            notice = {
+                "kind": "signatures_not_reportable",
+                "headline": gate["headline"],
+                "detail": gate["reason"],
+            }
+            # Rebuild the headline list from the filtered matches so no
+            # signature-derived therapy survives in it, then mark the
+            # signature findings themselves as advisory.
+            rebuilt = _headline_findings(fit, recon, pathways, matches)
+            findings = [notice] + [
+                dict(f, advisory_only=True)
+                if f.get("kind") in ("dna_repair_deficiency", "prior_treatment_exposure")
+                else f
+                for f in rebuilt
+            ]
         warnings.insert(0, gate["reason"])
 
     return {
@@ -269,9 +306,15 @@ MIN_WEIGHT_FOR_HEADLINE = 0.10
 
 
 def _confidence_gate(vs, profile, fit) -> dict | None:
-    """Decide whether this input may carry a clinical read-out at all."""
+    """Decide what, if anything, this input may carry as a clinical read-out.
+
+    scope "all"               nothing clinical may be reported
+    scope "signature_derived" signature-based claims are withheld, directly
+                              observed variant evidence is kept
+    """
     if len(vs.sample_ids) > 1:
         return {
+            "scope": "all",
             "headline": f"Not reportable: {len(vs.sample_ids)} tumours in one file",
             "reason": (
                 f"This file contains {len(vs.sample_ids)} different tumour samples, "
@@ -285,24 +328,33 @@ def _confidence_gate(vs, profile, fit) -> dict | None:
     total = int(getattr(profile, "total", 0) or 0)
     if total < MIN_MUTATIONS_FOR_CLINICAL_READOUT:
         return {
-            "headline": f"Not reportable: only {total} usable mutations",
+            "scope": "signature_derived",
+            "headline": f"Signature calls not reportable: only {total} usable mutations",
             "reason": (
                 f"Only {total} mutations could be classified, below the "
-                f"{MIN_MUTATIONS_FOR_CLINICAL_READOUT} needed to tell one "
-                "signature from another. The weights below are shown for "
-                "inspection only and the clinical read-out has been withheld."
+                f"{MIN_MUTATIONS_FOR_CLINICAL_READOUT} needed to tell one COSMIC "
+                "signature from another, so the fitted weights are shown for "
+                "inspection only and no therapy has been recommended on the "
+                "strength of a signature. Directly observed variants are "
+                "unaffected: a named hotspot with an evidence row behind it is "
+                "just as valid in a small file as in a large one."
             ),
         }
     cosine = float(getattr(fit, "reconstruction_cosine", 0.0) or 0.0)
     if cosine < MIN_COSINE_FOR_CLINICAL_READOUT:
         return {
-            "headline": f"Not reportable: profile poorly explained (cosine {cosine:.2f})",
+            "scope": "signature_derived",
+            "headline": (
+                f"Signature calls not reportable: profile poorly explained "
+                f"(cosine {cosine:.2f})"
+            ),
             "reason": (
                 f"The fitted signatures reconstruct this profile with cosine "
                 f"{cosine:.3f}, below the {MIN_COSINE_FOR_CLINICAL_READOUT:.2f} "
-                "threshold. The mutation pattern is not well described by the "
-                "COSMIC catalogue, which usually means too few mutations or a "
-                "sequencing artefact, so the clinical read-out has been withheld."
+                "threshold, so the mutation pattern is not well described by the "
+                "COSMIC catalogue. No therapy has been recommended on the "
+                "strength of a signature. Directly observed variant evidence is "
+                "unaffected."
             ),
         }
     return None

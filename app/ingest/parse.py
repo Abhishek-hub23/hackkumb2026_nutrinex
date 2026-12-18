@@ -54,6 +54,7 @@ class VariantSet:
     warnings: list[str] = field(default_factory=list)
     columns_seen: list[str] = field(default_factory=list)
     genome_builds: list[str] = field(default_factory=list)
+    context_source: str | None = None
 
     def snvs(self) -> list[Variant]:
         return [v for v in self.variants if v.kind == "SNV"]
@@ -440,6 +441,7 @@ def parse_maf(text: str) -> VariantSet:
 
     vs.sample_ids = sorted(samples)
     vs.genome_builds = sorted(builds)
+    fill_missing_context(vs)
     _add_ingest_warnings(vs, had_context_column="context" in cols)
 
     if delimiter != "\t":
@@ -582,11 +584,70 @@ def parse_vcf(text: str) -> VariantSet:
         raise IngestError("VCF file contains no variant records")
 
     vs.sample_ids = sample_names
+    fill_missing_context(vs)
     _add_ingest_warnings(vs, had_context_column=had_context)
     return vs
 
 
 # ----------------------------------------------------------------- dispatch
+
+
+# How many variants to sample when deciding which reference build a file is on.
+BUILD_DETECTION_SAMPLE = 300
+
+
+def fill_missing_context(vs: "VariantSet") -> None:
+    """Derive trinucleotide context for SNVs that arrived without one.
+
+    Most MAF and VCF exports carry no context column, and without context the
+    96-channel profile collapses to 6 channels, where the COSMIC fit is close
+    to meaningless. Rather than accept that, we look the context up in the
+    bundled reference-sequence resource.
+
+    The genome build is not taken on trust. We sample the file's own variants,
+    ask each candidate source what base it holds at those positions, and use
+    the source whose bases agree with the file's reference alleles. A file with
+    no build column, a wrong one, or an unfamiliar spelling is handled the same
+    way as a correct one.
+    """
+    from app.ingest.context import choose_source
+
+    missing = [v for v in vs.snvs() if v.sbs96 is None]
+    if not missing:
+        return
+
+    step = max(1, len(missing) // BUILD_DETECTION_SAMPLE)
+    probe = [(v.chrom, v.pos, v.ref) for v in missing[::step][:BUILD_DETECTION_SAMPLE]]
+    chosen = choose_source(probe)
+    if chosen is None:
+        return
+    source, build, agreement, checked = chosen
+
+    filled = 0
+    for v in missing:
+        tri = source.trinucleotide(v.chrom, v.pos)
+        if tri and len(tri) == 3 and tri[1] == v.ref:
+            v.context = tri
+            _assign_sbs96(v)
+            if v.sbs96 is not None:
+                filled += 1
+    if filled:
+        vs.context_source = build
+        vs.warnings.append(
+            f"No usable context column, so the trinucleotide context was read "
+            f"from the bundled {build} reference for {filled} of {len(missing)} "
+            f"SNVs, giving full 96-channel resolution. The build was identified "
+            f"from the file's own reference alleles ({agreement:.0%} agreement "
+            f"over {checked} checked positions), not from a column."
+        )
+    elif checked:
+        vs.warnings.append(
+            f"The bundled reference could not supply context for any SNV "
+            f"(best match {build}, {agreement:.0%} allele agreement). Positions "
+            "may fall outside the bundled exome intervals, or be on a build "
+            "that is not bundled. Set NUTRINEX_GENOME_FASTA to a full genome "
+            "FASTA to cover any position."
+        )
 
 
 def _add_ingest_warnings(vs: VariantSet, had_context_column: bool) -> None:
@@ -609,7 +670,7 @@ def _add_ingest_warnings(vs: VariantSet, had_context_column: bool) -> None:
             "No VAF or allele-count columns found. Clonal reconstruction needs "
             "VAF (or t_ref_count / t_alt_count) and will be skipped."
         )
-    if not had_context_column and n_ctx:
+    if not had_context_column and n_ctx and vs.context_source is None:
         vs.warnings.append("Trinucleotide context was recovered from flanking-base fields.")
 
     # A whole-cohort file dropped in by mistake is the single most likely way
