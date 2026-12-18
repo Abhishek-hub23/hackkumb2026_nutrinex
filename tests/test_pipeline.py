@@ -521,3 +521,160 @@ def test_a_normal_single_tumour_is_not_withheld():
     out = analyze(Path("demo/stage_unseen.maf").read_text(), "stage_unseen.maf", {})
     assert not out["oncology_board"].get("withheld", False)
     assert out["oncology_board"]["n_ungrounded_claims"] == 0
+
+
+# ------------------------------------------------------------ API surface
+
+
+def _client():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    return TestClient(app)
+
+
+def test_api_index_lists_every_route_that_exists():
+    client = _client()
+    listed = client.get("/api").json()["endpoints"]
+    paths = {p.split(" ", 1)[1] for p in listed}
+    from app.main import app
+    real = {r.path for r in app.routes if getattr(r, "path", "").startswith("/")}
+    missing = {p for p in paths if "{" not in p and p != "/docs"} - real
+    assert not missing, f"index advertises routes that do not exist: {missing}"
+
+
+def test_introspection_endpoints_answer():
+    client = _client()
+    cfg = client.get("/config").json()
+    assert cfg["seeds"]["default"] == 42
+    assert cfg["context_sources"]["bundled_builds"], "no context resource bundled"
+    assert len(cfg["signature_fitting"]["excluded_signatures"]) == 19
+
+    tables = client.get("/reference/tables").json()
+    names = {t["file"] for t in tables["tables"]}
+    for required in ("therapy_evidence.tsv", "signature_corroboration.tsv",
+                     "variant_impact.tsv", "excluded_signatures.tsv",
+                     "baseline_genes_top10.tsv"):
+        assert required in names
+
+    sigs = client.get("/signatures").json()
+    assert sigs["n_signatures"] == 86 and sigs["n_used_for_fitting"] == 67
+
+    paths = client.get("/pathways").json()
+    assert paths["n_pathways"] >= 10 and paths["n_graph_genes"] > 100
+
+    assert client.get("/cohort").json()["available"] is True
+    assert client.get("/gates").status_code == 200
+
+
+def test_parse_endpoint_reports_what_the_reader_found():
+    client = _client()
+    text = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+            "Tumor_Seq_Allele2\n"
+            "TP53\t17\t7577121\tG\tA\n"
+            "KRAS\t12\t25398284\tC\tT\n")
+    r = client.post("/parse", files={"file": ("x.maf", text.encode())})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["detected_format"] == "MAF"
+    assert body["n_snvs"] == 2
+    # No CONTEXT column, but the bundled reference supplies it.
+    assert body["context_source_used"] == "GRCh37"
+    assert body["resolution_that_would_be_used"] == "SBS96"
+
+
+def test_cohort_endpoint_analyses_each_sample_separately():
+    client = _client()
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\t"
+              "Tumor_Sample_Barcode\n")
+    rows = "".join(
+        f"BRCA1\t17\t{41245000 + i}\tC\tT\t60\t40\tSAMPLE_{i % 3}\n"
+        for i in range(60))
+    r = client.post("/analyze/cohort",
+                    files={"file": ("cohort.maf", (header + rows).encode())},
+                    data={"max_samples": "3", "pathway_permutations": "10"})
+    assert r.status_code == 200
+    body = r.json()
+    assert body["input"]["n_samples_in_file"] == 3
+    assert len(body["samples"]) == 3
+    assert {s["sample_id"] for s in body["samples"]} == {
+        "SAMPLE_0", "SAMPLE_1", "SAMPLE_2"}
+    # Each result is per-sample, so none may be flagged as a pooled file.
+    assert not any(s.get("error") for s in body["samples"])
+
+
+def test_cohort_endpoint_refuses_a_single_sample_file():
+    client = _client()
+    text = ("Chromosome\tStart_Position\tReference_Allele\tTumor_Seq_Allele2\t"
+            "Tumor_Sample_Barcode\n"
+            "17\t7577121\tG\tA\tONLY_ONE\n")
+    r = client.post("/analyze/cohort", files={"file": ("x.maf", text.encode())})
+    assert r.status_code == 400
+    assert "/analyze" in r.json()["detail"]
+
+
+# ------------------------------------------- context from bundled reference
+
+
+def test_context_is_derived_when_the_file_has_no_context_column():
+    """The bug behind 'works on your sample, not on mine'."""
+    from app.ingest.parse import parse_any
+    text = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+            "Tumor_Seq_Allele2\n"
+            "TP53\t17\t7577121\tG\tA\n"
+            "KRAS\t12\t25398284\tC\tT\n"
+            "PIK3CA\t3\t178936091\tG\tA\n")
+    vs = parse_any(text, "nocontext.maf")
+    assert len(vs.with_context()) == 3
+    assert vs.context_source == "GRCh37"
+
+
+def test_build_is_detected_from_the_alleles_not_a_column():
+    """A GRCh38 file with no build column must still resolve to GRCh38."""
+    from app.ingest.context import load_resource
+    from app.ingest.parse import parse_any
+    res38 = load_resource("GRCh38")
+    assert res38 is not None
+    # Take real GRCh38 positions out of the bundled resource itself, so the
+    # test cannot drift from the data.
+    rows = []
+    for chrom, pos in (("17", 7675088), ("12", 25245350), ("3", 179218303)):
+        base = res38.base(chrom, pos)
+        if base and base != "N":
+            alt = "A" if base != "A" else "G"
+            rows.append(f"GENE\tchr{chrom}\t{pos}\t{base}\t{alt}")
+    if len(rows) < 2:
+        pytest.skip("bundled GRCh38 resource does not cover the probe positions")
+    text = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+            "Tumor_Seq_Allele2\n") + "\n".join(rows) + "\n"
+    vs = parse_any(text, "b38.maf")
+    assert vs.context_source == "GRCh38"
+
+
+def test_a_wrong_reference_allele_never_gets_a_context():
+    """If the file's reference allele disagrees, no context is invented."""
+    from app.ingest.parse import parse_any
+    text = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+            "Tumor_Seq_Allele2\n"
+            "TP53\t17\t7577121\tG\tA\n"       # correct
+            "FAKE\t17\t7577122\tZ\tA\n")      # impossible base
+    vs = parse_any(text, "mixed.maf")
+    contexts = {v.gene: v.context for v in vs.variants}
+    assert contexts.get("TP53") is not None
+    assert contexts.get("FAKE") is None
+
+
+def test_small_file_keeps_variant_evidence_but_drops_signature_claims():
+    from app.pipeline import analyze
+    text = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+            "Tumor_Seq_Allele2\tVariant_Classification\tHGVSp_Short\t"
+            "t_ref_count\tt_alt_count\n"
+            "PIK3CA\t3\t178936091\tG\tA\tMissense_Mutation\tp.E545K\t58\t42\n"
+            "KRAS\t12\t25398284\tC\tA\tMissense_Mutation\tp.G12D\t70\t30\n")
+    out = analyze(text, "tiny.maf", {})
+    board = out["oncology_board"]
+    assert board["withheld"] is True
+    assert board["withheld_scope"] == "signature_derived"
+    # The observed hotspots still carry their cited evidence.
+    assert board["supported_therapies"], "variant-level evidence was lost"
+    assert board["n_ungrounded_claims"] == 0

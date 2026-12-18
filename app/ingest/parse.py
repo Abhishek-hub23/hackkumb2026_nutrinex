@@ -361,9 +361,15 @@ def parse_maf(text: str) -> VariantSet:
             # Not a variant: the alternate column is repeating the reference.
             skipped_reference_only += 1
             continue
+        if len(ref) == 1 and len(alt) == 1 and not (
+                ref.upper() in BASES and alt.upper() in BASES):
+            # A single-base allele that is not A, C, G or T carries no
+            # substitution information, and letting it through would both
+            # pollute the SBS profile and drag down the reference-allele check
+            # that picks the genome build.
+            skipped_ambiguous_base += 1
+            continue
         if "N" in ref.upper() or "N" in alt.upper():
-            # An N in either allele carries no substitution information and
-            # would pollute the SBS profile.
             skipped_ambiguous_base += 1
             continue
 
