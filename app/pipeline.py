@@ -16,6 +16,7 @@ from app.clonal.reconstruct import reconstruct
 from app.clonal.therapy import attribute_signatures_per_clone, search_rotations
 from app.evidence.lookup import build_oncology_board, match_evidence
 from app.ingest.parse import VariantSet, parse_any
+from app.ingest.quality import assess as assess_input
 from app.pathway.aggregate import score_pathways
 from app.predict.model import CANONICAL_TOP10
 from app.signatures.catalog import (
@@ -237,9 +238,35 @@ def analyze(
             ]
         warnings.insert(0, gate["reason"])
 
+    # ---- 9. input quality verdict -----------------------------------
+    #
+    # Decided last because it needs the fit, but reported FIRST, because a
+    # cosine similarity printed above a quiet warning reads as a result. If
+    # the file is rejected, nothing downstream of the profile is reportable
+    # and the response says so in its opening field.
+    quality = assess_input(
+        vs, profile, fit,
+        min_mutations=MIN_MUTATIONS_FOR_CLINICAL_READOUT,
+        min_cosine=MIN_COSINE_FOR_CLINICAL_READOUT,
+    )
+    if quality["status"] == "rejected":
+        rejection = {
+            "kind": "input_rejected",
+            "headline": "File rejected: " + quality["verdict"],
+            "detail": " ".join(quality["blocking_reasons"]),
+        }
+        findings = [rejection] + [
+            dict(f, advisory_only=True) for f in findings
+            if f.get("kind") != "input_rejected"
+        ]
+        for reason in reversed(quality["blocking_reasons"]):
+            if reason not in warnings:
+                warnings.insert(0, reason)
+
     return {
         "nutrinex_version": VERSION,
         "seed": opt.seed,
+        "input_quality": quality,
         "input": {
             "filename": filename,
             "detected_format": vs.source_format,
@@ -252,6 +279,14 @@ def analyze(
         },
         "headline_findings": findings,
         "signatures": {
+            # Read this first. When false, every number below it is a
+            # diagnostic, not a finding, and must not be displayed as a
+            # result.
+            "reportable": quality["signatures_reportable"],
+            "not_reportable_reason": (
+                None if quality["signatures_reportable"]
+                else quality["verdict"]
+            ),
             "resolution": profile.resolution,
             "reference_catalogue": fit_catalog.name,
             "candidate_signatures": len(fit_catalog),

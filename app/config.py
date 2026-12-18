@@ -75,3 +75,26 @@ MAX_CLONES = 6
 # Optional: a local GRCh37/38 FASTA for deriving trinucleotide context when the
 # input file does not carry it. Never required; never fetched over the network.
 GENOME_FASTA = os.environ.get("NUTRINEX_GENOME_FASTA") or None
+
+
+# ---------------------------------------------------------------- input gates
+# Thresholds for the up-front input-quality verdict (app/ingest/quality.py).
+# They are here, not inline, so the whole admissions policy can be read in one
+# place and changed without touching the checking code.
+
+# Below this many variants no aggregate read-out means anything.
+MIN_VARIANTS_FOR_ANY_READOUT = 5
+# Above this fraction of unusable rows the file is treated as malformed rather
+# than partly readable.
+MAX_UNUSABLE_ROW_FRACTION = 0.50
+# Below this many substitutions there is no point attempting an SBS profile.
+MIN_SNVS_FOR_ANY_PROFILE = 3
+# A real export always loses a few rows (ambiguous bases, odd alleles) and a
+# few positions to context lookup. Below these the loss is normal and the file
+# is not flagged; a verdict that goes amber on every genuine file teaches the
+# reader to ignore it.
+TOLERATED_ROW_SKIP_FRACTION = 0.05
+TOLERATED_CONTEXT_GAP_FRACTION = 0.10
+# A reference-allele verdict needs enough covered positions to mean anything.
+# Below this many, only a total absence of agreement is treated as decisive.
+MIN_POSITIONS_FOR_REFERENCE_VERDICT = 10
