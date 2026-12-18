@@ -31,14 +31,25 @@ HARNESS = r"""
 const __els = {};
 class El {
   constructor(id){ this.id=id; this._html=""; this._text="";
-                   this.classList={add(){},remove(){}}; }
+                   this._classes=new Set();
+                   const cl=this._classes;
+                   this.classList={add:c=>cl.add(c), remove:c=>cl.delete(c),
+                                   toggle:(c,on)=>{on?cl.add(c):cl.delete(c);},
+                                   contains:c=>cl.has(c)}; }
   set innerHTML(v){ this._html=String(v); } get innerHTML(){ return this._html; }
   set textContent(v){ this._text=String(v); } get textContent(){ return this._text; }
   set onchange(f){} set onclick(f){}
+  set className(v){ this._className=String(v); } get className(){ return this._className||""; }
+  querySelectorAll(){ return []; }
   scrollIntoView(){}
   get files(){ return []; }
 }
-globalThis.document = { getElementById: id => (__els[id] ||= new El(id)) };
+globalThis.document = {
+  getElementById: id => (__els[id] ||= new El(id)),
+  // render() greys out the result panels when the input verdict rejects the
+  // file. There are no panels in this harness, so the sweep is a no-op.
+  querySelectorAll: () => [],
+};
 globalThis.alert = m => { throw new Error("alert(): " + m); };
 globalThis.fetch = async () => { throw new Error("network not available"); };
 globalThis.FormData = class { append(){} };
@@ -49,7 +60,7 @@ globalThis.__els = __els;
 TAIL = r"""
 const data = require(process.argv[2]);
 render(data);
-const regions = ["kpi","findings","sigs","clones","paths","therapies",
+const regions = ["verdict","kpi","findings","sigs","clones","paths","therapies",
                  "sbsplot","tree","fish","rotation","policy","disclaimer"];
 const problems = [];
 for (const id of regions) {

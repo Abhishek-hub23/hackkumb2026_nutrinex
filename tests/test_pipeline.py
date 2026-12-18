@@ -502,7 +502,13 @@ def test_clinical_readout_is_withheld_for_a_pooled_cohort_file():
     assert board["withheld"] is True
     assert board["supported_therapies"] == []
     assert out["therapy_rotation"]["available"] is False
-    assert out["headline_findings"][0]["kind"] == "not_reportable"
+    # A pooled cohort file now also fails the up-front input-quality check, so
+    # the rejection leads the findings rather than the softer withheld notice.
+    # Either way nothing clinical may be reported from it.
+    assert out["headline_findings"][0]["kind"] in ("input_rejected",
+                                                   "not_reportable")
+    assert out["input_quality"]["status"] == "rejected"
+    assert out["signatures"]["reportable"] is False
 
 
 def test_clinical_readout_is_withheld_when_there_are_too_few_mutations():
@@ -714,3 +720,136 @@ def test_synthetic_fixtures_sit_at_real_coordinates():
                 outside += 1
     assert inside > 1000
     assert outside / max(1, inside + outside) < 0.05
+
+
+# --------------------------------------------------------- input quality
+
+def _maf(rows: str, extra_cols: str = "") -> str:
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count" + extra_cols + "\n")
+    return header + rows
+
+
+def test_a_real_sample_passes_every_input_check():
+    """A genuine TCGA tumour must come back clean, not amber.
+
+    A verdict that flags every real file teaches whoever reads it to ignore
+    the verdict, which is worse than not having one.
+    """
+    from app.pipeline import analyze
+    import app.samples as S
+    if not S.ids():
+        pytest.skip("no bundled samples")
+    out = analyze(S.read("melanoma_uv"), "melanoma_uv.maf",
+                  AnalysisOptions(bootstrap=0, pathway_permutations=20))
+    q = out["input_quality"]
+    assert q["status"] == "ok", [c for c in q["checks"] if c["status"] != "pass"]
+    assert q["signatures_reportable"] is True
+    assert out["signatures"]["reportable"] is True
+
+
+def test_invented_coordinates_are_rejected_before_any_number_is_reported():
+    """The core of the complaint: a wrong file must not show a cosine.
+
+    Positions with reference alleles that do not match the genome cannot be
+    real somatic calls. The file is rejected on that alone, and nothing
+    derived from it may be marked reportable.
+    """
+    import random
+    from app.pipeline import analyze
+    rng = random.Random(11)
+    rows = ""
+    for i in range(80):
+        pos = rng.randint(1_000_000, 120_000_000)
+        ref = rng.choice("ACGT")
+        alt = rng.choice([b for b in "ACGT" if b != ref])
+        rows += f"GENE{i}\t17\t{pos}\t{ref}\t{alt}\t70\t30\n"
+    out = analyze(_maf(rows), "invented.maf",
+                  AnalysisOptions(bootstrap=0, pathway_permutations=10))
+    q = out["input_quality"]
+    assert q["status"] == "rejected"
+    assert out["signatures"]["reportable"] is False
+    assert out["signatures"]["not_reportable_reason"]
+    assert out["headline_findings"][0]["kind"] == "input_rejected"
+    assert not (out["oncology_board"].get("supported_therapies") or [])
+    coord = next(c for c in q["checks"] if c["check"] == "genomic_coordinates")
+    assert coord["status"] == "fail"
+
+
+def test_a_shredded_file_is_rejected_rather_than_partially_believed():
+    from app.pipeline import analyze
+    rows = "GENE\t1\t\t\t\t1\t1\n" * 90
+    rows += "TP53\t17\t7577121\tG\tA\t70\t30\n" * 10
+    out = analyze(_maf(rows), "shredded.maf",
+                  AnalysisOptions(bootstrap=0, pathway_permutations=10))
+    assert out["input_quality"]["status"] == "rejected"
+    integrity = next(c for c in out["input_quality"]["checks"]
+                     if c["check"] == "row_integrity")
+    assert integrity["status"] == "fail"
+
+
+def test_an_unreadable_file_gets_the_same_verdict_shape():
+    """A frontend should need one rendering path, not two."""
+    from app.ingest.quality import unreadable
+    v = unreadable("MAF is missing a required column for 'chrom'")
+    assert v["status"] == "rejected"
+    assert v["signatures_reportable"] is False
+    assert v["blocking_reasons"]
+    assert v["checks"][0]["status"] == "fail"
+
+
+def test_reference_alleles_are_verified_even_when_context_is_supplied():
+    """A file with its own CONTEXT column still gets its coordinates checked.
+
+    Without this, the one check that can tell genuine data from invented data
+    would be skipped by exactly the files that look most complete.
+    """
+    from app.ingest.parse import parse_maf
+    import app.samples as S
+    if not S.ids():
+        pytest.skip("no bundled samples")
+    vs = parse_maf(S.read("melanoma_uv"))
+    assert vs.reference_positions_checked > 0
+    assert vs.reference_agreement is not None
+    assert vs.reference_agreement > 0.9
+
+
+def test_bundled_samples_recover_their_published_etiology():
+    """Each shipped tumour must still show the signature it is labelled with."""
+    from app.pipeline import analyze
+    import app.samples as S
+    if not S.ids():
+        pytest.skip("no bundled samples")
+    failures = []
+    for sid in S.ids():
+        out = analyze(S.read(sid), sid + ".maf",
+                      AnalysisOptions(bootstrap=0, pathway_permutations=10))
+        score = S.score_recovery(sid, out)
+        if not score["recovered"]:
+            failures.append((sid, score["observed_weights"]))
+    assert not failures, failures
+
+
+def test_sample_endpoints_serve_provenance_and_score_the_result():
+    from fastapi.testclient import TestClient
+    from app.main import app
+    import app.samples as S
+    if not S.ids():
+        pytest.skip("no bundled samples")
+    client = TestClient(app)
+    index = client.get("/samples")
+    assert index.status_code == 200
+    body = index.json()
+    assert body["n_samples"] == len(S.ids())
+    for entry in body["samples"]:
+        assert entry["citation"] and entry["sample_barcode"]
+        assert entry["available"] is True
+    one = client.get("/samples/" + S.ids()[0])
+    assert one.status_code == 200
+    assert client.get("/samples/does_not_exist").status_code == 404
+    run = client.post("/analyze/sample/ovarian_hrd?bootstrap=0")
+    assert run.status_code == 200
+    payload = run.json()
+    assert payload["expectation"]["known"] is True
+    assert payload["expectation"]["recovered"] is True
+    assert payload["sample"]["study"].startswith("ov_tcga")
