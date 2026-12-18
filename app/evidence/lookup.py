@@ -35,6 +35,42 @@ ACTIVATING_CLASSES = {"missense_mutation", "in_frame_del", "in_frame_ins",
 # evidence.
 SIGNATURE_EVIDENCE_MIN_WEIGHT = 0.10
 
+# Corroboration.
+#
+# A single loss-of-function call in a DNA-repair gene is weak evidence on its
+# own: sequencing noise, a passenger in a hypermutated background, or a
+# monoallelic variant with no functional consequence all look the same in a
+# MAF. The mutational signature is the functional readout -- if mismatch repair
+# has genuinely failed, the tumour carries an MMR signature.
+#
+# So for genes whose therapy claim rests on a pathway being broken, NutriNex
+# checks whether the recovered signature profile agrees. A claim that is not
+# corroborated is still reported, with its citation, but it is reported
+# separately and is never fed to the therapy simulator.
+#
+# Without this check a tumour with one random MLH1 nonsense call and no MMR
+# signature at all would surface a tissue-agnostic immunotherapy claim. That is
+# a grounded row and a clinically wrong recommendation at the same time.
+CORROBORATING_SIGNATURES: dict[str, tuple[str, ...]] = {
+    # mismatch repair
+    "MLH1": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
+    "MSH2": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
+    "MSH6": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
+    "PMS2": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
+    "EPCAM": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
+    # homologous recombination
+    "BRCA1": ("SBS3",),
+    "BRCA2": ("SBS3",),
+    # polymerase proofreading
+    "POLE": ("SBS10a", "SBS10b", "SBS14", "SBS28"),
+    # base excision repair
+    "MUTYH": ("SBS36",),
+    "NTHL1": ("SBS30",),
+}
+
+# Minimum weight for a signature to count as corroborating.
+CORROBORATION_MIN_WEIGHT = 0.05
+
 
 @dataclass
 class EvidenceMatch:
@@ -43,6 +79,13 @@ class EvidenceMatch:
     matched_value: str
     supporting_variants: list[str] = field(default_factory=list)
     clone_id: int | None = None
+    corroboration: str = "not_applicable"  # corroborated | not_corroborated | not_applicable
+    corroboration_detail: str = ""
+
+    @property
+    def is_actionable(self) -> bool:
+        """Safe to put in front of a clinician as a supported therapy."""
+        return self.corroboration in ("corroborated", "not_applicable")
 
     def to_dict(self) -> dict:
         r = self.row
@@ -59,6 +102,8 @@ class EvidenceMatch:
             "disease_context": r["disease"],
             "matched_on": self.matched_on,
             "matched_value": self.matched_value,
+            "signature_corroboration": self.corroboration,
+            "signature_corroboration_detail": self.corroboration_detail,
             "supporting_variants": self.supporting_variants,
             "clone_id": self.clone_id,
             "citation": {
@@ -179,6 +224,35 @@ def _class_consistent(row: dict, variants: list[Variant]) -> bool:
     return False
 
 
+def _assess_corroboration(
+    gene: str, signature_weights: dict[str, float]
+) -> tuple[str, str]:
+    """Does the signature profile support a pathway-failure claim for this gene?"""
+    expected = CORROBORATING_SIGNATURES.get(gene.upper())
+    if not expected:
+        return "not_applicable", (
+            "This claim rests on the variant itself, not on a pathway being "
+            "broken, so no signature corroboration applies."
+        )
+    present = {
+        s: w for s, w in signature_weights.items()
+        if s in expected and w >= CORROBORATION_MIN_WEIGHT
+    }
+    if present:
+        listed = ", ".join(f"{s} at {w:.1%}" for s, w in
+                           sorted(present.items(), key=lambda kv: -kv[1]))
+        return "corroborated", (
+            f"The mutational signature profile agrees: {listed}. The pathway "
+            f"really has failed, not just this one gene call."
+        )
+    return "not_corroborated", (
+        f"No corroborating signature found. A functional defect in {gene} would "
+        f"be expected to leave one of {', '.join(expected)} in the mutation "
+        f"profile, and none reaches {CORROBORATION_MIN_WEIGHT:.0%} of the "
+        f"burden. Treat this gene call as unconfirmed."
+    )
+
+
 def match_evidence(
     vs: VariantSet,
     signature_weights: dict[str, float] | None = None,
@@ -213,6 +287,11 @@ def match_evidence(
                 matches.append(EvidenceMatch(
                     row=row, matched_on="signature",
                     matched_value=f"{gene} weight {weight:.3f}",
+                    corroboration="corroborated",
+                    corroboration_detail=(
+                        f"The signature is itself the biomarker: {gene} carries "
+                        f"{weight:.1%} of the mutation burden."
+                    ),
                 ))
             continue
 
@@ -230,11 +309,20 @@ def match_evidence(
                 continue
             seen.add(key_base)
             clone = clone_assignments.get(hit_specific[0].key())
+            corr, corr_detail = _assess_corroboration(gene, signature_weights)
+            if row["alteration_type"] == "specific_variant":
+                # A named hotspot is evidence in its own right.
+                corr, corr_detail = "not_applicable", (
+                    "The exact protein change the evidence row names was "
+                    "observed, so the claim does not depend on signature "
+                    "corroboration."
+                )
             matches.append(EvidenceMatch(
                 row=row, matched_on="specific_variant",
                 matched_value=hit_specific[0].protein_change or row["alteration"],
                 supporting_variants=[v.key() for v in hit_specific],
                 clone_id=clone,
+                corroboration=corr, corroboration_detail=corr_detail,
             ))
             continue
 
@@ -251,11 +339,13 @@ def match_evidence(
                 continue
             seen.add(key_base)
             clone = clone_assignments.get(relevant[0].key())
+            corr, corr_detail = _assess_corroboration(gene, signature_weights)
             matches.append(EvidenceMatch(
                 row=row, matched_on="gene",
                 matched_value=f"{gene} {row['alteration']}",
                 supporting_variants=[v.key() for v in relevant[:8]],
                 clone_id=clone,
+                corroboration=corr, corroboration_detail=corr_detail,
             ))
 
     # Highest-confidence evidence first.
@@ -269,6 +359,35 @@ def match_evidence(
     return matches
 
 
+def _group_by_drug(matches: list[EvidenceMatch]) -> list[dict]:
+    """Collapse several biomarkers supporting the same drug into one entry.
+
+    Four separate MMR genes backing pembrolizumab is one clinical
+    recommendation with four supporting biomarkers, not four recommendations.
+    """
+    grouped: dict[str, list[EvidenceMatch]] = {}
+    for m in matches:
+        grouped.setdefault(m.row["drug"], []).append(m)
+
+    level_rank = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "": 5}
+    out = []
+    for drug, group in grouped.items():
+        group.sort(key=lambda m: level_rank.get(m.row["evidence_level"], 5))
+        best = group[0]
+        out.append({
+            "drug": drug,
+            "direction": best.row["evidence_direction"],
+            "best_evidence_level": best.row["evidence_level"],
+            "n_supporting_biomarkers": len(group),
+            "signature_corroborated": any(m.corroboration == "corroborated" for m in group),
+            "clones_involved": sorted({m.clone_id for m in group if m.clone_id is not None}),
+            "biomarkers": [m.to_dict() for m in group],
+        })
+    out.sort(key=lambda d: (level_rank.get(d["best_evidence_level"], 5),
+                            not d["signature_corroborated"], d["drug"]))
+    return out
+
+
 def build_oncology_board(
     matches: list[EvidenceMatch],
     *,
@@ -276,12 +395,19 @@ def build_oncology_board(
 ) -> dict:
     """The explainable oncology board payload.
 
-    Separates therapies the tumour's biomarkers support from those the same
-    biomarkers argue against, and states plainly when nothing is grounded.
+    Three tiers, deliberately:
+      supported_therapies                 grounded AND corroborated
+      unconfirmed_gene_level_findings     grounded but NOT corroborated by the
+                                          signature profile, so shown with the
+                                          reason rather than recommended
+      therapies_with_resistance_evidence  biomarkers arguing against a drug
     """
-    sensitivity = [m for m in matches if m.row["evidence_direction"] == "sensitivity"]
+    actionable = [m for m in matches if m.is_actionable]
+    unconfirmed = [m for m in matches if not m.is_actionable]
+
+    sensitivity = [m for m in actionable if m.row["evidence_direction"] == "sensitivity"]
     resistance = [m for m in matches if m.row["evidence_direction"] == "resistance"]
-    prognostic = [m for m in matches if m.row["evidence_direction"] == "prognostic"]
+    prognostic = [m for m in actionable if m.row["evidence_direction"] == "prognostic"]
 
     all_rows = load_evidence()
     sources = sorted({r["source_db"] for r in all_rows})
@@ -289,18 +415,28 @@ def build_oncology_board(
     board = {
         "grounding_policy": (
             "Every therapy named below comes from a row in the bundled evidence "
-            "table, reproduced with its citation. NutriNex has no path that can "
-            "name a therapy without a matching row. Where no row matches, the "
-            "board reports that instead of suggesting anything."
+            "table, reproduced with its citation. NutriNex has no code path that "
+            "can name a therapy without a matching row. Where no row matches, "
+            "the board says so instead of suggesting anything."
+        ),
+        "corroboration_policy": (
+            "A therapy claim that rests on a DNA-repair pathway being broken is "
+            "only promoted to a supported therapy when the mutational signature "
+            "profile agrees that the pathway has actually failed. Grounded but "
+            "uncorroborated gene calls are listed separately, with the reason, "
+            "rather than recommended."
         ),
         "evidence_table": {
             "file": EVIDENCE_FILE.name,
             "total_rows": len(all_rows),
             "source_databases": sources,
             "rows_matched_by_this_tumour": len(matches),
+            "rows_corroborated": len(actionable),
+            "rows_uncorroborated": len(unconfirmed),
         },
-        "supported_therapies": [m.to_dict() for m in sensitivity],
-        "therapies_with_resistance_evidence": [m.to_dict() for m in resistance],
+        "supported_therapies": _group_by_drug(sensitivity),
+        "therapies_with_resistance_evidence": _group_by_drug(resistance),
+        "unconfirmed_gene_level_findings": [m.to_dict() for m in unconfirmed],
         "prognostic_evidence": [m.to_dict() for m in prognostic],
         "n_ungrounded_claims": 0,
         "disclaimer": (
@@ -311,12 +447,16 @@ def build_oncology_board(
         ),
     }
 
-    if not matches:
+    if not sensitivity and not resistance:
         board["no_evidence_notice"] = (
-            f"None of the {n_variants} variants in this file, and none of the "
-            f"recovered signatures, matched any row in the bundled evidence "
-            f"table ({len(all_rows)} rows). No therapy is named. That is the "
-            f"correct output, not a failure: a tumour with no actionable "
-            f"biomarker should produce no therapy claim."
+            f"No therapy is named for this tumour. "
+            + (f"{len(unconfirmed)} evidence rows matched at gene level but none "
+               f"was corroborated by the mutational signature profile. "
+               if unconfirmed else
+               f"None of the {n_variants} variants, and none of the recovered "
+               f"signatures, matched any of the {len(all_rows)} rows in the "
+               f"bundled evidence table. ")
+            + "That is the correct output, not a failure: a tumour with no "
+              "confirmed actionable biomarker should produce no therapy claim."
         )
     return board

@@ -1,0 +1,54 @@
+{
+  "sample_id": "STAGE-UNSEEN-01",
+  "seed": 20261219,
+  "file": "demo/stage_unseen.maf",
+  "n_mutations": 2400,
+  "true_signature_weights": {
+    "SBS1": 0.1265,
+    "SBS18": 0.3308,
+    "SBS3": 0.1597,
+    "SBS40a": 0.1636,
+    "SBS5": 0.2194
+  },
+  "hidden_dna_repair_signature": "SBS3",
+  "hidden_signature_weight": 0.1597,
+  "true_clones": [
+    {
+      "clone_id": 0,
+      "true_ccf": 1.0,
+      "fraction_of_mutations": 0.62,
+      "role": "trunk"
+    },
+    {
+      "clone_id": 1,
+      "true_ccf": 0.52,
+      "fraction_of_mutations": 0.27,
+      "role": "branch"
+    },
+    {
+      "clone_id": 2,
+      "true_ccf": 0.11,
+      "fraction_of_mutations": 0.11,
+      "role": "branch"
+    }
+  ],
+  "resistant_branch": {
+    "clone_index": 2,
+    "true_ccf": 0.11,
+    "n_mutations": 233,
+    "median_vaf": 0.0376,
+    "driver_genes": [
+      "BRCA2",
+      "ATM"
+    ]
+  },
+  "trunk_driver_genes": [
+    "PALB2",
+    "RAD51C",
+    "FANCD2",
+    "BARD1",
+    "CHEK2"
+  ],
+  "canonical_hotspots_present": [],
+  "note": "Ground truth for scripts/score_stage.py. The analysis pipeline never reads this file."
+}
