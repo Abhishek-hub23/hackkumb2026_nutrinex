@@ -45,9 +45,55 @@ variants. Show a spinner, don't bother with progress events. Response is
 
 ## What comes back
 
-Top-level keys: `nutrinex_version`, `seed`, `input`, `headline_findings`,
-`signatures`, `clonal_evolution`, `pathways`, `oncology_board`,
-`therapy_rotation`, `warnings`, `timings_ms`, `reproducibility`.
+Top-level keys: `nutrinex_version`, `seed`, `input_quality`, `input`,
+`headline_findings`, `signatures`, `clonal_evolution`, `pathways`,
+`oncology_board`, `therapy_rotation`, `warnings`, `timings_ms`,
+`reproducibility`.
+
+### `input_quality` — render this before anything else
+
+This decides whether the rest of the response may be shown as a result at
+all. Render it above the fold, every time, including when it says `ok`.
+
+```jsonc
+{
+  "status": "rejected",              // "ok" | "degraded" | "rejected"
+  "verdict": "This file is not usable input: The reference allele matched the
+              genome at only 0% of 42 checked positions ...",
+  "signatures_reportable": false,    // mirrors signatures.reportable
+  "n_failed": 1,
+  "n_warnings": 2,
+  "blocking_reasons": ["..."],       // one string per failed check
+  "checks": [
+    { "check":  "genomic_coordinates",
+      "label":  "Positions match a human reference build",
+      "status": "fail",              // "pass" | "warn" | "fail"
+      "detail": "The reference allele matched the genome at only 0% of 42 ...",
+      "value":  0.0 }
+  ],
+  "thresholds": { "min_reference_agreement": 0.8, ... }
+}
+```
+
+**What each status obliges the UI to do**
+
+| `status` | UI |
+|---|---|
+| `ok` | Green banner. Show everything normally. |
+| `degraded` | Amber banner carrying `verdict`. Show the result, but check `signatures.reportable` before presenting any signature weight as a finding. |
+| `rejected` | Red banner carrying `verdict`, and **hide or grey out every result panel**. Do not display `reconstruction_cosine_similarity`, the signature chart, the clone tree or any therapy. |
+
+`checks[]` is designed to be rendered as a list with a tick, an exclamation
+mark or a cross per row — that is what the bundled dashboard does, and it is
+what makes the verdict auditable rather than a black box.
+
+### `signatures.reportable`
+
+A boolean on the signatures block itself, so a component that only receives
+that block still knows. When `false`, `signatures.not_reportable_reason`
+says why, and every number in the block is a diagnostic rather than a
+finding. Label it as such in the UI — the bundled dashboard renames the KPI
+to "Reconstruction cosine (diagnostic only)".
 
 ### `headline_findings[]` — render these first
 
@@ -342,11 +388,23 @@ a sub-second end-to-end number is a good look on stage.
 |---|---|---|
 | `400` | empty upload | "Uploaded file is empty." |
 | `413` | over the size limit | states the limit |
-| `422` | not readable as a MAF or VCF | names the missing column and what was seen |
+| `422` | not readable as a MAF or VCF | **an `input_quality` object**, same shape as above |
 | `500` | a real bug | includes the exception type |
 
-`422` is the common one and its `detail` is written to be shown to the user
-verbatim — it names which column is missing and which aliases are accepted.
+`422` is the common one. Its `detail` is not a string but the same
+`input_quality` object a successful response carries, with `status:
+"rejected"` and the parser's complaint as the one failed check. That is
+deliberate: a file that is invalid and a file that is unreadable are the same
+event to a user, so render both through the same component.
+
+```js
+const body = await res.json();
+if (!res.ok) {
+  const d = body.detail;
+  if (d && typeof d === "object" && d.status) return showVerdict(d);
+  throw new Error(typeof d === "string" ? d : `HTTP ${res.status}`);
+}
+```
 
 ## Other endpoints
 
@@ -355,7 +413,10 @@ verbatim — it names which column is missing and which aliases are accepted.
 | `GET /health` | Liveness plus a reference-data check. Good for an uptime badge. |
 | `GET /reference` | What is bundled, with byte counts, and `network_calls_at_runtime: 0`. Worth showing on an "About the data" page. |
 | `GET /evidence?gene=BRCA1&drug=olaparib` | Browse the evidence table — lets a user audit the grounding themselves. |
-| `GET /demo` | The demo fixture manifest. |
+| `GET /samples` | Six real TCGA tumours bundled with the service, each with its study, barcode, the aetiology it is known for, the signatures expected from it and the paper to cite. Use these for one-click demo buttons that work offline and on genuine data. |
+| `GET /samples/{id}?download=true` | The sample MAF itself, ready to feed straight back into `POST /analyze`. |
+| `POST /analyze/sample/{id}` | The same analysis plus an `expectation` block saying what the literature predicts and whether the engine recovered it. Good for an "is this thing working?" page. |
+| `GET /demo` | The synthetic demo fixture manifest. |
 | `GET /demo/{name}` | A fixture file, e.g. `stage_unseen.maf`. Use it for a "try the demo" button that works offline. |
 | `GET /docs` | Interactive OpenAPI docs. |
 

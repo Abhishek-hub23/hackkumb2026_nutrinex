@@ -54,6 +54,60 @@ Or with `make`: `make install`, `make eval`, `make serve`, `make test`.
 
 Full numbers, split hygiene, ablation and failure analysis: [`EVAL_REPORT.md`](EVAL_REPORT.md).
 
+### Checked against real tumours, not only against itself
+
+Six genuine TCGA tumours ship with the service, one per documented mutational
+aetiology, each labelled in advance with the COSMIC signatures that aetiology
+is known to produce. One command scores the engine against them:
+
+```bash
+python scripts/check_agent.py
+```
+
+| Sample | Aetiology | Expected | Recovered |
+|---|---|---|---|
+| `melanoma_uv` (TCGA-EE-A20H-06) | Ultraviolet light | SBS7a/7b | SBS7a 41.2%, SBS7b 33.5% |
+| `lung_adeno_tobacco` (TCGA-MP-A4SV-01) | Tobacco smoking | SBS4 | SBS4 15.9% |
+| `colorectal_mmr` (TCGA-CK-6751-01) | Mismatch-repair deficiency | SBS6/15/26/44 | SBS15 28.2% |
+| `endometrial_pole` (TCGA-A5-A0G2-01) | POLE proofreading loss | SBS10a/10b/28 | SBS10b 14.0%, SBS10a 5.9% |
+| `ovarian_hrd` (TCGA-24-1422-01) | Homologous-recombination loss | SBS3 | SBS3 14.5% |
+| `bladder_apobec` (TCGA-DK-A2I6-01) | APOBEC deaminase | SBS2/13 | SBS2 19.2%, SBS13 9.5% |
+
+The same command also feeds the engine six files that are *not* valid input
+and requires each to be rejected outright, and checks every therapy claim
+across all of them for a citation. 27 of 27 checks pass.
+
+---
+
+## A file is judged before it is analysed
+
+The first field of every response is `input_quality`, and it is decided
+before any number in the response is allowed to count:
+
+| Verdict | Meaning |
+|---|---|
+| `ok` | The file is what it claims to be. The read-out stands. |
+| `degraded` | Real data, something missing. Part of the answer is withheld; what remains is sound. |
+| `rejected` | Not usable input. **No** signature, clone or therapy result is reportable. |
+
+Nine checks produce it, each with its own number and threshold, so the verdict
+can be argued with rather than taken on faith. The decisive one is
+`genomic_coordinates`: the engine looks up the file's own positions in the
+bundled reference genome and asks whether the base sitting there is the
+reference allele the file reports. Real somatic data agrees at close to 100%.
+A file with invented coordinates, the wrong genome build or an off-by-one
+does not, and no amount of downstream mathematics fixes that — so such a file
+is rejected rather than quietly analysed.
+
+When the verdict is `rejected`, `signatures.reportable` is `false`, every
+therapy is withheld, the rejection is the first headline finding, and the
+dashboard greys out the result panels behind a red banner. A cosine
+similarity is never presented as a finding on a file that failed admission.
+
+A file that cannot be parsed at all returns HTTP 422 whose `detail` is the
+same `input_quality` object, so a frontend needs one rendering path rather
+than two.
+
 ---
 
 ## The one endpoint
@@ -81,7 +135,10 @@ The frontend needs nothing else. Full contract for the React team:
 | `GET /evidence` | the therapy evidence table |
 | `GET /cohort` | the bundled TCGA benchmark cohort and its provenance |
 | `GET /gates` | the recorded pass/fail gate results, read from `results/` |
-| `GET /demo`, `GET /demo/{name}` | the bundled fixtures |
+| `GET /samples` | the six bundled real TCGA tumours, with study, barcode, expected aetiology and citation |
+| `GET /samples/{id}` | one sample's provenance; `?download=true` returns the MAF itself |
+| `POST /analyze/sample/{id}` | analyse a bundled sample and score the answer against its published aetiology |
+| `GET /demo`, `GET /demo/{name}` | the bundled synthetic fixtures |
 | `GET /docs` | interactive OpenAPI docs |
 
 ### Files with no CONTEXT column
