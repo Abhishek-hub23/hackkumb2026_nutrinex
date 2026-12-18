@@ -55,6 +55,16 @@ class VariantSet:
     columns_seen: list[str] = field(default_factory=list)
     genome_builds: list[str] = field(default_factory=list)
     context_source: str | None = None
+    # Row accounting, so a caller can tell a file that parsed cleanly from one
+    # where most rows fell on the floor. `skipped` maps a reason to a count.
+    rows_read: int = 0
+    skipped: dict = field(default_factory=dict)
+    # How well the file's own reference alleles agreed with a bundled human
+    # reference. None when no bundled source covered any of its positions.
+    # This is the strongest single signal that a file really is human somatic
+    # variant data on a known build, rather than something else entirely.
+    reference_agreement: float | None = None
+    reference_positions_checked: int = 0
 
     def snvs(self) -> list[Variant]:
         return [v for v in self.variants if v.kind == "SNV"]
@@ -448,6 +458,7 @@ def parse_maf(text: str) -> VariantSet:
     vs.sample_ids = sorted(samples)
     vs.genome_builds = sorted(builds)
     fill_missing_context(vs)
+    verify_reference_alleles(vs)
     _add_ingest_warnings(vs, had_context_column="context" in cols)
 
     if delimiter != "\t":
@@ -469,6 +480,13 @@ def parse_maf(text: str) -> VariantSet:
         )
     skipped = (skipped_no_position + skipped_no_allele + skipped_ambiguous_base
                + skipped_reference_only)
+    vs.rows_read = len(vs.variants) + skipped
+    vs.skipped = {
+        "no_position": skipped_no_position,
+        "missing_allele": skipped_no_allele,
+        "ambiguous_base": skipped_ambiguous_base,
+        "alt_equals_ref": skipped_reference_only,
+    }
     if skipped:
         parts = []
         if skipped_no_position:
@@ -591,6 +609,7 @@ def parse_vcf(text: str) -> VariantSet:
 
     vs.sample_ids = sample_names
     fill_missing_context(vs)
+    verify_reference_alleles(vs)
     _add_ingest_warnings(vs, had_context_column=had_context)
     return vs
 
@@ -616,18 +635,68 @@ def fill_missing_context(vs: "VariantSet") -> None:
     no build column, a wrong one, or an unfamiliar spelling is handled the same
     way as a correct one.
     """
-    from app.ingest.context import choose_source
+    from app.ingest.context import MIN_BUILD_AGREEMENT, choose_source
 
     missing = [v for v in vs.snvs() if v.sbs96 is None]
     if not missing:
         return
 
+    from app.ingest.context import available_resources, probe_sources
+
     step = max(1, len(missing) // BUILD_DETECTION_SAMPLE)
     probe = [(v.chrom, v.pos, v.ref) for v in missing[::step][:BUILD_DETECTION_SAMPLE]]
-    chosen = choose_source(probe)
+
+    # Probe every candidate source once, so that a failure can say which of
+    # the three distinct things went wrong rather than going quiet:
+    #   * no reference is bundled at all
+    #   * the positions fall outside what is bundled
+    #   * the positions are covered but the reference alleles disagree, which
+    #     means the file is not on a human build we know, or is not human
+    #     somatic variant data at all.
+    report = probe_sources(probe)
+    vs.reference_positions_checked = max(
+        (r["checked"] for r in report.values()), default=0)
+    if report:
+        best_frac = max((r["agreement"] for r in report.values()
+                         if r["checked"]), default=None)
+        vs.reference_agreement = best_frac
+
+    chosen = choose_source(probe, report=report)
     if chosen is None:
+        if not available_resources():
+            vs.warnings.append(
+                "No reference-sequence resource is bundled with this install, "
+                "so trinucleotide context could not be derived. The files "
+                "data/reference/context_GRCh37.ctx and context_GRCh38.ctx are "
+                "missing. Re-extract the release, or set NUTRINEX_GENOME_FASTA "
+                "to a genome FASTA."
+            )
+        elif vs.reference_positions_checked == 0:
+            vs.warnings.append(
+                f"None of the {len(probe)} positions checked fall inside the "
+                "bundled exome reference, so no trinucleotide context could be "
+                "derived. Either these coordinates are outside coding regions, "
+                "or they are not genuine human genomic coordinates. Set "
+                "NUTRINEX_GENOME_FASTA to a full genome FASTA to cover any "
+                "position."
+            )
+        else:
+            detail = ", ".join(
+                f"{b} {r['agreement']:.0%} of {r['checked']}"
+                for b, r in sorted(report.items()) if r["checked"]
+            )
+            vs.warnings.append(
+                "The reference alleles in this file do not match any bundled "
+                f"human reference build ({detail}; at least "
+                f"{MIN_BUILD_AGREEMENT:.0%} is required). The coordinates and "
+                "the reference alleles disagree, so this file is either on an "
+                "unsupported build, misaligned by an off-by-one, or not human "
+                "somatic variant data."
+            )
         return
     source, build, agreement, checked = chosen
+    vs.reference_agreement = agreement
+    vs.reference_positions_checked = checked
 
     filled = 0
     for v in missing:
@@ -654,6 +723,43 @@ def fill_missing_context(vs: "VariantSet") -> None:
             "that is not bundled. Set NUTRINEX_GENOME_FASTA to a full genome "
             "FASTA to cover any position."
         )
+
+
+def verify_reference_alleles(vs: "VariantSet") -> None:
+    """Check the file's own reference alleles against the bundled genome.
+
+    Run on every file, not only on files that need context derived. A file
+    that carries its own CONTEXT column never goes through the build-detection
+    path, so without this its coordinates would never be checked at all --
+    and "do the positions and the reference alleles describe the same genome"
+    is the single strongest test of whether a file is genuine somatic data.
+
+    Records the agreement on the VariantSet and says nothing; the caller
+    decides what an disagreement means.
+    """
+    if vs.reference_positions_checked:
+        return
+    from app.ingest.context import probe_sources
+
+    snvs = [v for v in vs.snvs() if v.ref and v.pos]
+    if not snvs:
+        return
+    step = max(1, len(snvs) // BUILD_DETECTION_SAMPLE)
+    probe = [(v.chrom, v.pos, v.ref) for v in snvs[::step][:BUILD_DETECTION_SAMPLE]]
+    report = probe_sources(probe)
+    best = None
+    for name, r in report.items():
+        if not r["checked"]:
+            continue
+        if best is None or (r["agreed"], r["agreement"]) > (best[1]["agreed"],
+                                                            best[1]["agreement"]):
+            best = (name, r)
+    if best is None:
+        return
+    vs.reference_agreement = best[1]["agreement"]
+    vs.reference_positions_checked = best[1]["checked"]
+    if vs.context_source is None:
+        vs.context_source = best[0]
 
 
 def _add_ingest_warnings(vs: VariantSet, had_context_column: bool) -> None:

@@ -279,7 +279,44 @@ def load_genome_fasta() -> FastaContext | None:
     return res
 
 
-def choose_source(samples: list[tuple[str, int, str]]):
+def probe_sources(samples: list[tuple[str, int, str]]) -> dict[str, dict]:
+    """Ask every available source how well it explains these alleles.
+
+    Returns {build: {"checked": n, "agreed": n, "agreement": frac,
+    "source": obj}}. Separated from `choose_source` so a caller that has to
+    explain a failure can see each candidate's numbers instead of only being
+    told that nothing won.
+    """
+    out: dict[str, dict] = {}
+    if not samples:
+        return out
+    candidates: list[tuple[str, object]] = []
+    fasta = load_genome_fasta()
+    if fasta is not None:
+        candidates.append((fasta.build, fasta))
+    for build in available_resources():
+        res = load_resource(build)
+        if res is not None:
+            candidates.append((build, res))
+    for name, src in candidates:
+        checked = agreed = 0
+        for chrom, pos, ref in samples:
+            base = src.base(chrom, pos)
+            if base is None:
+                continue
+            checked += 1
+            if base == ref:
+                agreed += 1
+        out[name] = {
+            "checked": checked,
+            "agreed": agreed,
+            "agreement": (agreed / checked) if checked else 0.0,
+            "source": src,
+        }
+    return out
+
+
+def choose_source(samples: list[tuple[str, int, str]], report: dict | None = None):
     """Pick the context source that best explains this file's own alleles.
 
     `samples` is a list of (chrom, pos, ref) drawn from the file. Each
@@ -293,15 +330,8 @@ def choose_source(samples: list[tuple[str, int, str]]):
     """
     if not samples:
         return None
-    candidates: list[tuple[str, object]] = []
-    fasta = load_genome_fasta()
-    if fasta is not None:
-        candidates.append((fasta.build, fasta))
-    for build in available_resources():
-        res = load_resource(build)
-        if res is not None:
-            candidates.append((build, res))
-    if not candidates:
+    report = probe_sources(samples) if report is None else report
+    if not report:
         return None
 
     # Rank by how many positions a source actually explains, not by the
@@ -309,22 +339,12 @@ def choose_source(samples: list[tuple[str, int, str]]):
     # would otherwise beat one that covers all of them and gets 90% right,
     # which is exactly backwards: the second is the file's real build.
     best = None
-    for name, src in candidates:
-        checked = agreed = 0
-        for chrom, pos, ref in samples:
-            base = src.base(chrom, pos)
-            if base is None:
-                continue
-            checked += 1
-            if base == ref:
-                agreed += 1
-        if checked == 0:
-            continue
-        frac = agreed / checked
-        if frac < MIN_BUILD_AGREEMENT:
+    for name, r in report.items():
+        checked, agreed, frac = r["checked"], r["agreed"], r["agreement"]
+        if checked == 0 or frac < MIN_BUILD_AGREEMENT:
             continue
         if best is None or (agreed, frac) > (best[4], best[2]):
-            best = (src, name, frac, checked, agreed)
+            best = (r["source"], name, frac, checked, agreed)
     if best is None:
         return None
     return best[:4]
