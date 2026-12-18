@@ -98,3 +98,46 @@ def test_dashboard_has_no_external_dependencies():
     # The only outbound links allowed are the citation links the user clicks.
     for url in re.findall(r"href=\"(https?://[^\"]+)", html):
         assert url.startswith(("https://pubmed", "https://doi.org/")), url
+
+
+WITHHELD_TAIL = r"""
+const data = require(process.argv[2]);
+render(data);
+const problems = [];
+const findings = __els["findings"].innerHTML;
+if (!/notreportable/.test(findings)) problems.push("no not-reportable banner");
+if (/undefined|NaN/.test(findings)) problems.push("undefined or NaN in findings");
+const therapies = __els["therapies"].innerHTML;
+if (!therapies.trim()) problems.push("empty therapies region");
+if (/undefined/.test(therapies)) problems.push("undefined in therapies");
+const all = Object.values(__els).map(e => e.innerHTML).join("");
+if (/<script/i.test(all)) problems.push("script tag injected from data");
+console.log(JSON.stringify(problems));
+"""
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node not installed")
+def test_dashboard_shows_the_withheld_banner(tmp_path):
+    """A pooled cohort file must render as not reportable, not as a blank page."""
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\tCONTEXT\t"
+              "Tumor_Sample_Barcode\n")
+    rows = "".join(
+        f"BRCA1\t17\t{41245000 + i}\tC\tT\t60\t40\tACG\tSAMPLE_{i % 4}\n"
+        for i in range(200))
+    result = analyze(header + rows, "cohort.maf",
+                     AnalysisOptions(bootstrap=0, pathway_permutations=20))
+    assert result["oncology_board"]["withheld"] is True
+
+    payload = tmp_path / "withheld.json"
+    payload.write_text(json.dumps(result), encoding="utf-8")
+    html = DASHBOARD.read_text(encoding="utf-8")
+    js = re.search(r"<script>(.*?)</script>", html, re.S).group(1)
+    script = tmp_path / "check_withheld.js"
+    script.write_text(HARNESS + js + WITHHELD_TAIL, encoding="utf-8")
+
+    proc = subprocess.run(["node", str(script), str(payload)],
+                          text=True, capture_output=True, timeout=120)
+    assert proc.returncode == 0, f"node failed:\n{proc.stderr}"
+    problems = json.loads(proc.stdout.strip().splitlines()[-1])
+    assert problems == [], problems

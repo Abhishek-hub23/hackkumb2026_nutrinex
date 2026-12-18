@@ -58,6 +58,9 @@
   .finding.repair{border-color:var(--repair)}
   .finding.branch{border-color:var(--warn)}
   .finding.none{border-color:var(--faint)}
+  .finding.notreportable{border-color:#b3261e;background:#2a1412}
+  .finding.notreportable b{color:#ff8a80}
+  .finding.advisory{opacity:.72}
   .finding b{display:block;margin-bottom:3px;font-size:14.5px}
   .finding p{margin:0;color:var(--dim);font-size:13.5px}
   .finding .src{color:var(--faint);font-size:12px;margin-top:5px}
@@ -228,11 +231,18 @@ function render(d) {
   ].map(([k,v]) => `<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("");
 
   $("findings").innerHTML = d.headline_findings.map(f => {
-    const cls = f.kind.includes("repair") ? "repair"
+    // A withheld read-out must be the loudest thing on the page, and the
+    // findings behind it must look advisory rather than reportable.
+    const cls = f.kind === "not_reportable" ? "notreportable"
+              : f.advisory_only ? "advisory"
+              : f.kind.includes("repair") ? "repair"
               : f.kind.includes("branch") ? "branch"
               : f.kind.startsWith("no_") ? "none" : "";
+    const src = f.evidence
+      ? `<div class="src">${esc(f.evidence)}</div>`
+      : (f.advisory_only ? '<div class="src">Advisory only: see the notice above.</div>' : "");
     return `<div class="finding ${cls}"><b>${esc(f.headline)}</b>
-      <p>${esc(f.detail)}</p><div class="src">${esc(f.evidence)}</div></div>`;
+      <p>${esc(f.detail)}</p>${src}</div>`;
   }).join("") || '<div class="empty">No headline findings.</div>';
 
   if (d.warnings.length) {
