@@ -47,10 +47,14 @@ def subset(fs: FeatureSet, prefixes) -> FeatureSet:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-per-subtype", type=int, default=40)
+    ap.add_argument("--cohort", choices=("auto", "real", "simulated"),
+                    default="auto",
+                    help="which cohort to evaluate on (default: real if bundled)")
     ap.add_argument("--json-out", type=str, default=None)
     args = ap.parse_args()
 
-    samples, provenance = load_cohort(n_per_subtype=args.n_per_subtype, seed=SEED)
+    samples, provenance = load_cohort(n_per_subtype=args.n_per_subtype, seed=SEED,
+                                      source=args.cohort)
     n_classes = len({s.label for s in samples})
     print("NutriNex ablation (blind-split macro AUROC)")
     print(f"  cohort : {provenance}")

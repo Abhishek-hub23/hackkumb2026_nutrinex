@@ -2,15 +2,21 @@
 
 Two sources, same downstream code path:
 
-  load_real_cohort()      reads .maf files plus a labels TSV from data/cohorts/.
-                          This is the path the track asks for (TCGA / DepMap).
-                          Drop the files in and the evaluation runs unchanged.
+  load_real_cohort()      reads a real cohort from data/cohorts/: either one
+                          .maf/.vcf per sample, or a single multi-sample MAF
+                          (tcga_pancan.maf.gz) keyed by Tumor_Sample_Barcode,
+                          plus a labels TSV. The bundled cohort is 1,600 real
+                          TCGA PanCancer Atlas tumours across eight cancer
+                          types, downloaded from cBioPortal by
+                          scripts/build_real_cohort.py. This is the path the
+                          track asks for and the one the headline gate-2
+                          numbers come from.
 
   generate_cohort()       builds a simulated cohort when no real one is
-                          present. api.gdc.cancer.gov, www.cbioportal.org and
-                          depmap.org were all unreachable from the build
-                          environment, so the committed benchmark numbers come
-                          from this path and EVAL_REPORT.md says so plainly.
+                          present. It is kept because it is the only way to
+                          test the pipeline against known ground-truth
+                          signature weights, and EVAL_REPORT.md reports both
+                          runs side by side.
 
 The simulation is deliberately NOT rigged against the baseline. Each subtype is
 given realistic canonical-driver frequencies taken from published TCGA
@@ -20,6 +26,7 @@ Our model has to beat it on merit.
 from __future__ import annotations
 
 import csv
+import gzip
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -314,6 +321,9 @@ def load_real_cohort(
                 labels[sid] = lab
 
     samples: list[CohortSample] = []
+    seen: set[str] = set()
+
+    # One file per sample, if that is how the cohort was dropped in.
     for sid, lab in sorted(labels.items()):
         for ext in (".maf", ".maf.txt", ".vcf", ".txt"):
             path = directory / f"{sid}{ext}"
@@ -324,21 +334,102 @@ def load_real_cohort(
                     variant_set=parse_any(text, path.name),
                     source=f"real ({path.name})",
                 ))
+                seen.add(sid)
                 break
+
+    # Multi-sample MAFs, which is the shape TCGA actually ships. Every row
+    # carries a Tumor_Sample_Barcode, so we split on it and hand each sample's
+    # rows to the same parser the API uses.
+    remaining = {s: l for s, l in labels.items() if s not in seen}
+    if remaining:
+        for path in sorted(directory.glob("*.maf.gz")) + sorted(directory.glob("*.maf")):
+            if not remaining:
+                break
+            samples.extend(_split_multisample_maf(path, remaining))
+
+    samples.sort(key=lambda s: s.sample_id)
     return samples
+
+
+def _split_multisample_maf(
+    path: Path, labels: dict[str, str]
+) -> list[CohortSample]:
+    """Split one multi-sample MAF into per-sample VariantSets."""
+    opener = gzip.open if path.suffix == ".gz" else open
+    header: str | None = None
+    rows: dict[str, list[str]] = {}
+    barcode_idx: int | None = None
+
+    with opener(path, "rt", encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if line.startswith("#"):
+                continue
+            if header is None:
+                header = line.rstrip("\n")
+                cols = [c.strip().lower() for c in header.split("\t")]
+                for name in ("tumor_sample_barcode", "sample_id", "sample",
+                             "tumor_sample_id"):
+                    if name in cols:
+                        barcode_idx = cols.index(name)
+                        break
+                if barcode_idx is None:
+                    return []
+                continue
+            if not line.strip():
+                continue
+            parts = line.rstrip("\n").split("\t")
+            if barcode_idx >= len(parts):
+                continue
+            sid = parts[barcode_idx].strip()
+            if sid in labels:
+                rows.setdefault(sid, []).append(line.rstrip("\n"))
+
+    out: list[CohortSample] = []
+    for sid in sorted(rows):
+        text = header + "\n" + "\n".join(rows[sid]) + "\n"
+        out.append(CohortSample(
+            sample_id=sid, label=labels[sid],
+            variant_set=parse_any(text, f"{sid}.maf"),
+            source=f"real ({path.name})",
+        ))
+    for sid in rows:
+        labels.pop(sid, None)
+    return out
 
 
 def load_cohort(
     *,
     n_per_subtype: int = 40,
     seed: int = SEED,
+    source: str = "auto",
 ) -> tuple[list[CohortSample], str]:
-    """Real cohort if one is bundled, otherwise the simulated one."""
-    real = load_real_cohort()
-    if real:
-        return real, f"real cohort from {COHORT_DIR} ({len(real)} samples)"
+    """Load the benchmark cohort.
+
+    source="auto"       real cohort if one is bundled, otherwise simulated
+    source="real"       real only; raises if data/cohorts/ is empty
+    source="simulated"  simulated only, so the two runs stay comparable and
+                        both can be reported side by side
+    """
+    if source not in ("auto", "real", "simulated"):
+        raise ValueError(f"unknown cohort source: {source}")
+
+    if source != "simulated":
+        real = load_real_cohort()
+        if real:
+            labels = sorted({s.label for s in real})
+            return real, (
+                f"real cohort from {COHORT_DIR} ({len(real)} samples, "
+                f"{len(labels)} cancer types) -- TCGA PanCancer Atlas via cBioPortal"
+            )
+        if source == "real":
+            raise FileNotFoundError(
+                f"no real cohort found in {COHORT_DIR}; run "
+                f"scripts/build_real_cohort.py or pass --cohort simulated"
+            )
+
     sim = generate_cohort(n_per_subtype=n_per_subtype, seed=seed)
+    suffix = "" if source == "simulated" else f" -- no real cohort found in {COHORT_DIR}"
     return sim, (
         f"simulated cohort ({len(sim)} samples, {len(SUBTYPE_NAMES)} subtypes, "
-        f"seed={seed}) -- no real cohort found in {COHORT_DIR}"
+        f"seed={seed}){suffix}"
     )

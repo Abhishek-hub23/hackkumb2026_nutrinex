@@ -125,6 +125,9 @@ def run_one_seed(samples, seed: int, verbose: bool) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--n-per-subtype", type=int, default=40)
+    ap.add_argument("--cohort", choices=("auto", "real", "simulated"),
+                    default="auto",
+                    help="which cohort to evaluate on (default: real if bundled)")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--verbose", action="store_true")
     ap.add_argument("--json-out", type=str, default=None)
@@ -132,7 +135,8 @@ def main() -> int:
 
     seeds = [args.seed] if args.seed is not None else list(SEEDS)
 
-    samples, provenance = load_cohort(n_per_subtype=args.n_per_subtype, seed=SEED)
+    samples, provenance = load_cohort(n_per_subtype=args.n_per_subtype, seed=SEED,
+                                      source=args.cohort)
     print("NutriNex beyond-single-gene benchmark (gate 2)")
     print(f"  cohort    : {provenance}")
     print(f"  subtypes  : {sorted({s.label for s in samples})}")

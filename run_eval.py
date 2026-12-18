@@ -55,6 +55,7 @@ def main() -> int:
     print(f"  seed     : {args.seed}  (5-seed protocol: {list(SEEDS)})")
     print(f"  commit   : {_git_sha()}")
     print(f"  network  : not used")
+    print(f"  cohort   : real TCGA (bundled) + simulated, both reported")
 
     stage_maf = REPO / "demo" / "stage_unseen.maf"
     if not stage_maf.exists():
@@ -68,10 +69,18 @@ def main() -> int:
         ["scripts/harness_signatures.py", "--n", str(n_sig),
          "--json-out", "results/gate1_signature_recovery.json"])
 
-    gates["Gate 2: beats the top-10 oncogene baseline"], _ = run(
-        "GATE 2  beyond-single-gene benchmark on a held-out split",
-        ["scripts/eval_baseline.py", "--n-per-subtype", str(n_coh),
-         "--json-out", "results/gate2_baseline_comparison.json"])
+    gates["Gate 2: beats the top-10 oncogene baseline (real TCGA cohort)"], _ = run(
+        "GATE 2  beyond-single-gene benchmark, 1,600 real TCGA tumours",
+        ["scripts/eval_baseline.py", "--cohort", "real",
+         "--json-out", "results/gate2_baseline_comparison_real.json"])
+
+    # The simulated cohort is kept and reported alongside the real one. It is
+    # the only run where the true signature weights behind each sample are
+    # known, so it is the only one that can show the benchmark is not rigged.
+    run("GATE 2 (supporting)  the same benchmark on the simulated cohort",
+        ["scripts/eval_baseline.py", "--cohort", "simulated",
+         "--n-per-subtype", str(n_coh),
+         "--json-out", "results/gate2_baseline_comparison_simulated.json"])
 
     gates["Gate 3 + 4: unseen .maf, zero ungrounded drug claims"], _ = run(
         "GATE 3 and 4  unseen .maf stage rehearsal and evidence grounding",
@@ -80,9 +89,14 @@ def main() -> int:
          "--json-out", "results/gate3_stage.json",
          "--result-out", "results/stage_analyze_response.json"])
 
-    run("ABLATION  which feature block drives the lift",
-        ["scripts/ablation.py", "--n-per-subtype", str(n_coh),
-         "--json-out", "results/ablation.json"])
+    run("ABLATION  which feature block drives the lift (real cohort)",
+        ["scripts/ablation.py", "--cohort", "real",
+         "--json-out", "results/ablation_real.json"])
+
+    run("ABLATION (supporting)  the same ablation on the simulated cohort",
+        ["scripts/ablation.py", "--cohort", "simulated",
+         "--n-per-subtype", str(n_coh),
+         "--json-out", "results/ablation_simulated.json"])
 
     if args.input:
         path = Path(args.input)
