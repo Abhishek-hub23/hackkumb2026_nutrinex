@@ -1,0 +1,137 @@
+{
+  "samples": [
+    {
+      "id": "melanoma_uv",
+      "title": "Cutaneous melanoma (TCGA SKCM)",
+      "file": "melanoma_uv.maf",
+      "study": "skcm_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-EE-A20H-06",
+      "n_mutations": 518,
+      "genome_build": "GRCh37",
+      "expected_etiology": "Ultraviolet light exposure",
+      "expected_signatures": [
+        "SBS7a",
+        "SBS7b"
+      ],
+      "citation": "Alexandrov et al., The repertoire of mutational signatures in human cancer, Nature 578:94-101 (2020). PMID 32025018.",
+      "selection_rule": "median burden among tumours with 120-3000 mutations",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/skcm_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=skcm_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 498,
+      "context_missing": 15
+    },
+    {
+      "id": "lung_adeno_tobacco",
+      "title": "Lung adenocarcinoma (TCGA LUAD)",
+      "file": "lung_adeno_tobacco.maf",
+      "study": "luad_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-MP-A4SV-01",
+      "n_mutations": 298,
+      "genome_build": "GRCh37",
+      "expected_etiology": "Tobacco smoking",
+      "expected_signatures": [
+        "SBS4"
+      ],
+      "citation": "Alexandrov et al., Mutational signatures associated with tobacco smoking in human cancer, Science 354:618-622 (2016). PMID 27811275.",
+      "selection_rule": "median burden among tumours with 120-3000 mutations",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/luad_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=luad_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 274,
+      "context_missing": 15
+    },
+    {
+      "id": "colorectal_mmr",
+      "title": "Colorectal carcinoma (TCGA COADREAD)",
+      "file": "colorectal_mmr.maf",
+      "study": "coadread_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-CK-6751-01",
+      "n_mutations": 167,
+      "genome_build": "GRCh37",
+      "expected_etiology": "DNA mismatch-repair deficiency / microsatellite instability",
+      "expected_signatures": [
+        "SBS6",
+        "SBS15",
+        "SBS26",
+        "SBS44"
+      ],
+      "citation": "Alexandrov et al., Nature 578:94-101 (2020). PMID 32025018.",
+      "selection_rule": "median burden among tumours with 120-3000 mutations",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/coadread_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=coadread_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 146,
+      "context_missing": 15
+    },
+    {
+      "id": "endometrial_pole",
+      "title": "Endometrial carcinoma (TCGA UCEC)",
+      "file": "endometrial_pole.maf",
+      "study": "ucec_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-A5-A0G2-01",
+      "n_mutations": 25697,
+      "genome_build": "GRCh37",
+      "expected_etiology": "POLE exonuclease-domain proofreading deficiency",
+      "expected_signatures": [
+        "SBS10a",
+        "SBS10b",
+        "SBS28"
+      ],
+      "citation": "Campbell et al., Comprehensive Analysis of Hypermutation in Human Cancer, Cell 171:1042-1056 (2017). PMID 29056344.",
+      "selection_rule": "highest mutation burden in the study",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/ucec_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=ucec_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 25038,
+      "context_missing": 531
+    },
+    {
+      "id": "ovarian_hrd",
+      "title": "High-grade serous ovarian carcinoma (TCGA OV)",
+      "file": "ovarian_hrd.maf",
+      "study": "ov_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-24-1422-01",
+      "n_mutations": 164,
+      "genome_build": "GRCh37",
+      "expected_etiology": "Homologous-recombination deficiency",
+      "expected_signatures": [
+        "SBS3"
+      ],
+      "citation": "Nik-Zainal et al., Landscape of somatic mutations in 560 breast cancer whole-genome sequences, Nature 534:47-54 (2016). PMID 27135926.",
+      "selection_rule": "median burden among tumours with 120-3000 mutations",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/ov_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=ov_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 155,
+      "context_missing": 2
+    },
+    {
+      "id": "bladder_apobec",
+      "title": "Bladder urothelial carcinoma (TCGA BLCA)",
+      "file": "bladder_apobec.maf",
+      "study": "blca_tcga_pan_can_atlas_2018",
+      "sample_barcode": "TCGA-DK-A2I6-01",
+      "n_mutations": 247,
+      "genome_build": "GRCh37",
+      "expected_etiology": "APOBEC cytidine deaminase activity",
+      "expected_signatures": [
+        "SBS2",
+        "SBS13"
+      ],
+      "citation": "Roberts et al., An APOBEC cytidine deaminase mutagenesis pattern is widespread in human cancers, Nature Genetics 45:970-976 (2013). PMID 23852170.",
+      "selection_rule": "median burden among tumours with 120-3000 mutations",
+      "source": "cBioPortal public API",
+      "source_url": "https://www.cbioportal.org/api/molecular-profiles/blca_tcga_pan_can_atlas_2018_mutations/mutations/fetch",
+      "study_url": "https://www.cbioportal.org/study/summary?id=blca_tcga_pan_can_atlas_2018",
+      "data_citation": "Cerami et al., The cBio Cancer Genomics Portal, Cancer Discovery 2:401-404 (2012). PMID 22588877. TCGA PanCancer Atlas, Cell 173:291-304 (2018).",
+      "context_annotated": 230,
+      "context_missing": 9
+    }
+  ]
+}
