@@ -1,0 +1,11 @@
+gene	rank	note
+TP53	1	The mandatory naive comparison baseline from the track specification: presence or absence of a mutation in each of these ten canonical oncogenes and tumour suppressors.
+KRAS	2	
+EGFR	3	
+PIK3CA	4	
+BRAF	5	
+APC	6	
+PTEN	7	
+RB1	8	
+NRAS	9	
+IDH1	10	

@@ -19,6 +19,7 @@ import re
 from dataclasses import dataclass, field
 from functools import lru_cache
 
+from app.reference_tables import corroborating_signatures
 from app.config import EVIDENCE_FILE, REFERENCE_DIR
 from app.ingest.parse import Variant, VariantSet
 
@@ -51,22 +52,11 @@ SIGNATURE_EVIDENCE_MIN_WEIGHT = 0.10
 # Without this check a tumour with one random MLH1 nonsense call and no MMR
 # signature at all would surface a tissue-agnostic immunotherapy claim. That is
 # a grounded row and a clinically wrong recommendation at the same time.
-CORROBORATING_SIGNATURES: dict[str, tuple[str, ...]] = {
-    # mismatch repair
-    "MLH1": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
-    "MSH2": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
-    "MSH6": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
-    "PMS2": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
-    "EPCAM": ("SBS6", "SBS14", "SBS15", "SBS20", "SBS21", "SBS26", "SBS44"),
-    # homologous recombination
-    "BRCA1": ("SBS3",),
-    "BRCA2": ("SBS3",),
-    # polymerase proofreading
-    "POLE": ("SBS10a", "SBS10b", "SBS14", "SBS28"),
-    # base excision repair
-    "MUTYH": ("SBS36",),
-    "NTHL1": ("SBS30",),
-}
+# Gene -> signatures that corroborate it. Loaded from
+# data/reference/signature_corroboration.tsv, which carries the source and the
+# reason for every row, rather than being embedded here as a literal.
+def CORROBORATING_SIGNATURES() -> dict[str, tuple[str, ...]]:  # noqa: N802
+    return corroborating_signatures()
 
 # Minimum weight for a signature to count as corroborating.
 CORROBORATION_MIN_WEIGHT = 0.05
@@ -228,7 +218,7 @@ def _assess_corroboration(
     gene: str, signature_weights: dict[str, float]
 ) -> tuple[str, str]:
     """Does the signature profile support a pathway-failure claim for this gene?"""
-    expected = CORROBORATING_SIGNATURES.get(gene.upper())
+    expected = CORROBORATING_SIGNATURES().get(gene.upper())
     if not expected:
         return "not_applicable", (
             "This claim rests on the variant itself, not on a pathway being "

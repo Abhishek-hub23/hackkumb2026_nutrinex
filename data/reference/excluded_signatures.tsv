@@ -1,0 +1,20 @@
+signature	reason	source
+SBS27	Possible sequencing artefact	COSMIC v3.4 signature annotations; excluded from fitting as SigProfilerAssignment does by default
+SBS43	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS45	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS46	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS47	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS48	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS49	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS50	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS51	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS52	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS53	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS54	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS55	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS56	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS57	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS58	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS59	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS60	Possible sequencing artefact	COSMIC v3.4 signature annotations
+SBS95	Possible sequencing artefact	COSMIC v3.4 signature annotations

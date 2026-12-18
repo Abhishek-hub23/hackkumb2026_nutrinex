@@ -19,29 +19,18 @@ from functools import lru_cache
 
 import numpy as np
 
+from app.reference_tables import variant_impact
 from app.config import PATHWAY_GRAPH_FILE, PATHWAY_SETS_FILE, SEED
 from app.ingest.parse import VariantSet
 
 # How much each variant class damages the gene product. Nonsense, frameshift
 # and splice-site changes are treated as loss of function; missense gets a
 # middling weight; silent changes contribute nothing.
-VARIANT_IMPACT = {
-    "nonsense_mutation": 1.0,
-    "frame_shift_del": 1.0,
-    "frame_shift_ins": 1.0,
-    "splice_site": 0.9,
-    "translation_start_site": 0.9,
-    "nonstop_mutation": 0.8,
-    "in_frame_del": 0.6,
-    "in_frame_ins": 0.6,
-    "missense_mutation": 0.5,
-    "5'flank": 0.1,
-    "3'flank": 0.1,
-    "intron": 0.05,
-    "silent": 0.0,
-    "synonymous_variant": 0.0,
-    "rna": 0.05,
-}
+# Variant classification -> assumed functional impact. Loaded from
+# data/reference/variant_impact.tsv so the weighting is auditable data with a
+# stated rationale per row, not a literal buried in the code.
+def VARIANT_IMPACT() -> dict[str, float]:  # noqa: N802
+    return variant_impact()
 DEFAULT_IMPACT = 0.4  # unknown or absent consequence annotation
 
 RESTART_PROBABILITY = 0.40  # alpha in random-walk-with-restart
@@ -174,7 +163,7 @@ def build_seed_vector(vs: VariantSet, gene_order: tuple[str, ...]) -> tuple[np.n
             unmatched.append(gene)
             continue
         vc = (v.variant_class or "").strip().lower().replace(" ", "_")
-        impact = VARIANT_IMPACT.get(vc, DEFAULT_IMPACT)
+        impact = VARIANT_IMPACT().get(vc, DEFAULT_IMPACT)
         if impact <= 0:
             continue
         # A gene hit several times is more likely to be truly disrupted, but

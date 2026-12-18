@@ -1,0 +1,16 @@
+variant_classification	impact_weight	rationale
+nonsense_mutation	1.0	Premature stop: protein truncated, function assumed lost.
+frame_shift_del	1.0	Reading frame destroyed downstream of the deletion.
+frame_shift_ins	1.0	Reading frame destroyed downstream of the insertion.
+splice_site	0.9	Exon skipping or intron retention, usually loss of function.
+translation_start_site	0.9	Start codon lost; translation cannot initiate normally.
+nonstop_mutation	0.8	Stop codon lost; read-through product usually unstable.
+in_frame_del	0.6	Residues removed, frame preserved; impact depends on the domain.
+in_frame_ins	0.6	Residues inserted, frame preserved; impact depends on the domain.
+missense_mutation	0.5	One residue changed; effect ranges from none to complete loss.
+5'flank	0.1	Promoter or upstream region; regulatory effect possible, not assumed.
+3'flank	0.1	Downstream region; regulatory effect possible, not assumed.
+intron	0.05	Non-coding unless it disrupts a splice signal.
+rna	0.05	Non-coding transcript.
+silent	0.0	Codon changed, amino acid unchanged.
+synonymous_variant	0.0	Same as silent, Ensembl spelling.

@@ -24,11 +24,38 @@ SIGNATURE_ETIOLOGY_FILE = REFERENCE_DIR / "signature_etiology.tsv"
 
 # COSMIC signatures flagged by Alexandrov Lab as possible sequencing artefacts.
 # Excluded from the default fitting candidate set, as SigProfilerAssignment does.
-ARTEFACT_SIGNATURES = frozenset(
-    ["SBS27", "SBS43", "SBS45", "SBS46", "SBS47", "SBS48", "SBS49", "SBS50",
-     "SBS51", "SBS52", "SBS53", "SBS54", "SBS55", "SBS56", "SBS57", "SBS58",
-     "SBS59", "SBS60", "SBS95"]
-)
+def _load_excluded_signatures() -> frozenset[str]:
+    """Signatures excluded from fitting, read from data/reference/.
+
+    Kept as data rather than a literal so the exclusion list is auditable and
+    can be changed without touching code. The import is local because
+    app.reference_tables imports DATA_DIR from this module.
+    """
+    from app.reference_tables import excluded_signatures
+    return excluded_signatures()
+
+
+class _LazyExcluded(frozenset):
+    """Behaves as the frozenset of excluded signatures, loaded on first use."""
+
+    _loaded: frozenset[str] | None = None
+
+    def _resolve(self) -> frozenset[str]:
+        if _LazyExcluded._loaded is None:
+            _LazyExcluded._loaded = _load_excluded_signatures()
+        return _LazyExcluded._loaded
+
+    def __contains__(self, item) -> bool:  # type: ignore[override]
+        return item in self._resolve()
+
+    def __iter__(self):
+        return iter(self._resolve())
+
+    def __len__(self) -> int:
+        return len(self._resolve())
+
+
+ARTEFACT_SIGNATURES = _LazyExcluded()
 
 # ---------------------------------------------------------------- fitting
 # Minimum gain in reconstruction cosine required to admit one more signature.

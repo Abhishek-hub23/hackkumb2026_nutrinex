@@ -1,0 +1,13 @@
+gene	signatures	pathway	source	note
+MLH1	SBS6,SBS14,SBS15,SBS20,SBS21,SBS26,SBS44	mismatch_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	Signatures whose published aetiology is defective mismatch repair; a therapy claim resting on this gene being broken is promoted only when at least one of them is present.
+MSH2	SBS6,SBS14,SBS15,SBS20,SBS21,SBS26,SBS44	mismatch_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	As MLH1.
+MSH6	SBS6,SBS14,SBS15,SBS20,SBS21,SBS26,SBS44	mismatch_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	As MLH1.
+PMS2	SBS6,SBS14,SBS15,SBS20,SBS21,SBS26,SBS44	mismatch_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	As MLH1.
+EPCAM	SBS6,SBS14,SBS15,SBS20,SBS21,SBS26,SBS44	mismatch_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	EPCAM deletion silences MSH2, so the same signatures apply.
+BRCA1	SBS3	homologous_recombination	COSMIC Mutational Signatures v3.4 proposed aetiologies	SBS3 is the published readout of defective homologous recombination.
+BRCA2	SBS3	homologous_recombination	COSMIC Mutational Signatures v3.4 proposed aetiologies	As BRCA1.
+PALB2	SBS3	homologous_recombination	COSMIC Mutational Signatures v3.4 proposed aetiologies	PALB2 is required for BRCA2 function; same signature readout.
+POLE	SBS10a,SBS10b,SBS14,SBS28	polymerase_proofreading	COSMIC Mutational Signatures v3.4 proposed aetiologies	Exonuclease-domain mutation signatures.
+POLD1	SBS10c,SBS10d	polymerase_proofreading	COSMIC Mutational Signatures v3.4 proposed aetiologies	POLD1 proofreading-deficiency signatures.
+MUTYH	SBS36	base_excision_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	Defective base excision repair.
+NTHL1	SBS30	base_excision_repair	COSMIC Mutational Signatures v3.4 proposed aetiologies	Defective base excision repair.
