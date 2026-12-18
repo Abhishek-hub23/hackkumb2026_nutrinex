@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NutriNex — Tumour Mutation Analysis</title>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#ffffff; --ink:#14202e; --muted:#5b6b7d; --line:#dde4ec;
+    --accent:#0f766e; --accent-soft:#e6f4f1; --warn:#b45309; --bad:#b91c1c;
+    --blue:#1d4ed8; --radius:12px;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--accent)}
+  header.top{background:#0b1f2a;color:#e8f1f5;padding:22px 24px}
+  .wrap{max-width:1120px;margin:0 auto}
+  .top .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:baseline;justify-content:space-between}
+  .brand{font-size:22px;font-weight:700;letter-spacing:.2px}
+  .brand small{font-weight:400;font-size:13px;color:#9fc0cd;margin-left:8px}
+  .topnav a{color:#9fe3d7;text-decoration:none;margin-left:16px;font-size:13px}
+  .topnav a:hover{text-decoration:underline}
+  main{max-width:1120px;margin:24px auto 60px;padding:0 16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin-bottom:18px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  h2{font-size:17px;margin:0 0 12px}
+  h3{font-size:14px;margin:18px 0 8px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .drop{border:2px dashed #b9c7d6;border-radius:10px;padding:26px;text-align:center;cursor:pointer;transition:all .15s;background:#fbfdff}
+  .drop.drag,.drop:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .drop .big{font-weight:600;margin-bottom:4px}
+  .drop .sub{color:var(--muted);font-size:13px}
+  .filechosen{color:var(--accent);font-weight:600}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:14px}
+  .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
+  .field input{width:110px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:14px;color:var(--ink)}
+  details.adv{margin-top:12px;font-size:13px}
+  details.adv summary{cursor:pointer;color:var(--muted)}
+  details.adv .row{margin-top:10px}
+  button.primary{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 22px;font-size:15px;font-weight:600;cursor:pointer}
+  button.primary:disabled{opacity:.55;cursor:not-allowed}
+  button.ghost{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+  .spinner{display:inline-block;width:15px;height:15px;border:2px solid #cfe5e1;border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:8px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .error{background:#fef2f2;border:1px solid #fecaca;color:var(--bad);padding:14px 16px;border-radius:10px;margin-bottom:18px;white-space:pre-wrap}
+  .muted{color:var(--muted)}
+  .meta{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{background:#eef2f6;border-radius:999px;padding:4px 11px;font-size:12px;color:#334155}
+  .pill.ok{background:#dcfce7;color:#166534}
+  .pill.warn{background:#fef3c7;color:#92400e}
+  .pill.bad{background:#fee2e2;color:#991b1b}
+  .finding{border-left:4px solid var(--accent);padding:10px 14px;background:var(--accent-soft);border-radius:0 8px 8px 0;margin-bottom:10px}
+  .finding .fh{font-weight:650}
+  .finding .fd{font-size:13.5px;color:#334155;margin-top:3px}
+  .finding .fe{font-size:12px;color:var(--muted);margin-top:4px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  .bar{height:8px;background:#e5eaf0;border-radius:4px;overflow:hidden;min-width:60px}
+  .bar > i{display:block;height:100%;background:var(--accent)}
+  .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  @media (max-width:820px){.grid2{grid-template-columns:1fr}}
+  .stat{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .stat .k{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .stat .v{font-size:20px;font-weight:700;margin-top:2px}
+  .stat .s{font-size:12px;color:var(--muted)}
+  .chip{display:inline-block;background:#eef2f6;border-radius:6px;padding:2px 7px;font-size:12px;margin:2px 3px 2px 0;font-family:var(--mono)}
+  .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;font-weight:600}
+  .tag.trunk{background:#dbeafe;color:#1e40af}
+  .tag.branch{background:#ede9fe;color:#5b21b6}
+  .tag.sens{background:#dcfce7;color:#166534}
+  .tag.res{background:#fee2e2;color:#991b1b}
+  .tag.warn{background:#fef3c7;color:#92400e}
+  .bio{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:8px;background:#fbfdff}
+  .bio .cite{font-size:12px;color:var(--muted);margin-top:6px}
+  .drug{font-weight:700}
+  .schedule{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+  .schedule span{background:var(--accent);color:#fff;border-radius:7px;padding:4px 10px;font-size:13px;font-weight:600}
+  .note{font-size:12px;color:var(--muted);margin-top:8px}
+  svg text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+  details.raw summary{cursor:pointer;color:var(--muted);font-size:13px}
+  pre.raw{background:#0b1f2a;color:#dbeafe;padding:14px;border-radius:9px;overflow:auto;font-size:12px;font-family:var(--mono);max-height:420px}
+  .hidden{display:none}
+  footer{max-width:1120px;margin:0 auto 40px;padding:0 16px;color:var(--muted);font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">NutriNex <small>Somatic mutational signature, clonal evolution &amp; resistance forecaster</small></div>
+    <nav class="topnav">
+      <a href="/docs" target="_blank">API docs</a>
+      <a href="/health" target="_blank">Health</a>
+      <a href="/evidence" target="_blank">Evidence</a>
+      <a href="/api" target="_blank">API index</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="card">
+    <h2>Analyse a tumour</h2>
+    <div class="drop" id="drop">
+      <div class="big" id="dropTitle">Drop a <code>.maf</code> or <code>.vcf</code> here, or click to choose</div>
+      <div class="sub" id="dropSub">Runs offline against the bundled COSMIC v3.4 catalogue and therapy evidence table.</div>
+      <input type="file" id="file" accept=".maf,.vcf,.txt,.tsv" class="hidden">
+    </div>
+    <div class="row">
+      <button class="primary" id="run" disabled>Analyse</button>
+      <span class="muted" id="status"></span>
+    </div>
+    <details class="adv">
+      <summary>Advanced options</summary>
+      <div class="row">
+        <label class="field">Seed <input type="number" id="seed" value="42"></label>
+        <label class="field">Purity (optional, 0–1) <input type="number" id="purity" step="0.01" min="0" max="1" placeholder="auto"></label>
+        <label class="field">Bootstrap <input type="number" id="bootstrap" value="20" min="0"></label>
+        <label class="field">Pathway permutations <input type="number" id="perm" value="200" min="0"></label>
+      </div>
+    </details>
+  </div>
+
+  <div class="error hidden" id="error"></div>
+  <div id="results"></div>
+</main>
+
+<footer>
+  Research and decision-support output only. Not a diagnosis and not a treatment recommendation.
+</footer>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (v, d=1) => (v == null || isNaN(v)) ? "–" : (Number(v) * 100).toFixed(d) + "%";
+const num = (v, d=2) => (v == null || isNaN(v)) ? "–" : Number(v).toFixed(d);
+
+let chosenFile = null;
+
+const drop = $("#drop"), fileInput = $("#file"), runBtn = $("#run");
+drop.addEventListener("click", () => fileInput.click());
+drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("drag"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("drag"));
+drop.addEventListener("drop", (e) => {
+  e.preventDefault(); drop.classList.remove("drag");
+  if (e.dataTransfer.files.length) setFile(e.dataTransfer.files[0]);
+});
+fileInput.addEventListener("change", () => { if (fileInput.files.length) setFile(fileInput.files[0]); });
+
+function setFile(f) {
+  chosenFile = f;
+  $("#dropTitle").innerHTML = 'Selected: <span class="filechosen">' + esc(f.name) + '</span>';
+  $("#dropSub").textContent = (f.size / 1024).toFixed(1) + " KB — click or drop another file to replace";
+  runBtn.disabled = false;
+}
+
+runBtn.addEventListener("click", async () => {
+  if (!chosenFile) return;
+  const errorBox = $("#error"), results = $("#results");
+  errorBox.classList.add("hidden");
+  results.innerHTML = "";
+  runBtn.disabled = true;
+  $("#status").innerHTML = '<span class="spinner"></span>Analysing ' + esc(chosenFile.name) + '…';
+  const fd = new FormData();
+  fd.append("file", chosenFile, chosenFile.name);
+  fd.append("seed", $("#seed").value || "42");
+  fd.append("bootstrap", $("#bootstrap").value || "20");
+  fd.append("pathway_permutations", $("#perm").value || "200");
+  if ($("#purity").value !== "") fd.append("purity", $("#purity").value);
+  try {
+    const res = await fetch("/analyze", { method: "POST", body: fd });
+    const data = await res.json().catch(() => null);
+    if (!res.ok) {
+      const detail = data && data.detail ? (typeof data.detail === "string" ? data.detail : JSON.stringify(data.detail)) : ("HTTP " + res.status);
+      throw new Error(detail);
+    }
+    render(data);
+    $("#status").textContent = "Done in " + Math.round(data.timings_ms.total_ms) + " ms";
+  } catch (err) {
+    errorBox.textContent = "Analysis failed: " + err.message;
+    errorBox.classList.remove("hidden");
+    $("#status").textContent = "";
+  } finally {
+    runBtn.disabled = false;
+  }
+});
+
+function render(d) {
+  const r = [];
+  const inp = d.input || {};
+  const sig = d.signatures || {};
+  const clonal = d.clonal_evolution;
+  const pw = d.pathways || {};
+  const board = d.oncology_board || {};
+  const rot = d.therapy_rotation || {};
+
+  // ---- meta ----
+  r.push(`<div class="card"><div class="meta">
+    <span class="pill ok">${esc(inp.detected_format || "input")}</span>
+    <span class="pill">${esc(inp.filename || "file")}</span>
+    <span class="pill">${inp.n_variants ?? "–"} variants</span>
+    <span class="pill">${inp.n_snvs ?? "–"} SNVs</span>
+    <span class="pill">${inp.n_indels ?? 0} indels</span>
+    <span class="pill">${inp.n_variants_with_vaf ?? 0} with VAF</span>
+    <span class="pill">seed ${esc(d.seed ?? "–")}</span>
+    <span class="pill">${Math.round(d.timings_ms.total_ms)} ms</span>
+  </div></div>`);
+
+  // ---- headline findings ----
+  const findings = d.headline_findings || [];
+  if (findings.length) {
+    r.push(`<div class="card"><h2>Headline findings</h2>` +
+      findings.map(f => `<div class="finding"><div class="fh">${esc(f.headline)}</div>
+        <div class="fd">${esc(f.detail)}</div>
+        <div class="fe">Source: ${esc(f.evidence)}</div></div>`).join("") + `</div>`);
+  }
+
+  // ---- signatures ----
+  let sigHtml = `<div class="card"><h2>Mutational signatures</h2>
+    <div class="grid3">
+      <div class="stat"><div class="k">Resolution</div><div class="v">${esc(sig.resolution || "–")}</div><div class="s">${esc(sig.reference_catalogue || "")}</div></div>
+      <div class="stat"><div class="k">Reconstruction cosine</div><div class="v">${num(sig.reconstruction_cosine_similarity, 4)}</div><div class="s">${sig.mutations_classified ?? 0} mutations classified</div></div>
+      <div class="stat"><div class="k">Signatures called</div><div class="v">${(sig.sbs || []).length}</div><div class="s">${sig.candidate_signatures ?? "–"} candidates fit</div></div>
+    </div>`;
+  if ((sig.sbs || []).length) {
+    const maxW = Math.max(...sig.sbs.map(s => s.weight || 0), 1e-9);
+    sigHtml += `<h3>SBS signatures</h3><table><thead><tr><th>Signature</th><th>Weight</th><th>Share</th><th>Proposed aetiology</th><th>Repair defect / exposure</th><th>Stability</th></tr></thead><tbody>` +
+      sig.sbs.map(s => `<tr>
+        <td><b>${esc(s.signature)}</b></td>
+        <td>${pct(s.weight)}</td>
+        <td><div class="bar" title="${pct(s.weight)}"><i style="width:${Math.max(2, (s.weight / maxW) * 100)}%"></i></div></td>
+        <td>${esc(s.proposed_etiology || "")}</td>
+        <td>${s.dna_repair_defect ? '<span class="tag warn">' + esc(s.dna_repair_defect) + '</span>' : ""}${s.treatment_exposure ? ' <span class="tag warn">' + esc(s.treatment_exposure) + '</span>' : ""}</td>
+        <td>${s.bootstrap_stability == null ? "–" : pct(s.bootstrap_stability, 0)}</td>
+      </tr>`).join("") + `</tbody></table>`;
+  } else {
+    sigHtml += `<p class="muted">No SBS signatures could be assigned from this input.</p>`;
+  }
+  if (sig.profile_96) sigHtml += `<h3>96-trinucleotide profile</h3><div id="profileChart"></div>`;
+  if (sig.indel) {
+    sigHtml += `<h3>Indel signatures</h3><table><thead><tr><th>Signature</th><th>Weight</th></tr></thead><tbody>` +
+      (sig.indel.signatures || []).map(s => `<tr><td>${esc(s.signature)}</td><td>${pct(s.weight)}</td></tr>`).join("") +
+      `</tbody></table><p class="note">${sig.indel.mutations_classified ?? 0} indels classified; cosine ${num(sig.indel.reconstruction_cosine_similarity, 4)}.</p>`;
+  }
+  sigHtml += `</div>`;
+  r.push(sigHtml);
+
+  // ---- clonal evolution ----
+  if (clonal) {
+    let ch = `<div class="card"><h2>Clonal evolution</h2>
+      <div class="grid3">
+        <div class="stat"><div class="k">Tumour purity</div><div class="v">${num(clonal.purity, 2)}</div><div class="s">${esc(clonal.purity_source || "")}</div></div>
+        <div class="stat"><div class="k">Clones</div><div class="v">${clonal.n_clones ?? (clonal.clones || []).length}</div><div class="s">${(clonal.tree_edges || []).length} tree edges</div></div>
+        <div class="stat"><div class="k">Lowest CCF</div><div class="v">${num(Math.min(...(clonal.clones || [{ccf: null}]).map(c => c.ccf ?? 1)), 2)}</div><div class="s">cancer cell fraction</div></div>
+      </div>
+      <h3>Clone tree</h3>
+      <div id="fishChart"></div>
+      <table><thead><tr><th>Clone</th><th>Role</th><th>CCF</th><th>Mutations</th><th>Driver genes</th><th>Signature weights</th></tr></thead><tbody>` +
+      (clonal.clones || []).map(c => `<tr>
+        <td><b>${esc(c.label || ("Clone " + c.clone_id))}</b>${c.parent != null ? '<span class="muted"> (parent ' + esc(c.parent) + ')</span>' : ""}</td>
+        <td><span class="tag ${esc(c.role)}">${esc(c.role)}</span></td>
+        <td>${num(c.ccf, 3)}</td>
+        <td>${c.n_mutations ?? "–"}</td>
+        <td>${(c.driver_genes && c.driver_genes.length) ? c.driver_genes.map(g => `<span class="chip">${esc(g)}</span>`).join("") : '<span class="muted">none</span>'}</td>
+        <td>${Object.entries(c.signature_weights || {}).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `<span class="chip">${esc(k)} ${pct(v,0)}</span>`).join("")}</td>
+      </tr>`).join("") + `</tbody></table>`;
+    if (clonal.fishplot && clonal.fishplot.note) ch += `<p class="note">${esc(clonal.fishplot.note)}</p>`;
+    ch += `</div>`;
+    r.push(ch);
+  } else {
+    r.push(`<div class="card"><h2>Clonal evolution</h2><p class="muted">Not available for this input (needs variants with VAF or allele counts).</p></div>`);
+  }
+
+  // ---- pathways ----
+  const pws = pw.pathways || [];
+  if (pws.length) {
+    const sigSet = new Set(pw.significant_pathways || []);
+    r.push(`<div class="card"><h2>Pathway disruption</h2>
+      <p class="note">${esc(pw.method || "")}</p>
+      <table><thead><tr><th>Pathway</th><th>z-score</th><th>p-value</th><th>Hit</th><th>Mutated genes</th><th>Implicated by propagation</th></tr></thead><tbody>` +
+      pws.map(p => `<tr>
+        <td><b>${esc(p.pathway)}</b> ${sigSet.has(p.pathway) ? '<span class="tag warn">significant</span>' : ""}</td>
+        <td>${num(p.z_score, 2)}</td>
+        <td>${num(p.p_value, 3)}</td>
+        <td>${p.mutated_genes_in_pathway ?? "–"}/${p.genes_in_pathway ?? "–"}</td>
+        <td>${(p.mutated_genes || []).slice(0, 10).map(g => `<span class="chip">${esc(g)}</span>`).join("")}${(p.mutated_genes || []).length > 10 ? '<span class="muted"> +' + (p.mutated_genes.length - 10) + '</span>' : ""}</td>
+        <td>${(p.implicated_by_propagation || []).slice(0, 8).map(g => `<span class="chip">${esc(g)}</span>`).join("") || '<span class="muted">—</span>'}</td>
+      </tr>`).join("") + `</tbody></table></div>`);
+  }
+
+  // ---- oncology board ----
+  const groups = [
+    ["Supported therapies", board.supported_therapies || [], "sens"],
+    ["Resistance evidence", board.therapies_with_resistance_evidence || [], "res"],
+    ["Grounded but uncorroborated", board.unconfirmed_gene_level_findings || [], "warn"],
+    ["Prognostic evidence", board.prognostic_evidence || [], ""],
+  ];
+  let bh = `<div class="card"><h2>Oncology board</h2><div class="meta">
+    <span class="pill ok">0 ungrounded claims: ${board.n_ungrounded_claims ?? 0}</span>
+    <span class="pill">${(board.evidence_table || {}).rows_matched_by_this_tumour ?? 0} evidence rows matched</span>
+    <span class="pill">${(board.evidence_table || {}).rows_corroborated ?? 0} corroborated</span>
+    <span class="pill">${(board.evidence_table || {}).total_rows ?? "–"} rows in table</span>
+  </div>`;
+  for (const [title, items, cls] of groups) {
+    if (!items.length) continue;
+    bh += `<h3>${title}</h3>`;
+    bh += items.map(item => {
+      const bios = item.biomarkers || [];
+      return `<div class="bio">
+        <div><span class="drug">${esc(item.drug)}</span> ${item.direction ? '<span class="tag ' + cls + '">' + esc(item.direction) + '</span>' : ""}
+          ${item.best_evidence_level ? '<span class="pill">evidence level ' + esc(item.best_evidence_level) + '</span>' : ""}
+          ${item.reason ? '<span class="muted"> — ' + esc(item.reason) + '</span>' : ""}</div>
+        ${bios.map(b => `<div style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">
+          <div><b>${esc(b.biomarker && b.biomarker.gene_or_signature || b.matched_value || "")}</b>
+            ${b.biomarker && b.biomarker.alteration ? " · " + esc(b.biomarker.alteration) : ""}
+            ${b.signature_corroboration ? ' <span class="tag ' + (b.signature_corroboration === "corroborated" ? "sens" : "warn") + '">' + esc(b.signature_corroboration) + '</span>' : ""}</div>
+          ${b.summary ? `<div style="font-size:13px;margin-top:3px">${esc(b.summary)}</div>` : ""}
+          ${b.signature_corroboration_detail ? `<div class="note">${esc(b.signature_corroboration_detail)}</div>` : ""}
+          ${b.disease_context ? `<div class="note">Disease context: ${esc(b.disease_context)}</div>` : ""}
+          ${b.citation ? `<div class="cite">Citation: ${esc(b.citation.reference || "")} ${b.citation.pmid ? "· PMID " + esc(b.citation.pmid) : ""}${b.citation.doi ? " · DOI " + esc(b.citation.doi) : ""}</div>` : ""}
+        </div>`).join("")}
+      </div>`;
+    }).join("");
+  }
+  if (!groups.some(([, items]) => items.length)) {
+    bh += `<p class="muted" style="margin-top:10px">No therapy evidence row matched this tumour. NutriNex names no drug here.</p>`;
+  }
+  if (board.disclaimer) bh += `<p class="note">${esc(board.disclaimer)}</p>`;
+  bh += `</div>`;
+  r.push(bh);
+
+  // ---- therapy rotation ----
+  let th = `<div class="card"><h2>Therapy rotation simulation</h2>`;
+  if (rot.available && rot.recommended_rotation) {
+    const rec = rot.recommended_rotation;
+    th += `<div class="schedule">` + (rec.schedule || []).map(drug => `<span>${esc(drug)}</span>`).join("") + `</div>
+      <div class="grid3">
+        <div class="stat"><div class="k">Final tumour burden</div><div class="v">${num(rec.final_tumour_burden, 3)}</div><div class="s">${rec.cycles_simulated ?? "–"} cycles simulated</div></div>
+        <div class="stat"><div class="k">Peak resistant fraction</div><div class="v">${pct(rec.peak_resistant_clone_fraction, 1)}</div><div class="s">across all clones</div></div>
+        <div class="stat"><div class="k">Rotation advantage</div><div class="v">${rot.rotation_advantage_cycles ?? 0} cycles</div><div class="s">vs best monotherapy</div></div>
+      </div>
+      <h3>Tumour burden trajectory</h3><div id="burdenChart"></div>
+      ${rot.model && rot.model.caveat ? `<p class="note">${esc(rot.model.caveat)}</p>` : ""}`;
+  } else {
+    th += `<p class="muted">Therapy simulation unavailable: ${esc(rot.reason || "not enough grounded evidence or clonal structure")}.</p>`;
+  }
+  th += `</div>`;
+  r.push(th);
+
+  // ---- warnings + raw ----
+  if ((d.warnings || []).length) {
+    r.push(`<div class="card"><h2>Warnings</h2><ul>` + d.warnings.map(w => `<li>${esc(w)}</li>`).join("") + `</ul></div>`);
+  }
+  r.push(`<div class="card"><details class="raw"><summary>Raw JSON response</summary>
+    <div style="margin:10px 0"><button class="ghost" id="copyJson">Copy JSON</button></div>
+    <pre class="raw" id="rawJson">${esc(JSON.stringify(d, null, 2))}</pre></details></div>`);
+
+  $("#results").innerHTML = r.join("");
+  drawProfile(sig.profile_96);
+  if (clonal && clonal.fishplot) drawFish(clonal.fishplot);
+  if (rot.available && rot.recommended_rotation) drawLine(rot.recommended_rotation.burden_trajectory);
+  const copyBtn = $("#copyJson");
+  if (copyBtn) copyBtn.addEventListener("click", () => navigator.clipboard.writeText($("#rawJson").textContent));
+}
+
+// ---- COSMIC 96-channel bar chart ----
+const SUB_COLORS = { "C>A": "#2b8cbe", "C>G": "#1f2937", "C>T": "#d7301f", "T>A": "#8c8c8c", "T>C": "#2ca25f", "T>G": "#e9a3c9" };
+function drawProfile(profile) {
+  const host = $("#profileChart");
+  if (!host || !profile) return;
+  const subs = ["C>A", "C>G", "C>T", "T>A", "T>C", "T>G"];
+  const bases = ["A", "C", "G", "T"];
+  const order = [];
+  for (const s of subs) {
+    const [ref, alt] = s.split(">");
+    for (const l of bases) for (const r of bases) order.push(`${l}[${ref}>${alt}]${r}`);
+  }
+  const vals = order.map(k => Number(profile[k] || 0));
+  const maxV = Math.max(...vals, 1);
+  const W = 1080, H = 240, padL = 38, padB = 34, padT = 10, padR = 8;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const bw = plotW / 96;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="96-channel profile">`;
+  // grid lines
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + plotH - (g / 4) * plotH;
+    s += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e5eaf0" stroke-width="1"/>`;
+    s += `<text x="${padL - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#5b6b7d">${Math.round(maxV * g / 4)}</text>`;
+  }
+  order.forEach((k, i) => {
+    const v = vals[i];
+    const h = (v / maxV) * plotH;
+    const x = padL + i * bw;
+    const sub = subs[Math.floor(i / 16)];
+    s += `<rect x="${(x + 0.5).toFixed(2)}" y="${(padT + plotH - h).toFixed(2)}" width="${Math.max(1, bw - 1).toFixed(2)}" height="${h.toFixed(2)}" fill="${SUB_COLORS[sub]}"><title>${k}: ${v}</title></rect>`;
+  });
+  subs.forEach((sub, j) => {
+    const cx = padL + (j * 16 + 8) * bw;
+    s += `<rect x="${(cx - 22).toFixed(1)}" y="${H - 24}" width="10" height="10" rx="2" fill="${SUB_COLORS[sub]}"/>`;
+    s += `<text x="${(cx - 8).toFixed(1)}" y="${H - 15}" font-size="11" fill="#334155">${sub}</text>`;
+  });
+  s += `</svg>`;
+  host.innerHTML = s;
+}
+
+// ---- clonal fishplot (stacked areas over timepoints) ----
+const CLONE_COLORS = ["#0f766e", "#7c3aed", "#d97706", "#2563eb", "#db2777"];
+function drawFish(fp) {
+  const host = $("#fishChart");
+  if (!host) return;
+  const tps = fp.timepoints || [];
+  const series = fp.series || [];
+  if (!tps.length || !series.length) return;
+  const W = 900, H = 210, padL = 44, padR = 150, padT = 14, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const n = tps.length;
+  const xs = tps.map((_, i) => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW));
+  // normalise stacked fractions per timepoint
+  const totals = tps.map((_, ti) => series.reduce((a, c) => a + Math.max(0, (c.fractions || [])[ti] || 0), 0) || 1);
+  let base = tps.map(() => 0);
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Clonal fractions over time">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + plotH - (g / 4) * plotH;
+    s += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#e5eaf0"/>`;
+    s += `<text x="${padL - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#5b6b7d">${g * 25}%</text>`;
+  }
+  series.forEach((c, ci) => {
+    const color = CLONE_COLORS[ci % CLONE_COLORS.length];
+    const top = tps.map((_, ti) => base[ti] + Math.max(0, (c.fractions || [])[ti] || 0) / totals[ti]);
+    const pts = top.map((v, ti) => `${xs[ti].toFixed(1)},${(padT + plotH - v * plotH).toFixed(1)}`).join(" ");
+    const basePts = base.map((v, ti) => `${xs[ti].toFixed(1)},${(padT + plotH - v * plotH).toFixed(1)}`).reverse().join(" ");
+    s += `<polygon points="${pts} ${basePts}" fill="${color}" fill-opacity="0.78" stroke="#fff" stroke-width="1"><title>${esc(c.label || ("Clone " + c.clone_id))}: ${(c.fractions || []).map(v => pct(v, 0)).join(" → ")}</title></polygon>`;
+    base = top;
+    const ly = padT + 12 + ci * 18;
+    s += `<rect x="${padL + plotW + 12}" y="${ly - 9}" width="10" height="10" rx="2" fill="${color}"/>`;
+    s += `<text x="${padL + plotW + 27}" y="${ly}" font-size="11" fill="#334155">${esc(c.label || ("Clone " + c.clone_id)).slice(0, 22)}</text>`;
+  });
+  tps.forEach((tp, ti) => {
+    s += `<text x="${xs[ti].toFixed(1)}" y="${H - 12}" font-size="11" text-anchor="middle" fill="#5b6b7d">${esc(String(tp).replace(/_/g, " "))}</text>`;
+  });
+  s += `</svg>`;
+  host.innerHTML = s;
+}
+
+// ---- therapy burden line chart ----
+function drawLine(traj) {
+  const host = $("#burdenChart");
+  if (!host || !traj || !traj.length) return;
+  const W = 900, H = 190, padL = 44, padR = 14, padT = 12, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxV = Math.max(1, ...traj.map(Number));
+  const xs = traj.map((_, i) => padL + (traj.length === 1 ? plotW / 2 : (i / (traj.length - 1)) * plotW));
+  const ys = traj.map(v => padT + plotH - (Number(v) / maxV) * plotH);
+  const line = xs.map((x, i) => `${x.toFixed(1)},${ys[i].toFixed(1)}`).join(" ");
+  const area = `${padL},${padT + plotH} ${line} ${padL + plotW},${padT + plotH}`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Tumour burden trajectory">`;
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + plotH - (g / 4) * plotH;
+    s += `<line x1="${padL}" y1="${y}" x2="${padL + plotW}" y2="${y}" stroke="#e5eaf0"/>`;
+    s += `<text x="${padL - 6}" y="${y + 4}" font-size="10" text-anchor="end" fill="#5b6b7d">${(maxV * g / 4).toFixed(2)}</text>`;
+  }
+  s += `<polygon points="${area}" fill="#0f766e" fill-opacity="0.14"/>`;
+  s += `<polyline points="${line}" fill="none" stroke="#0f766e" stroke-width="2"/>`;
+  for (let i = 0; i < traj.length; i += Math.max(1, Math.floor(traj.length / 8))) {
+    s += `<circle cx="${xs[i].toFixed(1)}" cy="${ys[i].toFixed(1)}" r="2.5" fill="#0f766e"><title>cycle ${i}: ${Number(traj[i]).toFixed(3)}</title></circle>`;
+  }
+  s += `<text x="${padL + plotW / 2}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5b6b7d">cycle</text>`;
+  s += `</svg>`;
+  host.innerHTML = s;
+}
+</script>
+</body>
+</html>
