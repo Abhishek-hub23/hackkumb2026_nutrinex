@@ -48,7 +48,7 @@ Or with `make`: `make install`, `make eval`, `make serve`, `make test`.
 | Gate | Target | Result |
 |---|---|---|
 | Signature recovery cosine similarity | ≥ 0.90 | **0.9902** over 500 synthetic mixed tumours (5 seeds × 100); 99.0% individually ≥ 0.90 |
-| Beat the top-10 canonical oncogene baseline | any lift | **0.9337 vs 0.7928** blind-split macro AUROC, **+0.1409**, winning 5/5 seeds |
+| Beat the top-10 canonical oncogene baseline | any lift | **0.9343 vs 0.8271** blind-split macro AUROC on **1,600 real TCGA tumours**, **+0.1072**, winning 5/5 seeds |
 | Recover a hidden DNA-repair signature + low-VAF branch clone from an unseen `.maf` | both | **9/9 checks**, SBS3 at 15.8% (true 16.0%), branch CCF 0.099 (true 0.110) |
 | Hallucinated drug claims | 0 | **0** |
 
@@ -227,12 +227,13 @@ Three honest gaps, all also recorded in `EVAL_REPORT.md`:
   ingested automatically, no code change.
 - `reactome.org` was unreachable, so pathways are named rather than keyed to
   Reactome stable IDs, and the graph is a curated 2,335-edge subset.
-- `api.gdc.cancer.gov`, `www.cbioportal.org` and `depmap.org` were unreachable,
-  so **gate 2 is measured on a simulated cohort rather than TCGA or DepMap**.
-  Put a real cohort in `data/cohorts/` (a `labels.tsv` of `sample_id`/`label`
-  plus one MAF per sample) and the whole evaluation runs on it unchanged.
-  `EVAL_REPORT.md` §2 explains how the simulation was made hard rather than
-  flattering.
+- **Gate 2 is measured on 1,600 real TCGA PanCancer Atlas tumours**, bundled in
+  `data/cohorts/tcga_pancan.maf.gz` (602,447 mutations across eight cancer types,
+  downloaded from the cBioPortal API by `scripts/build_real_cohort.py`, with every
+  SNV's trinucleotide context read from the GRCh37 reference and checked against the
+  reported reference allele). The simulated cohort is kept and reported alongside it,
+  because it is the only one whose true signature weights are known. Run either with
+  `python scripts/eval_baseline.py --cohort real|simulated`.
 
 ---
 
@@ -261,7 +262,7 @@ app/
   predict/               cohort loader, features, baseline, classifier
   evidence/lookup.py     grounded evidence matching and the oncology board
 data/reference/          COSMIC catalogues, pathway graph, evidence tables (all committed)
-data/cohorts/            drop a real TCGA/DepMap cohort here
+data/cohorts/            1,600 real TCGA tumours (committed), plus labels and provenance
 demo/                    the stage rehearsal fixture and its truth file
 scripts/
   harness_signatures.py  gate 1
@@ -272,7 +273,7 @@ scripts/
   build_reference_tables.py
 app/static/            the self-contained built-in board
 docs/FRONTEND_API.md   the contract for the React team
-tests/                 35 tests
+tests/                 48 tests
 run_eval.py              the one reproducibility command
 EVAL_REPORT.md
 ```
