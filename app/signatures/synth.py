@@ -72,6 +72,26 @@ PATHWAY_TAIL = [
     "STAT3", "CTNNB1", "AXIN1", "GSK3B", "NOTCH1", "NOTCH2", "FBXW7", "CDH1", "VHL",
 ]
 
+# Real human genes that sit in no curated cancer pathway. A real tumour exome
+# puts the overwhelming majority of its mutations in genes like these --
+# passengers, often in very long or highly expressed genes such as TTN and
+# MUC16. Without them a simulated MAF puts every mutation in a cancer gene,
+# every pathway looks equally hit, and the enrichment test correctly finds
+# nothing. Realism here is what lets the pathway module work.
+PASSENGER_POOL = [
+    "TTN", "MUC16", "OBSCN", "SYNE1", "RYR2", "RYR3", "NEB", "DNAH5", "DNAH8",
+    "DNAH11", "DNAH17", "USH2A", "FLG", "FLG2", "HMCN1", "PCLO", "CSMD1",
+    "CSMD3", "LRP1B", "FAT1", "FAT3", "FAT4", "DST", "AHNAK2", "MACF1",
+    "PLEC", "SPTA1", "SPTBN5", "ZFHX4", "XIRP2", "MYH1", "MYH2", "MYH7",
+    "MYO18B", "TENM1", "TENM3", "CNTNAP2", "CNTNAP5", "DMD", "COL6A3",
+    "COL11A1", "COL22A1", "LAMA1", "LAMA3", "ADGRV1", "PKHD1", "ABCA13",
+    "ANK2", "ANK3", "KCNQ3", "GRIN2A", "GRIN2B", "CACNA1E", "SCN1A",
+    "ACTB", "GAPDH", "TUBB", "RPL13A", "EEF1A1", "HSP90AA1", "ALB", "APOB",
+    "VWF", "FBN1", "FBN2", "ZNF semantics", "OR4F5", "OR2T4", "OR5AU1",
+    "PRAMEF1", "KRTAP4-11", "GOLGA6L2", "NBPF10", "MUC4", "MUC17", "MUC19",
+]
+PASSENGER_POOL = [g for g in PASSENGER_POOL if " " not in g]
+
 CHROM_LENGTHS = {
     "1": 249250621, "2": 243199373, "3": 198022430, "4": 191154276, "5": 180915260,
     "6": 171115067, "7": 159138663, "8": 146364022, "9": 141213431, "10": 135534747,
@@ -276,6 +296,8 @@ def assign_genes(
     driver_genes: list[dict] | None = None,
     exclude_canonical: bool = False,
     background_pool: list[str] | None = None,
+    passenger_fraction: float = 0.93,
+    passenger_pool: list[str] | None = None,
 ) -> SyntheticTumour:
     """Label mutations with gene symbols.
 
@@ -283,6 +305,13 @@ def assign_genes(
     a resistance mutation that lives only in the low-CCF branch. With
     exclude_canonical, no mutation is placed in a top-10 canonical oncogene --
     that is what "lacking textbook hotspots" means.
+
+    passenger_fraction is the share of mutations labelled with a gene outside
+    any curated cancer pathway. The default of 0.93 reflects a real tumour
+    exome: a few dozen mutations land in pathway genes and the rest are
+    passengers. Setting it to 0 puts every mutation in a cancer gene, which
+    flattens every pathway enrichment test and is not what real data looks
+    like.
     """
     rng = np.random.default_rng(seed if seed is not None else tumour.seed + 104729)
     if not tumour.maf_rows:
@@ -291,9 +320,13 @@ def assign_genes(
     pool = list(background_pool or PATHWAY_TAIL)
     if not exclude_canonical:
         pool = pool + CANONICAL_DRIVERS
+    passengers = list(passenger_pool or PASSENGER_POOL)
 
     for row in tumour.maf_rows:
-        row["Hugo_Symbol"] = str(rng.choice(pool))
+        if passengers and rng.random() < passenger_fraction:
+            row["Hugo_Symbol"] = str(rng.choice(passengers))
+        else:
+            row["Hugo_Symbol"] = str(rng.choice(pool))
         row["HGVSp_Short"] = (
             f"p.{rng.choice(AA)}{int(rng.integers(20, 900))}{rng.choice(AA)}"
         )

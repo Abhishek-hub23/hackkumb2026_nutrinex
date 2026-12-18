@@ -1,0 +1,272 @@
+"""Unit and API tests. Run with: make test"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+REPO = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO))
+
+from app.clonal.reconstruct import reconstruct, vaf_to_ccf
+from app.evidence.lookup import build_oncology_board, load_evidence, match_evidence
+from app.ingest.parse import IngestError, parse_any, parse_maf, parse_vcf
+from app.pipeline import AnalysisOptions, analyze
+from app.signatures.catalog import (
+    SBS96_CHANNELS, load_fitting_catalog, load_id_catalog, load_sbs_catalog,
+    to_pyrimidine_channel,
+)
+from app.signatures.decompose import assign_signatures, cosine_similarity
+from app.signatures.extract import extract_sbs96
+from app.signatures.synth import attach_clonal_structure, assign_genes, generate_tumour
+
+STAGE_MAF = REPO / "demo" / "stage_unseen.maf"
+STAGE_VCF = REPO / "demo" / "stage_unseen.vcf"
+
+
+# ------------------------------------------------------------ catalogue
+
+def test_cosmic_catalogue_shape():
+    cat = load_sbs_catalog()
+    assert cat.matrix.shape[0] == 96
+    assert len(cat.signatures) >= 80
+    assert "SBS3" in cat.signatures and "SBS1" in cat.signatures
+    # every signature is a probability distribution over the 96 channels
+    assert np.allclose(cat.matrix.sum(axis=0), 1.0, atol=1e-6)
+
+
+def test_artefact_signatures_excluded_from_fitting():
+    full, fit = load_sbs_catalog(), load_fitting_catalog()
+    assert "SBS27" in full.signatures
+    assert "SBS27" not in fit.signatures
+    assert len(fit) < len(full)
+
+
+def test_indel_catalogue_loads():
+    assert len(load_id_catalog().channels) == 83
+
+
+def test_channel_folding_to_pyrimidine():
+    # A>G on the forward strand folds to T>C on the reverse, with flanks swapped
+    assert to_pyrimidine_channel("C", "T", "A", "G") == "A[C>T]G"
+    assert to_pyrimidine_channel("A", "G", "T", "C") == "G[T>C]A"
+    assert to_pyrimidine_channel("C", "C", "A", "G") is None  # not a substitution
+    assert to_pyrimidine_channel("CA", "T", "A", "G") is None  # not an SNV
+
+
+# ------------------------------------------------------------ ingestion
+
+MAF_MIN = (
+    "Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\tTumor_Seq_Allele2\t"
+    "t_ref_count\tt_alt_count\tCONTEXT\tVariant_Classification\n"
+    "BRCA1\t17\t41245466\tC\tT\t60\t40\tACG\tNonsense_Mutation\n"
+    "TP53\t17\t7577120\tG\tA\t70\t30\tTGC\tMissense_Mutation\n"
+)
+
+
+def test_parse_maf_minimal():
+    vs = parse_maf(MAF_MIN)
+    assert len(vs) == 2
+    assert vs.variants[0].gene == "BRCA1"
+    assert vs.variants[0].vaf == pytest.approx(0.40)
+    assert vs.variants[0].sbs96 == "A[C>T]G"
+
+
+def test_parse_vcf_minimal():
+    vcf = (
+        "##fileformat=VCFv4.2\n"
+        "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tTUMOR\n"
+        "17\t41245466\t.\tC\tT\t.\tPASS\tCONTEXT=ACG;GENE=BRCA1\tAD:AF\t60,40:0.4\n"
+    )
+    vs = parse_vcf(vcf)
+    assert len(vs) == 1
+    assert vs.variants[0].gene == "BRCA1"
+    assert vs.variants[0].vaf == pytest.approx(0.4)
+    assert vs.variants[0].sbs96 == "A[C>T]G"
+
+
+def test_format_sniffing_and_bad_input():
+    assert parse_any(MAF_MIN, "x.maf").source_format == "MAF"
+    with pytest.raises(IngestError):
+        parse_any("not a mutation file at all", "x.maf")
+
+
+def test_missing_context_falls_back_to_six_channels():
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\ttumor_vaf\n")
+    maf += "".join(f"GENE{i}\t1\t{1000+i}\tC\tT\t0.3\n" for i in range(30))
+    vs = parse_any(maf, "x.maf")
+    profile = extract_sbs96(vs)
+    assert profile.resolution == "SBS6"
+    assert any("6-channel" in w for w in vs.warnings)
+
+
+# ------------------------------------------------------------ gate 1
+
+def test_signature_recovery_meets_gate_on_a_sample():
+    cat = load_fitting_catalog()
+    cosines = []
+    for seed in range(42, 62):
+        t = generate_tumour(seed=seed, catalog=cat)
+        fit = assign_signatures(t.counts, cat)
+        cosines.append(cosine_similarity(
+            t.true_weight_vector(cat.signatures), fit.weight_vector))
+    assert float(np.mean(cosines)) >= 0.90, f"mean cosine {np.mean(cosines):.4f}"
+
+
+def test_decomposition_is_deterministic():
+    cat = load_fitting_catalog()
+    t = generate_tumour(seed=7, catalog=cat)
+    a = assign_signatures(t.counts, cat)
+    b = assign_signatures(t.counts, cat)
+    assert a.signatures == b.signatures
+    assert a.weights == b.weights
+
+
+def test_empty_profile_does_not_crash():
+    fit = assign_signatures(np.zeros(96), load_fitting_catalog())
+    assert fit.signatures == [] and fit.n_mutations == 0
+
+
+# ------------------------------------------------------------ clonal
+
+def test_vaf_to_ccf_diploid_identity():
+    # Fully clonal heterozygous diploid at purity 1.0 -> VAF 0.5 means CCF 1.0
+    assert vaf_to_ccf(0.5, 2, 1.0, 1) == pytest.approx(1.0)
+    # Halving the CCF halves the VAF
+    assert vaf_to_ccf(0.25, 2, 1.0, 1) == pytest.approx(0.5)
+
+
+def test_clonal_reconstruction_finds_trunk_and_branch():
+    cat = load_fitting_catalog()
+    t = generate_tumour(seed=11, catalog=cat, n_mutations=1200)
+    attach_clonal_structure(t, seed=11, clone_ccfs=[1.0, 0.45, 0.12],
+                            clone_fractions=[0.6, 0.27, 0.13], mean_depth=150)
+    assign_genes(t, seed=11)
+    from app.predict.cohort import _variant_set_from_rows
+    recon = reconstruct(_variant_set_from_rows(t), seed=42)
+    assert recon is not None
+    assert recon.trunk is not None
+    assert len(recon.clones) >= 2
+    assert min(c.ccf for c in recon.branches) < 0.6
+
+
+def test_reconstruction_skipped_without_vaf():
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\n")
+    maf += "".join(f"GENE{i}\t1\t{1000+i}\tC\tT\n" for i in range(20))
+    assert reconstruct(parse_any(maf, "x.maf")) is None
+
+
+# ------------------------------------------------------------ evidence
+
+def test_every_evidence_row_carries_a_citation():
+    for row in load_evidence():
+        assert row["drug"], row
+        assert row["citation"], row
+        assert row["pmid"] or row["doi"], f"{row['evidence_id']} has no PMID or DOI"
+        assert row["evidence_direction"] in ("sensitivity", "resistance", "prognostic")
+
+
+def test_no_therapy_named_without_a_matching_row():
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\ttumor_vaf\tCONTEXT\tVariant_Classification\n")
+    # Genes that appear in no evidence row at all
+    maf += "".join(
+        f"ZZZGENE{i}\t1\t{1000+i}\tC\tT\t0.3\tACG\tMissense_Mutation\n"
+        for i in range(40))
+    vs = parse_any(maf, "x.maf")
+    board = build_oncology_board(match_evidence(vs, {}), n_variants=len(vs))
+    assert board["supported_therapies"] == []
+    assert board["therapies_with_resistance_evidence"] == []
+    assert board["n_ungrounded_claims"] == 0
+    assert "no_evidence_notice" in board
+
+
+def test_uncorroborated_mmr_gene_is_not_recommended():
+    """A lone MLH1 nonsense call with no MMR signature must not surface a drug."""
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\ttumor_vaf\tCONTEXT\tVariant_Classification\n"
+           "MLH1\t3\t37053568\tC\tT\t0.35\tACG\tNonsense_Mutation\n")
+    vs = parse_any(maf, "x.maf")
+    # Signature profile shows UV damage, nothing to do with mismatch repair
+    matches = match_evidence(vs, {"SBS7a": 0.8, "SBS1": 0.2})
+    board = build_oncology_board(matches, n_variants=len(vs))
+    assert board["supported_therapies"] == []
+    assert any(u["drug"] == "Pembrolizumab"
+               for u in board["unconfirmed_gene_level_findings"])
+
+
+def test_corroborated_mmr_gene_is_recommended():
+    maf = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+           "Tumor_Seq_Allele2\ttumor_vaf\tCONTEXT\tVariant_Classification\n"
+           "MLH1\t3\t37053568\tC\tT\t0.35\tACG\tNonsense_Mutation\n")
+    vs = parse_any(maf, "x.maf")
+    matches = match_evidence(vs, {"SBS6": 0.45, "SBS15": 0.25, "SBS1": 0.30})
+    board = build_oncology_board(matches, n_variants=len(vs))
+    drugs = [g["drug"] for g in board["supported_therapies"]]
+    assert "Pembrolizumab" in drugs
+
+
+# ------------------------------------------------------------ pipeline
+
+@pytest.mark.skipif(not STAGE_MAF.exists(), reason="run `make stage` first")
+def test_full_pipeline_on_stage_file():
+    result = analyze(STAGE_MAF.read_text(), STAGE_MAF.name, AnalysisOptions(bootstrap=5))
+    sigs = {s["signature"] for s in result["signatures"]["sbs"]}
+    assert "SBS3" in sigs
+    assert result["clonal_evolution"] is not None
+    assert len(result["clonal_evolution"]["clones"]) >= 2
+    assert result["oncology_board"]["n_ungrounded_claims"] == 0
+    assert result["therapy_rotation"]["available"] is True
+    # Every named therapy is cited
+    for group in (result["oncology_board"]["supported_therapies"]
+                  + result["oncology_board"]["therapies_with_resistance_evidence"]):
+        for b in group["biomarkers"]:
+            assert b["citation"]["pmid"] or b["citation"]["doi"]
+
+
+@pytest.mark.skipif(not STAGE_MAF.exists(), reason="run `make stage` first")
+def test_pipeline_is_reproducible():
+    a = analyze(STAGE_MAF.read_text(), "a.maf", AnalysisOptions(seed=42, bootstrap=5))
+    b = analyze(STAGE_MAF.read_text(), "b.maf", AnalysisOptions(seed=42, bootstrap=5))
+    assert ([s["signature"] for s in a["signatures"]["sbs"]]
+            == [s["signature"] for s in b["signatures"]["sbs"]])
+    assert ([c["ccf"] for c in a["clonal_evolution"]["clones"]]
+            == [c["ccf"] for c in b["clonal_evolution"]["clones"]])
+
+
+@pytest.mark.skipif(not STAGE_VCF.exists(), reason="run `make stage` first")
+def test_vcf_and_maf_of_the_same_tumour_agree():
+    a = analyze(STAGE_MAF.read_text(), "x.maf", AnalysisOptions(bootstrap=0))
+    b = analyze(STAGE_VCF.read_text(), "x.vcf", AnalysisOptions(bootstrap=0))
+    sa = {s["signature"] for s in a["signatures"]["sbs"]}
+    sb = {s["signature"] for s in b["signatures"]["sbs"]}
+    # The VCF carries no Variant_Classification, so pathway and evidence output
+    # differ, but the signature call must be identical.
+    assert sa == sb
+
+
+# ------------------------------------------------------------ API
+
+def test_api_endpoints():
+    from fastapi.testclient import TestClient
+    from app.main import app
+
+    client = TestClient(app)
+    assert client.get("/health").json()["status"] == "ok"
+    assert client.get("/reference").json()["network_calls_at_runtime"] == 0
+    assert client.get("/evidence?gene=BRCA1").json()["n_rows"] >= 1
+
+    r = client.post("/analyze", files={"file": ("t.maf", MAF_MIN, "text/plain")},
+                    data={"bootstrap": "0", "pathway_permutations": "10"})
+    assert r.status_code == 200, r.text
+    assert r.json()["input"]["n_variants"] == 2
+
+    assert client.post("/analyze",
+                       files={"file": ("t.maf", "garbage", "text/plain")}).status_code == 422
+    assert client.post("/analyze",
+                       files={"file": ("t.maf", "", "text/plain")}).status_code == 400

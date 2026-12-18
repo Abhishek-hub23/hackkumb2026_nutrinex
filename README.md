@@ -1,0 +1,271 @@
+# NutriNex
+
+**Somatic mutational signature, clonal evolution and cancer resistance forecaster.**
+HackKumbh 2026, track MED-03.
+
+Upload a tumour's `.maf` or `.vcf`. Get back one JSON object carrying its COSMIC
+mutational signatures, its clonal evolution tree, a pathway-level disruption
+map, and therapy evidence that is grounded in a cited database row — or an
+explicit statement that nothing is grounded.
+
+---
+
+## Run it in two commands
+
+```bash
+pip install -r requirements.txt
+python run_eval.py
+```
+
+That runs every pass/fail gate and prints the headline numbers. It needs no
+network access and no API keys.
+
+To analyse one file:
+
+```bash
+python run_eval.py --input demo/stage_unseen.maf
+```
+
+To start the API:
+
+```bash
+uvicorn app.main:app --reload --port 8000
+# then open http://localhost:8000/docs for an interactive upload form
+```
+
+Or with `make`: `make install`, `make eval`, `make serve`, `make test`.
+
+---
+
+## Results
+
+| Gate | Target | Result |
+|---|---|---|
+| Signature recovery cosine similarity | ≥ 0.90 | **0.9902** over 500 synthetic mixed tumours (5 seeds × 100); 99.0% individually ≥ 0.90 |
+| Beat the top-10 canonical oncogene baseline | any lift | **0.9337 vs 0.7928** blind-split macro AUROC, **+0.1409**, winning 5/5 seeds |
+| Recover a hidden DNA-repair signature + low-VAF branch clone from an unseen `.maf` | both | **9/9 checks**, SBS3 at 15.8% (true 16.0%), branch CCF 0.099 (true 0.110) |
+| Hallucinated drug claims | 0 | **0** |
+
+Full numbers, split hygiene, ablation and failure analysis: [`EVAL_REPORT.md`](EVAL_REPORT.md).
+
+---
+
+## The one endpoint
+
+```
+POST /analyze     multipart file upload (.maf / .vcf)  ->  one JSON object
+```
+
+The frontend needs nothing else. Also available: `GET /health` (liveness and a
+reference-data check), `GET /reference` (what is bundled), `GET /evidence`
+(browse the therapy evidence table).
+
+```bash
+curl -X POST http://localhost:8000/analyze -F "file=@demo/stage_unseen.maf"
+```
+
+The response is shaped like this (abridged):
+
+```jsonc
+{
+  "input":              { "n_variants": 2400, "detected_format": "MAF", ... },
+  "headline_findings":  [ /* the 3-4 things a clinician reads first */ ],
+  "signatures": {
+    "resolution": "SBS96",
+    "reconstruction_cosine_similarity": 0.9916,
+    "sbs": [ { "signature": "SBS3", "weight": 0.158,
+               "proposed_etiology": "Defective homologous recombination DNA damage repair",
+               "dna_repair_defect": "homologous recombination deficiency",
+               "bootstrap_stability": 1.0 }, ... ],
+    "indel": { ... },
+    "profile_96": { "A[C>A]A": 31, ... }        // for the 96-bar plot
+  },
+  "clonal_evolution": {
+    "purity": 0.86,
+    "clones":     [ { "clone_id": 0, "role": "trunk", "ccf": 0.898, "parent": null, ... } ],
+    "tree_edges": [ { "parent": null, "child": 0 }, { "parent": 0, "child": 1 } ],
+    "fishplot":   { "timepoints": [...], "series": [...] }   // plot this directly
+  },
+  "pathways":          { "pathways": [...], "significant_pathways": [...] },
+  "oncology_board":    { "supported_therapies": [...],
+                         "unconfirmed_gene_level_findings": [...],
+                         "n_ungrounded_claims": 0 },
+  "therapy_rotation":  { "recommended_rotation": { "schedule": ["Olaparib"], ... } },
+  "warnings":          [ /* everything that degraded, in plain words */ ],
+  "timings_ms":        { "total_ms": 998, ... }
+}
+```
+
+`clonal_evolution.fishplot` is already in the shape a fishplot or Plotly stacked
+area chart wants. `signatures.profile_96` is already the 96-bar SBS plot.
+
+---
+
+## How it works
+
+### 1. Ingestion — `app/ingest/parse.py`
+
+Tolerant MAF and VCF readers. Column aliases cover TCGA, cBioPortal and common
+caller output; VAF is derived from allele counts when no VAF column exists;
+trinucleotide context is taken from `CONTEXT`, `ref_context`, `flanking_bps` or
+a VCF `INFO` field. Format is sniffed, not assumed from the extension.
+
+### 2. Signature decomposition — `app/signatures/`
+
+96-trinucleotide SBS and 83-channel indel count vectors, then assignment against
+the bundled COSMIC v3.4 catalogue by **sparse non-negative least squares with
+greedy forward selection and backward pruning**.
+
+Why not plain NNLS over all 86 signatures: the catalogue is strongly collinear —
+SBS3, SBS5 and SBS40 are all broad and flat — so an unconstrained fit smears
+weight across correlated signatures. The reconstruction looks near-perfect while
+the recovered *weight vector* is wrong, which is exactly what the gate measures.
+Plain NNLS reached about 0.88; sparse selection reaches 0.9902.
+
+The 19 signatures the Alexandrov Lab flags as possible sequencing artefacts are
+excluded from the candidate set, as `SigProfilerAssignment` does. That exclusion
+is applied identically to synthetic benchmarks and to live stage inputs.
+
+Assignment uses **no random state** and is bit-for-bit deterministic. Bootstrap
+stability (how often each signature survives multinomial resampling) is seeded.
+
+### 3. Clonal reconstruction — `app/clonal/reconstruct.py`
+
+Purity is estimated from the clonal peak of the diploid VAF distribution. Each
+mutation's VAF becomes a cancer cell fraction corrected for local total copy
+number and inferred mutation multiplicity:
+
+```
+CCF = VAF × (purity × total_CN + 2 × (1 − purity)) / (purity × multiplicity)
+```
+
+CCFs are clustered by a seeded 1-D Gaussian mixture with a BIC search, so the
+number of clones is inferred rather than assumed. Clusters are ordered into a
+trunk/branch tree by the pigeonhole principle on CCF: a clone may only be the
+child of one with a strictly larger CCF and enough unallocated fraction left.
+
+Signatures are then fitted **separately within each clone**, which is what
+exposes a platinum or temozolomide signature confined to a late branch — direct
+evidence that therapy shaped the tumour's evolution.
+
+### 4. Pathway aggregation — `app/pathway/aggregate.py`
+
+A random-walk-with-restart over the bundled interaction graph spreads each
+mutated gene's damage weight to its functional neighbours. The stationary
+distribution is aggregated per pathway and compared against a
+**degree-preserving permutation null**, so a pathway full of hub proteins does
+not score highly purely by topology.
+
+This is the part a hotspot panel cannot do: it takes a tumour whose individual
+mutations are each unremarkable and shows that together they collapse a pathway,
+and it names genes implicated by propagation that carry no mutation themselves.
+
+### 5. Grounded evidence — `app/evidence/lookup.py`
+
+**There is no code path that can name a therapy without a matching row in
+`data/reference/therapy_evidence.tsv`.** No language model, no heuristic, no
+fallback. Where nothing matches, the board says so.
+
+On top of grounding there is a **corroboration** check. A single
+loss-of-function call in a DNA-repair gene is weak evidence: sequencing noise, a
+passenger in a hypermutated background, and a real biallelic knockout all look
+identical in a MAF. The mutational signature is the functional readout. So a
+therapy claim that rests on a pathway being broken is promoted to a *supported
+therapy* only when the signature profile agrees the pathway really failed.
+Grounded-but-uncorroborated rows are shown with their citation and the reason
+they were not promoted, and are never fed to the therapy simulator.
+
+This was not a theoretical concern. The first stage run named pembrolizumab five
+times, off random MMR gene mutations in a tumour with no MMR signature at all —
+every claim correctly cited and clinically wrong.
+
+### 6. Therapy rotation — `app/clonal/therapy.py`
+
+A deterministic logistic clone-competition model. Per-drug kill rates come
+**only** from grounded evidence rows: a drug a row marks as resisted by a gene
+in some clone gets the resistant kill floor against that clone. Short rotations
+are enumerated and ranked by how long they keep the resistant branch suppressed.
+Every response labels this a simulation under a stated model with fixed
+constants, not a treatment recommendation.
+
+---
+
+## What is bundled, and what we could not get
+
+Everything under `data/reference/` is committed. **The service makes zero
+network calls at runtime** — `GET /reference` reports this and lists every file.
+
+The COSMIC v3.4 SBS and indel catalogues are the **real published tables**, taken
+verbatim from the Alexandrov Lab's own repository.
+
+Three honest gaps, all also recorded in `EVAL_REPORT.md`:
+
+- `civicdb.org` was unreachable, so `therapy_evidence.tsv` is a **verified
+  curated subset of 31 rows, not a full CIViC dump**. Every row carries a PMID or
+  DOI resolved against PubMed at build time — none written from memory. Drop a
+  full CIViC `ClinicalEvidenceSummaries*.tsv` into `data/reference/` and it is
+  ingested automatically, no code change.
+- `reactome.org` was unreachable, so pathways are named rather than keyed to
+  Reactome stable IDs, and the graph is a curated 2,335-edge subset.
+- `api.gdc.cancer.gov`, `www.cbioportal.org` and `depmap.org` were unreachable,
+  so **gate 2 is measured on a simulated cohort rather than TCGA or DepMap**.
+  Put a real cohort in `data/cohorts/` (a `labels.tsv` of `sample_id`/`label`
+  plus one MAF per sample) and the whole evaluation runs on it unchanged.
+  `EVAL_REPORT.md` §2 explains how the simulation was made hard rather than
+  flattering.
+
+---
+
+## Deploying to Render
+
+`render.yaml` is a complete blueprint. Push the repo, point Render at it, deploy.
+Free instance type is enough — CPU only, under 300 MB resident, about 1 second
+per analysis.
+
+Set `NUTRINEX_ALLOWED_ORIGINS` to the Vercel frontend's origin once that exists;
+it defaults to `*` for development.
+
+---
+
+## Layout
+
+```
+app/
+  config.py              every seed and threshold, in one place
+  main.py                FastAPI: POST /analyze and friends
+  pipeline.py            the orchestrator behind /analyze
+  ingest/parse.py        MAF and VCF readers
+  signatures/            catalogue, 96-channel extraction, sparse NNLS, synthetic generator
+  clonal/                CCF, clustering, trunk/branch tree, fishplot, therapy rotation
+  pathway/aggregate.py   random-walk propagation and permutation null
+  predict/               cohort loader, features, baseline, classifier
+  evidence/lookup.py     grounded evidence matching and the oncology board
+data/reference/          COSMIC catalogues, pathway graph, evidence tables (all committed)
+data/cohorts/            drop a real TCGA/DepMap cohort here
+demo/                    the stage rehearsal fixture and its truth file
+scripts/
+  harness_signatures.py  gate 1
+  eval_baseline.py       gate 2
+  make_stage_maf.py      builds the unseen-.maf fixture
+  score_stage.py         gate 3 and 4, grades the real pipeline blind
+  ablation.py            which feature block drives the lift
+  build_reference_tables.py
+tests/                   22 tests
+run_eval.py              the one reproducibility command
+EVAL_REPORT.md
+```
+
+---
+
+## Seeds
+
+`SEED = 42`, 5-run protocol `SEEDS = (42, 43, 44, 45, 46)`, both in
+`app/config.py`. Every stochastic step reads its seed from there and the API
+echoes it back in the response. Signature assignment is deterministic with no
+random state at all.
+
+---
+
+_Research and decision-support output only. Not a diagnosis, and not a treatment
+recommendation. Every evidence row must be read against the patient's own
+disease context, which may differ from the disease the cited study enrolled._

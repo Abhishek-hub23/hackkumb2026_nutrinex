@@ -8,13 +8,13 @@
       45,
       46
     ],
-    "baseline_blind_auroc_mean": 0.7913337943580542,
-    "baseline_blind_auroc_std": 0.02789086647921976,
-    "nutrinex_blind_auroc_mean": 0.960137992946381,
-    "nutrinex_blind_auroc_std": 0.017654153455316072,
-    "blind_auroc_delta_mean": 0.1688041985883269,
-    "baseline_blind_balanced_accuracy_mean": 0.40084325396825393,
-    "nutrinex_blind_balanced_accuracy_mean": 0.9141369047619048,
+    "baseline_blind_auroc_mean": 0.792771093809334,
+    "baseline_blind_auroc_std": 0.029289806253575697,
+    "nutrinex_blind_auroc_mean": 0.9336671164179388,
+    "nutrinex_blind_auroc_std": 0.013696738373834295,
+    "blind_auroc_delta_mean": 0.14089602260860484,
+    "baseline_blind_balanced_accuracy_mean": 0.4200396825396825,
+    "nutrinex_blind_balanced_accuracy_mean": 0.7564484126984127,
     "wins": 5,
     "n_seeds": 5,
     "gate_passed": true
@@ -95,25 +95,25 @@
       ],
       "baseline": {
         "arm": "top10_oncogene_baseline",
-        "dev_auroc": 0.7607249064897091,
+        "dev_auroc": 0.7637969806144148,
         "dev_accuracy": 0.375,
         "dev_balanced_accuracy": 0.3670634920634921,
-        "blind_auroc": 0.8013392857142857,
-        "blind_accuracy": 0.328125,
-        "blind_balanced_accuracy": 0.328125,
+        "blind_auroc": 0.7974330357142857,
+        "blind_accuracy": 0.359375,
+        "blind_balanced_accuracy": 0.359375,
         "n_features": 10
       },
       "nutrinex": {
         "arm": "nutrinex_signature_plus_pathway",
-        "dev_auroc": 0.9702513860408597,
-        "dev_accuracy": 0.921875,
-        "dev_balanced_accuracy": 0.9186507936507936,
-        "blind_auroc": 0.9319196428571429,
-        "blind_accuracy": 0.875,
-        "blind_balanced_accuracy": 0.875,
+        "dev_auroc": 0.930763699020278,
+        "dev_accuracy": 0.734375,
+        "dev_balanced_accuracy": 0.7247023809523809,
+        "blind_auroc": 0.9107142857142857,
+        "blind_accuracy": 0.75,
+        "blind_balanced_accuracy": 0.75,
         "n_features": 87
       },
-      "blind_auroc_delta": 0.1305803571428572
+      "blind_auroc_delta": 0.11328125
     },
     {
       "seed": 43,
@@ -190,25 +190,25 @@
       ],
       "baseline": {
         "arm": "top10_oncogene_baseline",
-        "dev_auroc": 0.7661961930156831,
+        "dev_auroc": 0.7683598051710716,
         "dev_accuracy": 0.40625,
         "dev_balanced_accuracy": 0.40848214285714285,
-        "blind_auroc": 0.7757138614766081,
-        "blind_accuracy": 0.390625,
-        "blind_balanced_accuracy": 0.3871527777777778,
+        "blind_auroc": 0.7790122649189262,
+        "blind_accuracy": 0.40625,
+        "blind_balanced_accuracy": 0.4027777777777778,
         "n_features": 10
       },
       "nutrinex": {
         "arm": "nutrinex_signature_plus_pathway",
-        "dev_auroc": 0.9909392622180451,
-        "dev_accuracy": 0.921875,
-        "dev_balanced_accuracy": 0.9169146825396826,
-        "blind_auroc": 0.9739338580827068,
-        "blind_accuracy": 0.921875,
-        "blind_balanced_accuracy": 0.9196428571428572,
+        "dev_auroc": 0.9471814004708742,
+        "dev_accuracy": 0.734375,
+        "dev_balanced_accuracy": 0.7398313492063493,
+        "blind_auroc": 0.9437216087092732,
+        "blind_accuracy": 0.75,
+        "blind_balanced_accuracy": 0.7366071428571428,
         "n_features": 87
       },
-      "blind_auroc_delta": 0.19821999660609868
+      "blind_auroc_delta": 0.16470934379034707
     },
     {
       "seed": 44,
@@ -285,25 +285,25 @@
       ],
       "baseline": {
         "arm": "top10_oncogene_baseline",
-        "dev_auroc": 0.7903665561868687,
-        "dev_accuracy": 0.375,
-        "dev_balanced_accuracy": 0.3841765873015873,
-        "blind_auroc": 0.7514234509094706,
-        "blind_accuracy": 0.453125,
-        "blind_balanced_accuracy": 0.4427083333333333,
+        "dev_auroc": 0.7913101586826916,
+        "dev_accuracy": 0.390625,
+        "dev_balanced_accuracy": 0.4020337301587302,
+        "blind_auroc": 0.7487500267002735,
+        "blind_accuracy": 0.46875,
+        "blind_balanced_accuracy": 0.4583333333333333,
         "n_features": 10
       },
       "nutrinex": {
         "arm": "nutrinex_signature_plus_pathway",
-        "dev_auroc": 0.9631412515664161,
-        "dev_accuracy": 0.9375,
-        "dev_balanced_accuracy": 0.9404761904761905,
-        "blind_auroc": 0.9688404545929217,
-        "blind_accuracy": 0.890625,
-        "blind_balanced_accuracy": 0.8958333333333333,
+        "dev_auroc": 0.9441648925818333,
+        "dev_accuracy": 0.828125,
+        "dev_balanced_accuracy": 0.8306051587301587,
+        "blind_auroc": 0.935031263053467,
+        "blind_accuracy": 0.75,
+        "blind_balanced_accuracy": 0.7462797619047619,
         "n_features": 87
       },
-      "blind_auroc_delta": 0.21741700368345107
+      "blind_auroc_delta": 0.1862812363531935
     },
     {
       "seed": 45,
@@ -380,25 +380,25 @@
       ],
       "baseline": {
         "arm": "top10_oncogene_baseline",
-        "dev_auroc": 0.7238926358272575,
-        "dev_accuracy": 0.34375,
-        "dev_balanced_accuracy": 0.3444940476190476,
-        "blind_auroc": 0.8355008763623072,
+        "dev_auroc": 0.7304828269774816,
+        "dev_accuracy": 0.375,
+        "dev_balanced_accuracy": 0.3757440476190476,
+        "blind_auroc": 0.8384325812162983,
         "blind_accuracy": 0.40625,
         "blind_balanced_accuracy": 0.4025297619047619,
         "n_features": 10
       },
       "nutrinex": {
         "arm": "nutrinex_signature_plus_pathway",
-        "dev_auroc": 0.9799761002886003,
-        "dev_accuracy": 0.9375,
-        "dev_balanced_accuracy": 0.9392361111111112,
-        "blind_auroc": 0.9475116828529657,
-        "blind_accuracy": 0.921875,
-        "blind_balanced_accuracy": 0.9253472222222222,
+        "dev_auroc": 0.9546713315011013,
+        "dev_accuracy": 0.796875,
+        "dev_balanced_accuracy": 0.8015873015873016,
+        "blind_auroc": 0.9504273527094251,
+        "blind_accuracy": 0.8125,
+        "blind_balanced_accuracy": 0.8115079365079365,
         "n_features": 87
       },
-      "blind_auroc_delta": 0.11201080649065853
+      "blind_auroc_delta": 0.11199477149312687
     },
     {
       "seed": 46,
@@ -474,25 +474,25 @@
       ],
       "baseline": {
         "arm": "top10_oncogene_baseline",
-        "dev_auroc": 0.7493426689355965,
+        "dev_auroc": 0.7575353956624515,
         "dev_accuracy": 0.421875,
         "dev_balanced_accuracy": 0.4164186507936508,
-        "blind_auroc": 0.7926914973275994,
-        "blind_accuracy": 0.453125,
-        "blind_balanced_accuracy": 0.44370039682539686,
+        "blind_auroc": 0.8002275604968863,
+        "blind_accuracy": 0.484375,
+        "blind_balanced_accuracy": 0.4771825396825397,
         "n_features": 10
       },
       "nutrinex": {
         "arm": "nutrinex_signature_plus_pathway",
-        "dev_auroc": 0.9509662828947367,
-        "dev_accuracy": 0.875,
-        "dev_balanced_accuracy": 0.875,
-        "blind_auroc": 0.9784843263461684,
-        "blind_accuracy": 0.953125,
-        "blind_balanced_accuracy": 0.9548611111111112,
+        "dev_auroc": 0.9039119757252981,
+        "dev_accuracy": 0.671875,
+        "dev_balanced_accuracy": 0.6703869047619047,
+        "blind_auroc": 0.928441071903243,
+        "blind_accuracy": 0.75,
+        "blind_balanced_accuracy": 0.7378472222222222,
         "n_features": 86
       },
-      "blind_auroc_delta": 0.18579282901856908
+      "blind_auroc_delta": 0.12821351140635673
     }
   ]
 }

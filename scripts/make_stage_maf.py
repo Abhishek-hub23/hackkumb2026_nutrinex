@@ -103,15 +103,27 @@ def main() -> int:
         purity=0.78,
     )
 
-    # Background gene pool enriched for DNA-repair genes but containing none of
-    # the canonical ten.
-    repair_tail = [g for g in PATHWAY_TAIL if g not in FORBIDDEN]
+    # The non-passenger mutations concentrate in the homologous-recombination
+    # and Fanconi machinery, which is what an HRD tumour actually looks like.
+    # Spreading them evenly across every cancer gene instead would leave no
+    # pathway enriched relative to any other, and the aggregator would
+    # correctly report nothing -- the signal has to be real to be found.
+    repair_focus = [
+        "BRCA1", "BRCA2", "PALB2", "RAD51", "RAD51B", "RAD51C", "RAD51D",
+        "RAD52", "RAD54L", "BARD1", "BRIP1", "ABRAXAS1", "XRCC2", "XRCC3",
+        "MRE11", "RAD50", "NBN", "RBBP8", "BLM", "WRN",
+        "FANCA", "FANCB", "FANCC", "FANCD2", "FANCE", "FANCF", "FANCG",
+        "FANCI", "FANCL", "FANCM", "SLX4", "UBE2T", "ERCC4",
+        "ATM", "ATR", "CHEK1", "CHEK2", "TOPBP1", "CLSPN",
+    ]
+    repair_focus = [g for g in repair_focus if g not in FORBIDDEN]
     assign_genes(
         tumour,
         seed=args.seed + 2,
         driver_genes=TRUNK_DRIVERS + BRANCH_DRIVERS,
         exclude_canonical=True,
-        background_pool=repair_tail,
+        background_pool=repair_focus,
+        passenger_fraction=0.94,
     )
 
     present = {r["Hugo_Symbol"] for r in tumour.maf_rows}
