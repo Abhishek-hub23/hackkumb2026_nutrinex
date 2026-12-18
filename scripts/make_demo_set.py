@@ -63,8 +63,11 @@ def main() -> int:
         print(f"  built demo/{case['name']}.maf  -- {case['why']}")
         manifest.append({"file": f"{case['name']}.maf", "purpose": case["why"]})
 
-    # A deliberately context-free file, to show the 6-channel fallback and the
-    # warning it produces rather than hiding the limitation.
+    # The same tumour with its CONTEXT column removed. Most MAF exports in the
+    # wild look like this, and it is the case that used to produce confident
+    # nonsense. It now shows the context being read back out of the bundled
+    # reference, at full 96-channel resolution, with the build identified from
+    # the file's own reference alleles.
     src = (demo / "stage_unseen.maf").read_text(encoding="utf-8").splitlines()
     header = src[1].split("\t")
     keep = [i for i, c in enumerate(header) if c not in ("CONTEXT",)]
@@ -75,12 +78,16 @@ def main() -> int:
             stripped.append("\t".join(parts[i] for i in keep))
     nc = demo / "no_context.maf"
     nc.write_text("\n".join(stripped) + "\n", encoding="utf-8")
-    print("  built demo/no_context.maf  -- no trinucleotide context: "
-          "shows the 6-channel fallback and its warning")
+    print("  built demo/no_context.maf  -- no CONTEXT column: context is "
+          "recovered from the bundled reference")
     manifest.append({
         "file": "no_context.maf",
-        "purpose": ("No CONTEXT column. The engine falls back to a 6-channel "
-                    "profile and warns, instead of failing or pretending."),
+        "purpose": ("No CONTEXT column, which is how most MAF exports arrive. "
+                    "The context is read from the bundled exome reference, the "
+                    "build is identified from the file's own reference alleles, "
+                    "and full 96-channel resolution is kept. If no source can "
+                    "supply context the engine falls back to 6 channels and "
+                    "warns, instead of failing or pretending."),
     })
 
     json.dump({"fixtures": manifest,

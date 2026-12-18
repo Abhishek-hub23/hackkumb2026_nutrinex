@@ -97,6 +97,7 @@ class ContextResource:
         pos += 8
         self._packed = raw[pos:pos + packed_len]
         self.n_bases = sum(b.length for bs in self._blocks.values() for b in bs)
+        self._cumulative = None
 
     def base(self, chrom: str, pos: int) -> str | None:
         """Reference base at a 1-based position, or None if not covered."""
@@ -110,6 +111,67 @@ class ContextResource:
         if pos >= b.start + b.length:
             return None
         return decode_bases(self._packed, b.bit_base + (pos - b.start), 1)
+
+    def random_position(self, rng) -> tuple[str, int]:
+        """A uniformly random covered position, as (chrom, 1-based pos)."""
+        if self._cumulative is None:
+            flat: list[tuple[str, _Block]] = []
+            total = 0
+            bounds: list[int] = []
+            for chrom, blocks in self._blocks.items():
+                for b in blocks:
+                    flat.append((chrom, b))
+                    total += b.length
+                    bounds.append(total)
+            self._cumulative = (flat, bounds, total)
+        flat, bounds, total = self._cumulative
+        k = rng.randrange(total)
+        i = bisect_right(bounds, k)
+        chrom, block = flat[i]
+        before = bounds[i - 1] if i else 0
+        return chrom, block.start + (k - before)
+
+    def covered_positions_in(self, chrom: str, start: int, end: int) -> int:
+        """How many bases of [start, end] this resource actually holds."""
+        blocks = self._blocks.get(chrom)
+        if not blocks:
+            return 0
+        total = 0
+        for b in blocks:
+            lo = max(b.start, start)
+            hi = min(b.start + b.length - 1, end)
+            if hi >= lo:
+                total += hi - lo + 1
+        return total
+
+    def random_position_in(self, chrom: str, start: int, end: int, rng):
+        """A random covered position inside [start, end], or None."""
+        blocks = self._blocks.get(chrom)
+        if not blocks:
+            return None
+        # Walk only the blocks that can overlap the range. Scanning every
+        # block on the chromosome here made synthetic generation about two
+        # hundred times slower than it needed to be.
+        i = max(0, bisect_right(self._starts[chrom], start) - 1)
+        spans = []
+        total = 0
+        for b in blocks[i:]:
+            if b.start > end:
+                break
+            lo = max(b.start, start)
+            hi = min(b.start + b.length - 1, end)
+            if hi >= lo:
+                total += hi - lo + 1
+                spans.append((lo, total))
+        if not total:
+            return None
+        k = rng.randrange(total)
+        before = 0
+        for lo, cum in spans:
+            if k < cum:
+                return chrom, lo + (k - before)
+            before = cum
+        return None
 
     def trinucleotide(self, chrom: str, pos: int) -> str | None:
         """The 3-mer centred on a 1-based position, or None if not covered."""
@@ -266,3 +328,34 @@ def choose_source(samples: list[tuple[str, int, str]]):
     if best is None:
         return None
     return best[:4]
+
+
+def sample_position_with_context(resource, trinuc: str, rng,
+                                 max_tries: int = 40000,
+                                 region: tuple[str, int, int] | None = None
+                                 ) -> tuple[str, int] | None:
+    """Find a real genomic position whose 3-mer is `trinuc`.
+
+    Used when generating synthetic tumours, so that a simulated variant sits at
+    a genuine coordinate with the genuine reference base around it. That makes
+    a synthetic file behave exactly like a real one all the way through the
+    reader, including the path that derives context from the reference when the
+    file carries no CONTEXT column.
+
+    Rejection sampling: about one position in sixty-four matches a given 3-mer,
+    so this converges quickly and needs no index.
+    """
+    target = trinuc.upper()
+    if len(target) != 3:
+        return None
+    for _ in range(max_tries):
+        if region is None:
+            hit = resource.random_position(rng)
+        else:
+            hit = resource.random_position_in(region[0], region[1], region[2], rng)
+            if hit is None:
+                return None
+        chrom, pos = hit
+        if resource.trinucleotide(chrom, pos) == target:
+            return chrom, pos
+    return None

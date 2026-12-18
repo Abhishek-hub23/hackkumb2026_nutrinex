@@ -154,6 +154,8 @@ def main() -> int:
     ap.add_argument("--out", default="demo/stage_unseen.maf")
     ap.add_argument("--truth-out", default=None)
     ap.add_argument("--vcf-out", default=None)
+    ap.add_argument("--synthetic-coordinates", action="store_true",
+                    help="place mutations at made-up coordinates instead of real ones")
     ap.add_argument("--seed", type=int, default=20261219)
     ap.add_argument("--n-mutations", type=int, default=2400)
     ap.add_argument("--hidden-signature", default="SBS3")
@@ -208,6 +210,11 @@ def main() -> int:
         exclude_canonical=True,
         background_pool=repair_focus,
         passenger_fraction=0.94,
+        # Put every mutation at a genuine coordinate inside the gene it is
+        # labelled with, so the fixture behaves exactly like a real file --
+        # including through the path that reads context from the reference
+        # when a file carries no CONTEXT column.
+        real_coordinates=not args.synthetic_coordinates,
     )
 
     present = {r["Hugo_Symbol"] for r in tumour.maf_rows}

@@ -678,3 +678,39 @@ def test_small_file_keeps_variant_evidence_but_drops_signature_claims():
     # The observed hotspots still carry their cited evidence.
     assert board["supported_therapies"], "variant-level evidence was lost"
     assert board["n_ungrounded_claims"] == 0
+
+
+def test_the_no_context_demo_recovers_its_context_from_the_reference():
+    """The fixture that used to demonstrate the 6-channel fallback."""
+    from app.ingest.parse import parse_any
+    path = Path("demo/no_context.maf")
+    if not path.exists():
+        pytest.skip("run `make demo` first")
+    vs = parse_any(path.read_text(encoding="utf-8"), path.name)
+    assert "CONTEXT" not in {c.upper() for c in vs.columns_seen}
+    assert vs.context_source == "GRCh37"
+    assert len(vs.with_context()) / max(1, len(vs.snvs())) > 0.95
+
+
+def test_synthetic_fixtures_sit_at_real_coordinates():
+    """A mutation labelled with a gene must actually be inside that gene."""
+    import csv as _csv
+    from app.reference_tables import gene_coordinates
+    path = Path("demo/stage_unseen.maf")
+    if not path.exists():
+        pytest.skip("run `make stage` first")
+    spans = gene_coordinates()
+    inside = outside = 0
+    with open(path, encoding="utf-8") as fh:
+        next(fh)
+        for row in _csv.DictReader(fh, delimiter="\t"):
+            span = spans.get((row.get("Hugo_Symbol") or "").upper())
+            if not span:
+                continue
+            pos = int(row["Start_Position"])
+            if row["Chromosome"] == span[0] and span[1] <= pos <= span[2]:
+                inside += 1
+            else:
+                outside += 1
+    assert inside > 1000
+    assert outside / max(1, inside + outside) < 0.05

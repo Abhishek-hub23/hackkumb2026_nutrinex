@@ -88,6 +88,27 @@ def baseline_genes() -> list[str]:
             if (r.get("gene") or "").strip()]
 
 
+@lru_cache(maxsize=1)
+def gene_coordinates(build: str = "GRCh37") -> dict[str, tuple[str, int, int]]:
+    """Gene symbol -> (chromosome, start, end) for the given build.
+
+    Used only when generating synthetic tumours, so that a mutation labelled
+    BRCA2 sits inside BRCA2 on the genome with the real reference bases around
+    it. Nothing in the analysis path reads it.
+    """
+    out: dict[str, tuple[str, int, int]] = {}
+    for row in read_tsv(f"gene_coordinates_{build}.tsv"):
+        gene = (row.get("gene") or "").strip().upper()
+        try:
+            span = (str(row.get("chromosome") or "").strip(),
+                    int(row.get("start") or 0), int(row.get("end") or 0))
+        except ValueError:
+            continue
+        if gene and span[0] and span[2] > span[1]:
+            out[gene] = span
+    return out
+
+
 def table_manifest() -> list[dict]:
     """Every reference table with its size, for the /reference endpoint."""
     out = []

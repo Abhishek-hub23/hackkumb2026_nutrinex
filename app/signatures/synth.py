@@ -211,6 +211,40 @@ def _channel_to_alleles(channel: str, rng: np.random.Generator) -> tuple[str, st
     return ref, alt, f"{five}{ref}{three}"
 
 
+def _coordinate_placer(real_coordinates: bool):
+    """Return a function (context, ref, rng) -> (chrom, pos).
+
+    With `real_coordinates`, positions come from the bundled reference and the
+    base there genuinely matches. Without it, or if no reference is bundled,
+    positions are drawn at random as before.
+    """
+    resource = None
+    if real_coordinates:
+        try:
+            from app.ingest.context import available_resources, load_resource
+            builds = list(available_resources())
+            if builds:
+                resource = load_resource(sorted(builds)[0])
+        except Exception:  # noqa: BLE001 - generation must never hard-fail
+            resource = None
+
+    def place(ctx: str, ref: str, rng):
+        if resource is not None:
+            import random as _random
+            from app.ingest.context import sample_position_with_context
+            # numpy Generator and random.Random both appear here; the sampler
+            # wants randrange, so wrap when needed.
+            picker = rng if hasattr(rng, "randrange") else _random.Random(
+                int(rng.integers(0, 2**31 - 1)))
+            hit = sample_position_with_context(resource, ctx, picker)
+            if hit is not None:
+                return hit
+        chrom = str(rng.choice(list(CHROM_LENGTHS.keys())))
+        return chrom, int(rng.integers(1_000_000, CHROM_LENGTHS[chrom] - 1_000_000))
+
+    return place
+
+
 def attach_clonal_structure(
     tumour: SyntheticTumour,
     *,
@@ -219,6 +253,7 @@ def attach_clonal_structure(
     clone_fractions: list[float] | None = None,
     mean_depth: int = 120,
     purity: float = 0.8,
+    real_coordinates: bool = False,
 ) -> SyntheticTumour:
     """Assign each mutation to a clone and give it a sampled VAF and copy number.
 
@@ -244,12 +279,19 @@ def attach_clonal_structure(
         channel_draws.extend([ci] * int(cnt))
     rng.shuffle(channel_draws)
 
+    # Place each mutation at a genuine genomic coordinate whose reference
+    # trinucleotide really is the one the channel requires. A synthetic file
+    # then behaves exactly like a real one all the way through the reader,
+    # including the path that derives context from the reference when the file
+    # carries no CONTEXT column. Falling back to a made-up coordinate keeps the
+    # generator working if the reference resource is absent.
+    placer = _coordinate_placer(real_coordinates)
+
     rows = []
     for i, ch_idx in enumerate(channel_draws):
         channel = SBS96_CHANNELS[ch_idx]
         ref, alt, ctx = _channel_to_alleles(channel, rng)
-        chrom = str(rng.choice(list(CHROM_LENGTHS.keys())))
-        pos = int(rng.integers(1_000_000, CHROM_LENGTHS[chrom] - 1_000_000))
+        chrom, pos = placer(ctx, ref, rng)
 
         clone = int(assign[i])
         ccf = ccfs[clone]
@@ -289,6 +331,52 @@ def attach_clonal_structure(
     return tumour
 
 
+def _gene_coordinate_placer(real_coordinates: bool):
+    """Move a row's coordinate inside the gene it was just labelled with.
+
+    A synthetic mutation labelled BRCA2 but sitting on chromosome 1 is an
+    obvious tell. This finds a real position inside that gene whose reference
+    trinucleotide is the one the mutation's channel requires, so gene,
+    coordinate, reference base and signature channel all agree. If the gene is
+    not in the coordinate table, or holds no position with the right context,
+    the row keeps the coordinate it had.
+    """
+    if not real_coordinates:
+        return lambda row, rng: None
+    try:
+        from app.ingest.context import (available_resources, load_resource,
+                                        sample_position_with_context)
+        from app.reference_tables import gene_coordinates
+    except Exception:  # noqa: BLE001
+        return lambda row, rng: None
+
+    builds = sorted(available_resources())
+    if not builds:
+        return lambda row, rng: None
+    resource = load_resource(builds[0])
+    spans = gene_coordinates(builds[0]) if builds[0].startswith("GRCh") else {}
+    if resource is None or not spans:
+        return lambda row, rng: None
+
+    import random as _random
+
+    def place(row, rng):
+        gene = str(row.get("Hugo_Symbol") or "").upper()
+        span = spans.get(gene)
+        ctx = str(row.get("CONTEXT") or "")
+        if not span or len(ctx) != 3:
+            return
+        picker = rng if hasattr(rng, "randrange") else _random.Random(
+            int(rng.integers(0, 2**31 - 1)))
+        hit = sample_position_with_context(resource, ctx, picker,
+                                           max_tries=2000, region=span)
+        if hit is not None:
+            row["Chromosome"], row["Start_Position"] = hit[0], hit[1]
+            row["End_Position"] = hit[1]
+
+    return place
+
+
 def assign_genes(
     tumour: SyntheticTumour,
     *,
@@ -298,6 +386,7 @@ def assign_genes(
     background_pool: list[str] | None = None,
     passenger_fraction: float = 0.93,
     passenger_pool: list[str] | None = None,
+    real_coordinates: bool = False,
 ) -> SyntheticTumour:
     """Label mutations with gene symbols.
 
@@ -322,11 +411,14 @@ def assign_genes(
         pool = pool + CANONICAL_DRIVERS
     passengers = list(passenger_pool or PASSENGER_POOL)
 
+    place_in_gene = _gene_coordinate_placer(real_coordinates)
+
     for row in tumour.maf_rows:
         if passengers and rng.random() < passenger_fraction:
             row["Hugo_Symbol"] = str(rng.choice(passengers))
         else:
             row["Hugo_Symbol"] = str(rng.choice(pool))
+        place_in_gene(row, rng)
         row["HGVSp_Short"] = (
             f"p.{rng.choice(AA)}{int(rng.integers(20, 900))}{rng.choice(AA)}"
         )
