@@ -392,3 +392,132 @@ def test_dashboard_and_demo_endpoints():
     # Path traversal and non-fixture types must be refused.
     for bad in ("../app/config.py", "..%2Fapp%2Fconfig.py", "MANIFEST.md"):
         assert client.get(f"/demo/{bad}").status_code in (404, 400)
+
+
+# ------------------------------------------------------------------ reader
+# hardening. Each case below is a shape a real file actually arrives in, taken
+# from the adversarial sweep over GDC and cBioPortal exports.
+
+_MINI_MAF = (
+    "#version 2.4\n"
+    "Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+    "Tumor_Seq_Allele1\tTumor_Seq_Allele2\tt_ref_count\tt_alt_count\tCONTEXT\n"
+    "TP53\t17\t7577120\tC\tC\tT\t60\t40\tACG\n"
+    "KRAS\t12\t25398284\tC\tC\tA\t70\t30\tTCA\n"
+    "BRCA1\t17\t41245466\tG\tG\tT\t80\t20\tCGT\n"
+)
+
+
+def test_reader_accepts_renamed_columns():
+    from app.ingest.parse import parse_any
+    text = (_MINI_MAF
+            .replace("Start_Position", "Start Position")
+            .replace("Reference_Allele", "ref.allele")
+            .replace("Tumor_Seq_Allele2", "Alternate_Allele")
+            .replace("CONTEXT", "sequence context"))
+    vs = parse_any(text, "renamed.maf")
+    assert len(vs.variants) == 3
+    assert len(vs.with_context()) == 3
+
+
+def test_reader_accepts_comma_separated_and_says_so():
+    from app.ingest.parse import parse_any
+    vs = parse_any(_MINI_MAF.replace("\t", ","), "excel.csv")
+    assert len(vs.variants) == 3
+    assert any("comma-separated" in w for w in vs.warnings)
+
+
+def test_reader_skips_preamble_lines():
+    from app.ingest.parse import parse_any
+    vs = parse_any("Exported by LIMS\nnot a header\n" + _MINI_MAF, "preamble.maf")
+    assert len(vs.variants) == 3
+    assert any("preamble" in w for w in vs.warnings)
+
+
+def test_reader_does_not_mistake_gnomad_af_for_tumour_vaf():
+    from app.ingest.parse import _resolve
+    cols = _resolve(["Chromosome", "Start_Position", "Reference_Allele",
+                     "Tumor_Seq_Allele2", "gnomAD_AF", "gnomAD_non_cancer_AF"])
+    assert "vaf" not in cols
+
+
+def test_reader_discards_a_context_column_that_disagrees_with_the_reference():
+    from app.ingest.parse import parse_any
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tCONTEXT\n")
+    rows = "".join(f"GENE{i}\t1\t{1000 + i}\tC\tT\tAAA\n" for i in range(40))
+    vs = parse_any(header + rows, "lying.maf")
+    assert len(vs.variants) == 40
+    assert not vs.with_context()
+    assert any("disagreed with the reference allele" in w for w in vs.warnings)
+
+
+def test_reader_decodes_a_gzipped_upload():
+    import gzip as _gzip
+    from app.ingest.parse import decode_upload, parse_any
+    text = decode_upload(_gzip.compress(_MINI_MAF.encode()), "x.maf.gz")
+    assert len(parse_any(text, "x.maf").variants) == 3
+
+
+def test_reader_flags_a_multi_sample_cohort_file():
+    from app.ingest.parse import parse_any
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tTumor_Sample_Barcode\n")
+    rows = "".join(f"GENE{i}\t1\t{1000 + i}\tC\tT\tSAMPLE_{i % 3}\n" for i in range(30))
+    vs = parse_any(header + rows, "cohort.maf")
+    assert len(vs.sample_ids) == 3
+    assert any("different tumour samples" in w for w in vs.warnings)
+
+
+def test_reader_reports_a_non_grch37_build():
+    from app.ingest.parse import parse_any
+    header = ("Chromosome\tStart_Position\tReference_Allele\tTumor_Seq_Allele2\t"
+              "NCBI_Build\n")
+    vs = parse_any(header + "chr1\t1000\tC\tT\tGRCh38\n", "b38.maf")
+    assert vs.genome_builds == ["GRCh38"]
+    assert any("GRCh38" in w for w in vs.warnings)
+
+
+def test_reader_skips_rows_where_the_alternate_repeats_the_reference():
+    from app.ingest.parse import parse_any
+    header = ("Chromosome\tStart_Position\tReference_Allele\tTumor_Seq_Allele2\n")
+    vs = parse_any(header + "1\t1000\tC\tC\n1\t1001\tC\tT\n", "refonly.maf")
+    assert len(vs.variants) == 1
+    assert any("matched the reference" in w for w in vs.warnings)
+
+
+# ------------------------------------------------------------- safety gate
+
+
+def test_clinical_readout_is_withheld_for_a_pooled_cohort_file():
+    from app.pipeline import analyze
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\tCONTEXT\t"
+              "Tumor_Sample_Barcode\n")
+    rows = "".join(
+        f"BRCA1\t17\t{41245000 + i}\tC\tT\t60\t40\tACG\tSAMPLE_{i % 4}\n"
+        for i in range(200))
+    out = analyze(header + rows, "cohort.maf", {})
+    board = out["oncology_board"]
+    assert board["withheld"] is True
+    assert board["supported_therapies"] == []
+    assert out["therapy_rotation"]["available"] is False
+    assert out["headline_findings"][0]["kind"] == "not_reportable"
+
+
+def test_clinical_readout_is_withheld_when_there_are_too_few_mutations():
+    from app.pipeline import analyze
+    header = ("Hugo_Symbol\tChromosome\tStart_Position\tReference_Allele\t"
+              "Tumor_Seq_Allele2\tt_ref_count\tt_alt_count\tCONTEXT\n")
+    rows = "".join(f"BRCA1\t17\t{41245000 + i}\tC\tT\t60\t40\tACG\n"
+                   for i in range(5))
+    out = analyze(header + rows, "tiny.maf", {})
+    assert out["oncology_board"]["withheld"] is True
+    assert "usable mutations" in out["headline_findings"][0]["headline"]
+
+
+def test_a_normal_single_tumour_is_not_withheld():
+    from app.pipeline import analyze
+    out = analyze(Path("demo/stage_unseen.maf").read_text(), "stage_unseen.maf", {})
+    assert not out["oncology_board"].get("withheld", False)
+    assert out["oncology_board"]["n_ungrounded_claims"] == 0
