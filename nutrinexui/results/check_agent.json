@@ -1,0 +1,333 @@
+{
+  "seed": 42,
+  "n_cases": 27,
+  "n_failed": 0,
+  "verdict": "PASS",
+  "elapsed_s": 16.7,
+  "cases": [
+    {
+      "group": "real_tumours",
+      "name": "melanoma_uv",
+      "expectation": "Ultraviolet light exposure -> recovers one of SBS7a, SBS7b",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 515,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS7a": 0.4119,
+        "SBS7b": 0.3354
+      },
+      "top_fitted_signature": "SBS7a",
+      "reconstruction_cosine": 0.9815,
+      "citation": "Alexandrov et al., The repertoire of mutational signatures in human cancer, Nature 578:94-101 (2020). PMID 32025018."
+    },
+    {
+      "group": "real_tumours",
+      "name": "lung_adeno_tobacco",
+      "expectation": "Tobacco smoking -> recovers one of SBS4",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 292,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS4": 0.1592
+      },
+      "top_fitted_signature": "SBS13",
+      "reconstruction_cosine": 0.9478,
+      "citation": "Alexandrov et al., Mutational signatures associated with tobacco smoking in human cancer, Science 354:618-622 (2016). PMID 27811275."
+    },
+    {
+      "group": "real_tumours",
+      "name": "colorectal_mmr",
+      "expectation": "DNA mismatch-repair deficiency / microsatellite instability -> recovers one of SBS6, SBS15, SBS26, SBS44",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 164,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS6": 0.0,
+        "SBS15": 0.2817,
+        "SBS26": 0.0,
+        "SBS44": 0.0
+      },
+      "top_fitted_signature": "SBS1",
+      "reconstruction_cosine": 0.9651,
+      "citation": "Alexandrov et al., Nature 578:94-101 (2020). PMID 32025018."
+    },
+    {
+      "group": "real_tumours",
+      "name": "endometrial_pole",
+      "expectation": "POLE exonuclease-domain proofreading deficiency -> recovers one of SBS10a, SBS10b, SBS28",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 25573,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS10a": 0.0591,
+        "SBS10b": 0.1396,
+        "SBS28": 0.0
+      },
+      "top_fitted_signature": "SBS14",
+      "reconstruction_cosine": 0.9854,
+      "citation": "Campbell et al., Comprehensive Analysis of Hypermutation in Human Cancer, Cell 171:1042-1056 (2017). PMID 29056344."
+    },
+    {
+      "group": "real_tumours",
+      "name": "ovarian_hrd",
+      "expectation": "Homologous-recombination deficiency -> recovers one of SBS3",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 161,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS3": 0.1452
+      },
+      "top_fitted_signature": "SBS39",
+      "reconstruction_cosine": 0.9062,
+      "citation": "Nik-Zainal et al., Landscape of somatic mutations in 560 breast cancer whole-genome sequences, Nature 534:47-54 (2016). PMID 27135926."
+    },
+    {
+      "group": "real_tumours",
+      "name": "bladder_apobec",
+      "expectation": "APOBEC cytidine deaminase activity -> recovers one of SBS2, SBS13",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 247,
+      "input_quality": "ok",
+      "observed_weights": {
+        "SBS2": 0.1924,
+        "SBS13": 0.0951
+      },
+      "top_fitted_signature": "SBS2",
+      "reconstruction_cosine": 0.9631,
+      "citation": "Roberts et al., An APOBEC cytidine deaminase mutagenesis pattern is widespread in human cancers, Nature Genetics 45:970-976 (2013). PMID 23852170."
+    },
+    {
+      "group": "admissions",
+      "name": "invented_coordinates",
+      "expectation": "must be rejected up front: reference alleles do not match any human build",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "rejected",
+      "verdict": "This file is not usable input: The reference allele matched the genome at only 0% of 3 checked positions, against the 80% expected of real data. No signature, clone or therapy result from this file is reportable.",
+      "signatures_reportable": false,
+      "therapies_offered": 0
+    },
+    {
+      "group": "admissions",
+      "name": "pooled_cohort",
+      "expectation": "must be rejected up front: many tumours in one file cannot give a per-patient read-out",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "rejected",
+      "verdict": "This file is not usable input: 25 different tumour samples are pooled in this file. No signature, clone or therapy result from this file is reportable.",
+      "signatures_reportable": false,
+      "therapies_offered": 0
+    },
+    {
+      "group": "admissions",
+      "name": "shredded_rows",
+      "expectation": "must be rejected up front: most rows are unusable",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "rejected",
+      "verdict": "This file is not usable input: 90 of 100 rows (90%) were unusable, above the 50% limit (no position: 90). No signature, clone or therapy result from this file is reportable.",
+      "signatures_reportable": false,
+      "therapies_offered": 0
+    },
+    {
+      "group": "admissions",
+      "name": "not_a_variant_file",
+      "expectation": "must be rejected up front: no variant columns at all",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "IngestError",
+      "message": "MAF is missing a required column for 'chrom', 'start', 'ref', 'alt'. Expected one of chrom: ['chromosome', 'chrom', 'chr', 'contig', 'seqnames', 'chrposref']; start: ['startposition', 'startpos', 'pos"
+    },
+    {
+      "group": "admissions",
+      "name": "header_only",
+      "expectation": "must be rejected up front: no variant rows",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "rejected",
+      "verdict": "This file is not usable input: No usable variant rows could be read. No signature, clone or therapy result from this file is reportable.",
+      "signatures_reportable": false,
+      "therapies_offered": 0
+    },
+    {
+      "group": "admissions",
+      "name": "free_text",
+      "expectation": "must be rejected up front: prose, not tabular variant data",
+      "status": "PASS",
+      "notes": [],
+      "outcome": "IngestError",
+      "message": "MAF is missing a required column for 'chrom', 'start', 'ref', 'alt'. Expected one of chrom: ['chromosome', 'chrom', 'chr', 'contig', 'seqnames', 'chrposref']; start: ['startposition', 'startpos', 'pos"
+    },
+    {
+      "group": "grounding",
+      "name": "sample:melanoma_uv",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 515,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "sample:lung_adeno_tobacco",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 292,
+      "input_quality": "ok",
+      "n_therapies": 0,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "sample:colorectal_mmr",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 164,
+      "input_quality": "ok",
+      "n_therapies": 3,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "sample:endometrial_pole",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 25573,
+      "input_quality": "ok",
+      "n_therapies": 3,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "sample:ovarian_hrd",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 161,
+      "input_quality": "ok",
+      "n_therapies": 2,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "sample:bladder_apobec",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 247,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:low_burden_hrd.maf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 150,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:mmr_deficient.maf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 6000,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:no_context.maf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 2400,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:pole_ultramutant.maf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 9000,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:stage_unseen.maf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 2400,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:low_burden_hrd.vcf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 150,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:mmr_deficient.vcf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 6000,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:pole_ultramutant.vcf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 9000,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    },
+    {
+      "group": "grounding",
+      "name": "demo:stage_unseen.vcf",
+      "expectation": "every therapy carries a real evidence row and a citation",
+      "status": "PASS",
+      "notes": [],
+      "n_variants": 2400,
+      "input_quality": "ok",
+      "n_therapies": 1,
+      "n_ungrounded": 0
+    }
+  ]
+}

@@ -1,4 +1,4 @@
 node_modules
-dist
+# dist is committed on purpose: the Python server serves it, so no Node is needed to run the app.
 dev-dist
 *.tsbuildinfo

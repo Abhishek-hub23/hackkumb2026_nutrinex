@@ -1,0 +1,2336 @@
+gene_a	gene_b	weight	evidence
+ABRAXAS1	BARD1	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	BLM	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	BRCA1	0.95	curated high-confidence functional association
+ABRAXAS1	BRCA2	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	BRIP1	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	EME1	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	GEN1	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	NBN	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	PALB2	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	WRN	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+ABRAXAS1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+ACVR1B	ACVR2A	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	BMPR1A	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	SKI	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	SKIL	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	SMAD2	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	SMAD4	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+ACVR1B	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	BMPR1A	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	SKI	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	SKIL	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	SMAD2	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	SMAD4	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+ACVR2A	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+AKT1	AKT2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	AKT3	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	EIF4EBP1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	INPP4B	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	MTOR	0.95	curated high-confidence functional association
+AKT1	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	PIK3CA	0.95	curated high-confidence functional association
+AKT1	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT1	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	AKT3	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	EIF4EBP1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	INPP4B	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	MTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT2	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	EIF4EBP1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	INPP4B	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	MTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+AKT3	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+ALK	BRAF	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	EGFR	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	ERBB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	ERBB3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	ERBB4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	GRB2	0.85	curated high-confidence functional association
+ALK	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ALK	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+AMER1	APC	0.35	shared pathway: WNT Signalling
+AMER1	AXIN1	0.35	shared pathway: WNT Signalling
+AMER1	AXIN2	0.35	shared pathway: WNT Signalling
+AMER1	CTNNB1	0.35	shared pathway: WNT Signalling
+AMER1	DVL1	0.35	shared pathway: WNT Signalling
+AMER1	FZD1	0.35	shared pathway: WNT Signalling
+AMER1	GSK3B	0.35	shared pathway: WNT Signalling
+AMER1	LRP5	0.35	shared pathway: WNT Signalling
+AMER1	LRP6	0.35	shared pathway: WNT Signalling
+AMER1	RNF43	0.35	shared pathway: WNT Signalling
+AMER1	TCF7L2	0.35	shared pathway: WNT Signalling
+AMER1	ZNRF3	0.35	shared pathway: WNT Signalling
+ANGPT1	ANGPT2	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	EGLN1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	EPAS1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	FLT1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	HIF1A	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT1	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	EGLN1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	EPAS1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	FLT1	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	HIF1A	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+ANGPT2	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+APAF1	BAK1	0.35	shared pathway: Apoptosis Regulation
+APAF1	BAX	0.35	shared pathway: Apoptosis Regulation
+APAF1	BCL2	0.35	shared pathway: Apoptosis Regulation
+APAF1	BCL2L1	0.35	shared pathway: Apoptosis Regulation
+APAF1	BID	0.35	shared pathway: Apoptosis Regulation
+APAF1	BIRC5	0.35	shared pathway: Apoptosis Regulation
+APAF1	CASP3	0.35	shared pathway: Apoptosis Regulation
+APAF1	CASP8	0.35	shared pathway: Apoptosis Regulation
+APAF1	CASP9	0.98	curated high-confidence functional association
+APAF1	CFLAR	0.35	shared pathway: Apoptosis Regulation
+APAF1	FAS	0.35	shared pathway: Apoptosis Regulation
+APAF1	MCL1	0.35	shared pathway: Apoptosis Regulation
+APAF1	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+APAF1	XIAP	0.35	shared pathway: Apoptosis Regulation
+APC	AXIN1	0.97	curated high-confidence functional association
+APC	AXIN2	0.35	shared pathway: WNT Signalling
+APC	CTNNB1	0.98	curated high-confidence functional association
+APC	DVL1	0.35	shared pathway: WNT Signalling
+APC	FZD1	0.35	shared pathway: WNT Signalling
+APC	GSK3B	0.35	shared pathway: WNT Signalling
+APC	LRP5	0.35	shared pathway: WNT Signalling
+APC	LRP6	0.35	shared pathway: WNT Signalling
+APC	RNF43	0.35	shared pathway: WNT Signalling
+APC	TCF7L2	0.35	shared pathway: WNT Signalling
+APC	ZNRF3	0.35	shared pathway: WNT Signalling
+APEX1	LIG3	0.35	shared pathway: Base Excision Repair
+APEX1	MBD4	0.35	shared pathway: Base Excision Repair
+APEX1	MUTYH	0.88	curated high-confidence functional association
+APEX1	NEIL1	0.35	shared pathway: Base Excision Repair
+APEX1	NEIL2	0.35	shared pathway: Base Excision Repair
+APEX1	NEIL3	0.35	shared pathway: Base Excision Repair
+APEX1	NTHL1	0.35	shared pathway: Base Excision Repair
+APEX1	OGG1	0.90	curated high-confidence functional association
+APEX1	PARP1	0.35	shared pathway: Base Excision Repair
+APEX1	PARP2	0.35	shared pathway: Base Excision Repair
+APEX1	POLB	0.35	shared pathway: Base Excision Repair
+APEX1	SMUG1	0.35	shared pathway: Base Excision Repair
+APEX1	TDG	0.35	shared pathway: Base Excision Repair
+APEX1	UNG	0.35	shared pathway: Base Excision Repair
+APEX1	XRCC1	0.35	shared pathway: Base Excision Repair
+AR	CYP19A1	0.35	shared pathway: Hormone Receptor Signalling
+AR	ESR1	0.35	shared pathway: Hormone Receptor Signalling
+AR	FOXA1	0.88	curated high-confidence functional association
+AR	GATA3	0.35	shared pathway: Hormone Receptor Signalling
+AR	NCOA3	0.35	shared pathway: Hormone Receptor Signalling
+AR	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+AR	PGR	0.35	shared pathway: Hormone Receptor Signalling
+AR	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+AR	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+ARID1A	ARID1B	0.92	curated high-confidence functional association
+ARID1A	ARID2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	ASXL1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	BAP1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	CREBBP	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	SMARCA4	0.97	curated high-confidence functional association
+ARID1A	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1A	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	ARID2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	ASXL1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	BAP1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	CREBBP	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID1B	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	ASXL1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	BAP1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	CREBBP	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+ARID2	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	BAP1	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	CREBBP	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+ASXL1	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+ATM	ATR	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	BAX	0.35	shared pathway: TP53 Transcriptional Network
+ATM	BBC3	0.35	shared pathway: TP53 Transcriptional Network
+ATM	BRCA1	0.88	curated high-confidence functional association
+ATM	CDC25A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	CDC25C	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	CDKN1A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	CHEK1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	CHEK2	0.97	curated high-confidence functional association
+ATM	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	NBN	0.95	curated high-confidence functional association
+ATM	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+ATM	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATM	TP53	0.95	curated high-confidence functional association
+ATM	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+ATM	TP63	0.35	shared pathway: TP53 Transcriptional Network
+ATM	TP73	0.35	shared pathway: TP53 Transcriptional Network
+ATM	USP7	0.35	shared pathway: TP53 Transcriptional Network
+ATM	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	CDC25A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	CDC25C	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	CDKN1A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	CHEK1	0.97	curated high-confidence functional association
+ATR	CHEK2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+ATR	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+AXIN1	AXIN2	0.35	shared pathway: WNT Signalling
+AXIN1	CTNNB1	0.35	shared pathway: WNT Signalling
+AXIN1	DVL1	0.35	shared pathway: WNT Signalling
+AXIN1	FZD1	0.35	shared pathway: WNT Signalling
+AXIN1	GSK3B	0.97	curated high-confidence functional association
+AXIN1	LRP5	0.35	shared pathway: WNT Signalling
+AXIN1	LRP6	0.35	shared pathway: WNT Signalling
+AXIN1	RNF43	0.35	shared pathway: WNT Signalling
+AXIN1	TCF7L2	0.35	shared pathway: WNT Signalling
+AXIN1	ZNRF3	0.35	shared pathway: WNT Signalling
+AXIN2	CTNNB1	0.35	shared pathway: WNT Signalling
+AXIN2	DVL1	0.35	shared pathway: WNT Signalling
+AXIN2	FZD1	0.35	shared pathway: WNT Signalling
+AXIN2	GSK3B	0.35	shared pathway: WNT Signalling
+AXIN2	LRP5	0.35	shared pathway: WNT Signalling
+AXIN2	LRP6	0.35	shared pathway: WNT Signalling
+AXIN2	RNF43	0.35	shared pathway: WNT Signalling
+AXIN2	TCF7L2	0.35	shared pathway: WNT Signalling
+AXIN2	ZNRF3	0.35	shared pathway: WNT Signalling
+BAK1	BAX	0.35	shared pathway: Apoptosis Regulation
+BAK1	BCL2	0.35	shared pathway: Apoptosis Regulation
+BAK1	BCL2L1	0.93	curated high-confidence functional association
+BAK1	BID	0.35	shared pathway: Apoptosis Regulation
+BAK1	BIRC5	0.35	shared pathway: Apoptosis Regulation
+BAK1	CASP3	0.35	shared pathway: Apoptosis Regulation
+BAK1	CASP8	0.35	shared pathway: Apoptosis Regulation
+BAK1	CASP9	0.35	shared pathway: Apoptosis Regulation
+BAK1	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BAK1	FAS	0.35	shared pathway: Apoptosis Regulation
+BAK1	MCL1	0.92	curated high-confidence functional association
+BAK1	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BAK1	XIAP	0.35	shared pathway: Apoptosis Regulation
+BAP1	CREBBP	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+BAP1	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+BARD1	BLM	0.35	shared pathway: Homologous Recombination Repair
+BARD1	BRCA1	0.99	curated high-confidence functional association
+BARD1	BRCA2	0.35	shared pathway: Homologous Recombination Repair
+BARD1	BRIP1	0.35	shared pathway: Homologous Recombination Repair
+BARD1	EME1	0.35	shared pathway: Homologous Recombination Repair
+BARD1	GEN1	0.35	shared pathway: Homologous Recombination Repair
+BARD1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+BARD1	NBN	0.35	shared pathway: Homologous Recombination Repair
+BARD1	PALB2	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+BARD1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+BARD1	WRN	0.35	shared pathway: Homologous Recombination Repair
+BARD1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+BARD1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+BAX	BBC3	0.35	shared pathway: TP53 Transcriptional Network
+BAX	BCL2	0.95	curated high-confidence functional association
+BAX	BCL2L1	0.35	shared pathway: Apoptosis Regulation
+BAX	BID	0.35	shared pathway: Apoptosis Regulation
+BAX	BIRC5	0.35	shared pathway: Apoptosis Regulation
+BAX	CASP3	0.35	shared pathway: Apoptosis Regulation
+BAX	CASP8	0.35	shared pathway: Apoptosis Regulation
+BAX	CASP9	0.35	shared pathway: Apoptosis Regulation
+BAX	CDKN1A	0.35	shared pathway: TP53 Transcriptional Network
+BAX	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BAX	CHEK2	0.35	shared pathway: TP53 Transcriptional Network
+BAX	FAS	0.35	shared pathway: Apoptosis Regulation
+BAX	MCL1	0.35	shared pathway: Apoptosis Regulation
+BAX	MDM2	0.35	shared pathway: TP53 Transcriptional Network
+BAX	MDM4	0.35	shared pathway: TP53 Transcriptional Network
+BAX	PPM1D	0.35	shared pathway: TP53 Transcriptional Network
+BAX	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+BAX	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BAX	TP53	0.35	shared pathway: TP53 Transcriptional Network
+BAX	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+BAX	TP63	0.35	shared pathway: TP53 Transcriptional Network
+BAX	TP73	0.35	shared pathway: TP53 Transcriptional Network
+BAX	USP7	0.35	shared pathway: TP53 Transcriptional Network
+BAX	XIAP	0.35	shared pathway: Apoptosis Regulation
+BBC3	CDKN1A	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	CHEK2	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	MDM2	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	MDM4	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	PPM1D	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	TP53	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	TP63	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	TP73	0.35	shared pathway: TP53 Transcriptional Network
+BBC3	USP7	0.35	shared pathway: TP53 Transcriptional Network
+BCL2	BCL2L1	0.35	shared pathway: Apoptosis Regulation
+BCL2	BID	0.35	shared pathway: Apoptosis Regulation
+BCL2	BIRC5	0.35	shared pathway: Apoptosis Regulation
+BCL2	CASP3	0.35	shared pathway: Apoptosis Regulation
+BCL2	CASP8	0.35	shared pathway: Apoptosis Regulation
+BCL2	CASP9	0.35	shared pathway: Apoptosis Regulation
+BCL2	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BCL2	FAS	0.35	shared pathway: Apoptosis Regulation
+BCL2	MCL1	0.35	shared pathway: Apoptosis Regulation
+BCL2	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BCL2	XIAP	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	BID	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	BIRC5	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	CASP3	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	CASP8	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	CASP9	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	FAS	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	MCL1	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BCL2L1	XIAP	0.35	shared pathway: Apoptosis Regulation
+BID	BIRC5	0.35	shared pathway: Apoptosis Regulation
+BID	CASP3	0.35	shared pathway: Apoptosis Regulation
+BID	CASP8	0.93	curated high-confidence functional association
+BID	CASP9	0.35	shared pathway: Apoptosis Regulation
+BID	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BID	FAS	0.35	shared pathway: Apoptosis Regulation
+BID	MCL1	0.35	shared pathway: Apoptosis Regulation
+BID	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BID	XIAP	0.35	shared pathway: Apoptosis Regulation
+BIRC5	CASP3	0.35	shared pathway: Apoptosis Regulation
+BIRC5	CASP8	0.35	shared pathway: Apoptosis Regulation
+BIRC5	CASP9	0.35	shared pathway: Apoptosis Regulation
+BIRC5	CFLAR	0.35	shared pathway: Apoptosis Regulation
+BIRC5	FAS	0.35	shared pathway: Apoptosis Regulation
+BIRC5	MCL1	0.35	shared pathway: Apoptosis Regulation
+BIRC5	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+BIRC5	XIAP	0.35	shared pathway: Apoptosis Regulation
+BLM	BRCA1	0.35	shared pathway: Homologous Recombination Repair
+BLM	BRCA2	0.35	shared pathway: Homologous Recombination Repair
+BLM	BRIP1	0.35	shared pathway: Homologous Recombination Repair
+BLM	EME1	0.35	shared pathway: Homologous Recombination Repair
+BLM	GEN1	0.35	shared pathway: Homologous Recombination Repair
+BLM	MRE11	0.35	shared pathway: Homologous Recombination Repair
+BLM	NBN	0.35	shared pathway: Homologous Recombination Repair
+BLM	PALB2	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD50	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD51	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD52	0.35	shared pathway: Homologous Recombination Repair
+BLM	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+BLM	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+BLM	WRN	0.35	shared pathway: Homologous Recombination Repair
+BLM	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+BLM	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+BMPR1A	SKI	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	SKIL	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	SMAD2	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	SMAD4	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+BMPR1A	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+BRAF	EGFR	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	ERBB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	ERBB3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	ERBB4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	KRAS	0.96	curated high-confidence functional association
+BRAF	MAP2K1	0.98	curated high-confidence functional association
+BRAF	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRAF	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+BRCA1	BRCA2	0.90	curated high-confidence functional association
+BRCA1	BRIP1	0.95	curated high-confidence functional association
+BRCA1	EME1	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	GEN1	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	NBN	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	PALB2	0.92	curated high-confidence functional association
+BRCA1	PARP1	0.70	curated high-confidence functional association
+BRCA1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	WRN	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+BRCA1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	BRIP1	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	EME1	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	ERCC4	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCA	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCB	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCC	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCD2	0.88	curated high-confidence functional association
+BRCA2	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	GEN1	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	MRE11	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	NBN	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	PALB2	0.97	curated high-confidence functional association
+BRCA2	PARP1	0.70	curated high-confidence functional association
+BRCA2	RAD50	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RAD51	0.98	curated high-confidence functional association
+BRCA2	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RAD52	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+BRCA2	WRN	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+BRCA2	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	EME1	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	ERCC4	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCA	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCB	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCC	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCD2	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	GEN1	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	NBN	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	PALB2	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+BRIP1	WRN	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+BRIP1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+CASP3	CASP8	0.35	shared pathway: Apoptosis Regulation
+CASP3	CASP9	0.95	curated high-confidence functional association
+CASP3	CFLAR	0.35	shared pathway: Apoptosis Regulation
+CASP3	FAS	0.35	shared pathway: Apoptosis Regulation
+CASP3	MCL1	0.35	shared pathway: Apoptosis Regulation
+CASP3	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+CASP3	XIAP	0.35	shared pathway: Apoptosis Regulation
+CASP8	CASP9	0.35	shared pathway: Apoptosis Regulation
+CASP8	CFLAR	0.35	shared pathway: Apoptosis Regulation
+CASP8	FAS	0.35	shared pathway: Apoptosis Regulation
+CASP8	MCL1	0.35	shared pathway: Apoptosis Regulation
+CASP8	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+CASP8	XIAP	0.35	shared pathway: Apoptosis Regulation
+CASP9	CFLAR	0.35	shared pathway: Apoptosis Regulation
+CASP9	FAS	0.35	shared pathway: Apoptosis Regulation
+CASP9	MCL1	0.35	shared pathway: Apoptosis Regulation
+CASP9	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+CASP9	XIAP	0.35	shared pathway: Apoptosis Regulation
+CCND1	CCNE1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	CDK2	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	CDK4	0.98	curated high-confidence functional association
+CCND1	CDK6	0.96	curated high-confidence functional association
+CCND1	CDKN1B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	CDKN2A	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCND1	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDK2	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDK4	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDK6	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDKN1B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDKN2A	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CCNE1	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDC25A	CDC25C	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	CDKN1A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	CHEK1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	CHEK2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25A	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	CDKN1A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	CHEK1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	CHEK2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDC25C	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDK2	CDK4	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	CDK6	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	CDKN1A	0.92	curated high-confidence functional association
+CDK2	CDKN1B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	CDKN2A	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK2	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	CDK6	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	CDKN1B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	CDKN2A	0.96	curated high-confidence functional association
+CDK4	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK4	RB1	0.92	curated high-confidence functional association
+CDK4	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	CDKN1B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	CDKN2A	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDK6	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1A	CHEK1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	CHEK2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+CDKN1A	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1A	TP53	0.97	curated high-confidence functional association
+CDKN1A	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+CDKN1A	TP63	0.35	shared pathway: TP53 Transcriptional Network
+CDKN1A	TP73	0.35	shared pathway: TP53 Transcriptional Network
+CDKN1A	USP7	0.35	shared pathway: TP53 Transcriptional Network
+CDKN1A	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CDKN1B	CDKN2A	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN1B	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	CDKN2B	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2A	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2B	E2F1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2B	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2B	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2B	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CDKN2B	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+CETN2	DDB1	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	DDB2	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC1	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC2	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC3	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC4	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	XPA	0.35	shared pathway: Nucleotide Excision Repair
+CETN2	XPC	0.35	shared pathway: Nucleotide Excision Repair
+CFLAR	FAS	0.35	shared pathway: Apoptosis Regulation
+CFLAR	MCL1	0.35	shared pathway: Apoptosis Regulation
+CFLAR	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+CFLAR	XIAP	0.35	shared pathway: Apoptosis Regulation
+CHEK1	CHEK2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK1	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	CLSPN	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+CHEK2	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CHEK2	TP53	0.92	curated high-confidence functional association
+CHEK2	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+CHEK2	TP63	0.35	shared pathway: TP53 Transcriptional Network
+CHEK2	TP73	0.35	shared pathway: TP53 Transcriptional Network
+CHEK2	USP7	0.35	shared pathway: TP53 Transcriptional Network
+CHEK2	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	HUS1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CLSPN	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+CREBBP	DLL1	0.35	shared pathway: NOTCH Signalling
+CREBBP	DNMT3A	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	EP300	0.96	curated high-confidence functional association
+CREBBP	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	FBXW7	0.35	shared pathway: NOTCH Signalling
+CREBBP	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	JAG1	0.35	shared pathway: NOTCH Signalling
+CREBBP	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	MAML1	0.35	shared pathway: NOTCH Signalling
+CREBBP	NCSTN	0.35	shared pathway: NOTCH Signalling
+CREBBP	NOTCH1	0.35	shared pathway: NOTCH Signalling
+CREBBP	NOTCH2	0.35	shared pathway: NOTCH Signalling
+CREBBP	NOTCH3	0.35	shared pathway: NOTCH Signalling
+CREBBP	NOTCH4	0.35	shared pathway: NOTCH Signalling
+CREBBP	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	PSEN1	0.35	shared pathway: NOTCH Signalling
+CREBBP	RBPJ	0.35	shared pathway: NOTCH Signalling
+CREBBP	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+CREBBP	SPEN	0.35	shared pathway: NOTCH Signalling
+CREBBP	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+CTNNB1	DVL1	0.35	shared pathway: WNT Signalling
+CTNNB1	FZD1	0.35	shared pathway: WNT Signalling
+CTNNB1	GSK3B	0.97	curated high-confidence functional association
+CTNNB1	LRP5	0.35	shared pathway: WNT Signalling
+CTNNB1	LRP6	0.35	shared pathway: WNT Signalling
+CTNNB1	RNF43	0.35	shared pathway: WNT Signalling
+CTNNB1	TCF7L2	0.97	curated high-confidence functional association
+CTNNB1	ZNRF3	0.35	shared pathway: WNT Signalling
+CUL3	G6PD	0.35	shared pathway: Oxidative Stress Response
+CUL3	GPX1	0.35	shared pathway: Oxidative Stress Response
+CUL3	HMOX1	0.35	shared pathway: Oxidative Stress Response
+CUL3	KEAP1	0.97	curated high-confidence functional association
+CUL3	NFE2L2	0.35	shared pathway: Oxidative Stress Response
+CUL3	NQO1	0.35	shared pathway: Oxidative Stress Response
+CUL3	SOD1	0.35	shared pathway: Oxidative Stress Response
+CUL3	SOD2	0.35	shared pathway: Oxidative Stress Response
+CUL3	TXN	0.35	shared pathway: Oxidative Stress Response
+CYP19A1	ESR1	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	FOXA1	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	GATA3	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	NCOA3	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	PGR	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+CYP19A1	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+DCLRE1C	LIG4	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	MAD2L2	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	NHEJ1	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	POLL	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	POLM	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+DCLRE1C	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+DDB1	DDB2	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC1	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC2	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC3	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC4	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	XPA	0.35	shared pathway: Nucleotide Excision Repair
+DDB1	XPC	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC1	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC2	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC3	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC4	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	XPA	0.35	shared pathway: Nucleotide Excision Repair
+DDB2	XPC	0.88	curated high-confidence functional association
+DLL1	EP300	0.35	shared pathway: NOTCH Signalling
+DLL1	FBXW7	0.35	shared pathway: NOTCH Signalling
+DLL1	JAG1	0.35	shared pathway: NOTCH Signalling
+DLL1	MAML1	0.35	shared pathway: NOTCH Signalling
+DLL1	NCSTN	0.35	shared pathway: NOTCH Signalling
+DLL1	NOTCH1	0.35	shared pathway: NOTCH Signalling
+DLL1	NOTCH2	0.35	shared pathway: NOTCH Signalling
+DLL1	NOTCH3	0.35	shared pathway: NOTCH Signalling
+DLL1	NOTCH4	0.35	shared pathway: NOTCH Signalling
+DLL1	PSEN1	0.35	shared pathway: NOTCH Signalling
+DLL1	RBPJ	0.35	shared pathway: NOTCH Signalling
+DLL1	SPEN	0.35	shared pathway: NOTCH Signalling
+DNMT3A	EP300	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+DNMT3A	TET2	0.80	curated high-confidence functional association
+DVL1	FZD1	0.35	shared pathway: WNT Signalling
+DVL1	GSK3B	0.35	shared pathway: WNT Signalling
+DVL1	LRP5	0.35	shared pathway: WNT Signalling
+DVL1	LRP6	0.35	shared pathway: WNT Signalling
+DVL1	RNF43	0.35	shared pathway: WNT Signalling
+DVL1	TCF7L2	0.35	shared pathway: WNT Signalling
+DVL1	ZNRF3	0.35	shared pathway: WNT Signalling
+E2F1	E2F3	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+E2F1	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+E2F1	RB1	0.98	curated high-confidence functional association
+E2F1	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+E2F3	MYC	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+E2F3	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+E2F3	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+EGFR	ERBB2	0.95	curated high-confidence functional association
+EGFR	ERBB3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	ERBB4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	GRB2	0.96	curated high-confidence functional association
+EGFR	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	PIK3CA	0.90	curated high-confidence functional association
+EGFR	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGFR	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+EGLN1	EPAS1	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	FLT1	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	HIF1A	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+EGLN1	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+EIF4EBP1	INPP4B	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	MTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EIF4EBP1	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+EME1	GEN1	0.35	shared pathway: Homologous Recombination Repair
+EME1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+EME1	NBN	0.35	shared pathway: Homologous Recombination Repair
+EME1	PALB2	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+EME1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+EME1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+EME1	WRN	0.35	shared pathway: Homologous Recombination Repair
+EME1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+EME1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+EP300	EZH2	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	FBXW7	0.35	shared pathway: NOTCH Signalling
+EP300	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	JAG1	0.35	shared pathway: NOTCH Signalling
+EP300	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	MAML1	0.35	shared pathway: NOTCH Signalling
+EP300	NCSTN	0.35	shared pathway: NOTCH Signalling
+EP300	NOTCH1	0.35	shared pathway: NOTCH Signalling
+EP300	NOTCH2	0.35	shared pathway: NOTCH Signalling
+EP300	NOTCH3	0.35	shared pathway: NOTCH Signalling
+EP300	NOTCH4	0.35	shared pathway: NOTCH Signalling
+EP300	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	PSEN1	0.35	shared pathway: NOTCH Signalling
+EP300	RBPJ	0.35	shared pathway: NOTCH Signalling
+EP300	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+EP300	SPEN	0.35	shared pathway: NOTCH Signalling
+EP300	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+EPAS1	FLT1	0.35	shared pathway: Hypoxia and Angiogenesis
+EPAS1	HIF1A	0.35	shared pathway: Hypoxia and Angiogenesis
+EPAS1	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+EPAS1	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+EPAS1	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+EPAS1	VHL	0.95	curated high-confidence functional association
+EPCAM	EXO1	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	LIG1	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	MLH1	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	MLH3	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	MSH2	0.85	curated high-confidence functional association
+EPCAM	MSH3	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	MSH6	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	PCNA	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	PMS1	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	PMS2	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	POLD1	0.35	shared pathway: DNA Mismatch Repair
+EPCAM	RFC1	0.35	shared pathway: DNA Mismatch Repair
+ERBB2	ERBB3	0.96	curated high-confidence functional association
+ERBB2	ERBB4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB2	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	ERBB4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB3	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	FGFR1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERBB4	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ERCC1	ERCC2	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	ERCC3	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	ERCC4	0.99	curated high-confidence functional association
+ERCC1	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC1	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	ERCC3	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	ERCC4	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	GTF2H1	0.96	curated high-confidence functional association
+ERCC2	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC2	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	ERCC4	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC3	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	ERCC5	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	FANCA	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCB	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCC	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCD2	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	SLX4	0.94	curated high-confidence functional association
+ERCC4	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+ERCC4	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC4	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	ERCC6	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC5	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC6	ERCC8	0.35	shared pathway: Nucleotide Excision Repair
+ERCC6	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC6	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC6	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC6	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ERCC8	GTF2H1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC8	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+ERCC8	XPA	0.35	shared pathway: Nucleotide Excision Repair
+ERCC8	XPC	0.35	shared pathway: Nucleotide Excision Repair
+ESR1	FOXA1	0.90	curated high-confidence functional association
+ESR1	GATA3	0.35	shared pathway: Hormone Receptor Signalling
+ESR1	NCOA3	0.92	curated high-confidence functional association
+ESR1	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+ESR1	PGR	0.35	shared pathway: Hormone Receptor Signalling
+ESR1	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+ESR1	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+EXO1	LIG1	0.35	shared pathway: DNA Mismatch Repair
+EXO1	MLH1	0.88	curated high-confidence functional association
+EXO1	MLH3	0.35	shared pathway: DNA Mismatch Repair
+EXO1	MSH2	0.35	shared pathway: DNA Mismatch Repair
+EXO1	MSH3	0.35	shared pathway: DNA Mismatch Repair
+EXO1	MSH6	0.35	shared pathway: DNA Mismatch Repair
+EXO1	PCNA	0.35	shared pathway: DNA Mismatch Repair
+EXO1	PMS1	0.35	shared pathway: DNA Mismatch Repair
+EXO1	PMS2	0.35	shared pathway: DNA Mismatch Repair
+EXO1	POLD1	0.35	shared pathway: DNA Mismatch Repair
+EXO1	RFC1	0.35	shared pathway: DNA Mismatch Repair
+EZH2	IDH1	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	IDH2	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+EZH2	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+FANCA	FANCB	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCC	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCD2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCG	0.96	curated high-confidence functional association
+FANCA	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	FANCM	0.90	curated high-confidence functional association
+FANCA	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCA	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCC	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCD2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCB	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCD2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCC	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	FANCE	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	FANCI	0.99	curated high-confidence functional association
+FANCD2	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCD2	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	FANCF	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCE	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	FANCG	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCF	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	FANCI	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCG	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	FANCL	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCI	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCL	FANCM	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCL	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCL	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCL	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCL	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCM	PALB2	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCM	RAD51C	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCM	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+FANCM	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+FAS	MCL1	0.35	shared pathway: Apoptosis Regulation
+FAS	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+FAS	XIAP	0.35	shared pathway: Apoptosis Regulation
+FBXW7	JAG1	0.35	shared pathway: NOTCH Signalling
+FBXW7	MAML1	0.35	shared pathway: NOTCH Signalling
+FBXW7	NCSTN	0.35	shared pathway: NOTCH Signalling
+FBXW7	NOTCH1	0.94	curated high-confidence functional association
+FBXW7	NOTCH2	0.35	shared pathway: NOTCH Signalling
+FBXW7	NOTCH3	0.35	shared pathway: NOTCH Signalling
+FBXW7	NOTCH4	0.35	shared pathway: NOTCH Signalling
+FBXW7	PSEN1	0.35	shared pathway: NOTCH Signalling
+FBXW7	RBPJ	0.35	shared pathway: NOTCH Signalling
+FBXW7	SPEN	0.35	shared pathway: NOTCH Signalling
+FGFR1	FGFR2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	FGFR3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR2	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	FGFR4	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR3	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	GRB2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FGFR4	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+FLT1	HIF1A	0.35	shared pathway: Hypoxia and Angiogenesis
+FLT1	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+FLT1	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+FLT1	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+FLT1	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+FOXA1	GATA3	0.35	shared pathway: Hormone Receptor Signalling
+FOXA1	NCOA3	0.35	shared pathway: Hormone Receptor Signalling
+FOXA1	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+FOXA1	PGR	0.35	shared pathway: Hormone Receptor Signalling
+FOXA1	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+FOXA1	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+FZD1	GSK3B	0.35	shared pathway: WNT Signalling
+FZD1	LRP5	0.35	shared pathway: WNT Signalling
+FZD1	LRP6	0.35	shared pathway: WNT Signalling
+FZD1	RNF43	0.35	shared pathway: WNT Signalling
+FZD1	TCF7L2	0.35	shared pathway: WNT Signalling
+FZD1	ZNRF3	0.35	shared pathway: WNT Signalling
+G6PD	GPX1	0.35	shared pathway: Oxidative Stress Response
+G6PD	HMOX1	0.35	shared pathway: Oxidative Stress Response
+G6PD	KEAP1	0.35	shared pathway: Oxidative Stress Response
+G6PD	NFE2L2	0.35	shared pathway: Oxidative Stress Response
+G6PD	NQO1	0.35	shared pathway: Oxidative Stress Response
+G6PD	SOD1	0.35	shared pathway: Oxidative Stress Response
+G6PD	SOD2	0.35	shared pathway: Oxidative Stress Response
+G6PD	TXN	0.35	shared pathway: Oxidative Stress Response
+GATA3	NCOA3	0.35	shared pathway: Hormone Receptor Signalling
+GATA3	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+GATA3	PGR	0.35	shared pathway: Hormone Receptor Signalling
+GATA3	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+GATA3	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+GEN1	MRE11	0.35	shared pathway: Homologous Recombination Repair
+GEN1	NBN	0.35	shared pathway: Homologous Recombination Repair
+GEN1	PALB2	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD50	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD51	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD52	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+GEN1	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+GEN1	WRN	0.35	shared pathway: Homologous Recombination Repair
+GEN1	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+GEN1	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+GPX1	HMOX1	0.35	shared pathway: Oxidative Stress Response
+GPX1	KEAP1	0.35	shared pathway: Oxidative Stress Response
+GPX1	NFE2L2	0.35	shared pathway: Oxidative Stress Response
+GPX1	NQO1	0.35	shared pathway: Oxidative Stress Response
+GPX1	SOD1	0.35	shared pathway: Oxidative Stress Response
+GPX1	SOD2	0.35	shared pathway: Oxidative Stress Response
+GPX1	TXN	0.35	shared pathway: Oxidative Stress Response
+GRB2	HRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	MET	0.88	curated high-confidence functional association
+GRB2	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	PTPN11	0.90	curated high-confidence functional association
+GRB2	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+GRB2	SOS1	0.98	curated high-confidence functional association
+GSK3B	LRP5	0.35	shared pathway: WNT Signalling
+GSK3B	LRP6	0.35	shared pathway: WNT Signalling
+GSK3B	RNF43	0.35	shared pathway: WNT Signalling
+GSK3B	TCF7L2	0.35	shared pathway: WNT Signalling
+GSK3B	ZNRF3	0.35	shared pathway: WNT Signalling
+GTF2H1	RPA1	0.35	shared pathway: Nucleotide Excision Repair
+GTF2H1	XPA	0.35	shared pathway: Nucleotide Excision Repair
+GTF2H1	XPC	0.35	shared pathway: Nucleotide Excision Repair
+HIF1A	KDR	0.35	shared pathway: Hypoxia and Angiogenesis
+HIF1A	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+HIF1A	VEGFA	0.95	curated high-confidence functional association
+HIF1A	VHL	0.97	curated high-confidence functional association
+HMOX1	KEAP1	0.35	shared pathway: Oxidative Stress Response
+HMOX1	NFE2L2	0.35	shared pathway: Oxidative Stress Response
+HMOX1	NQO1	0.35	shared pathway: Oxidative Stress Response
+HMOX1	SOD1	0.35	shared pathway: Oxidative Stress Response
+HMOX1	SOD2	0.35	shared pathway: Oxidative Stress Response
+HMOX1	TXN	0.35	shared pathway: Oxidative Stress Response
+HRAS	KRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HRAS	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+HUS1	MDM2	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+HUS1	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+IDH1	IDH2	0.88	curated high-confidence functional association
+IDH1	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH1	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	KDM6A	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+IDH2	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+INPP4B	MTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+INPP4B	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+JAG1	MAML1	0.35	shared pathway: NOTCH Signalling
+JAG1	NCSTN	0.35	shared pathway: NOTCH Signalling
+JAG1	NOTCH1	0.35	shared pathway: NOTCH Signalling
+JAG1	NOTCH2	0.35	shared pathway: NOTCH Signalling
+JAG1	NOTCH3	0.35	shared pathway: NOTCH Signalling
+JAG1	NOTCH4	0.35	shared pathway: NOTCH Signalling
+JAG1	PSEN1	0.35	shared pathway: NOTCH Signalling
+JAG1	RBPJ	0.35	shared pathway: NOTCH Signalling
+JAG1	SPEN	0.35	shared pathway: NOTCH Signalling
+KDM6A	KMT2A	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+KDM6A	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+KDR	TEK	0.35	shared pathway: Hypoxia and Angiogenesis
+KDR	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+KDR	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+KEAP1	NFE2L2	0.99	curated high-confidence functional association
+KEAP1	NQO1	0.35	shared pathway: Oxidative Stress Response
+KEAP1	SOD1	0.35	shared pathway: Oxidative Stress Response
+KEAP1	SOD2	0.35	shared pathway: Oxidative Stress Response
+KEAP1	TXN	0.35	shared pathway: Oxidative Stress Response
+KMT2A	KMT2C	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	KMT2D	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2A	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2C	KMT2D	0.90	curated high-confidence functional association
+KMT2C	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2C	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2C	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2C	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2C	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2D	PBRM1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2D	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2D	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2D	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+KMT2D	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+KRAS	MAP2K1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	NF1	0.95	curated high-confidence functional association
+KRAS	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	RAF1	0.94	curated high-confidence functional association
+KRAS	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+KRAS	SOS1	0.95	curated high-confidence functional association
+LIG1	MLH1	0.35	shared pathway: DNA Mismatch Repair
+LIG1	MLH3	0.35	shared pathway: DNA Mismatch Repair
+LIG1	MSH2	0.35	shared pathway: DNA Mismatch Repair
+LIG1	MSH3	0.35	shared pathway: DNA Mismatch Repair
+LIG1	MSH6	0.35	shared pathway: DNA Mismatch Repair
+LIG1	PCNA	0.35	shared pathway: DNA Mismatch Repair
+LIG1	PMS1	0.35	shared pathway: DNA Mismatch Repair
+LIG1	PMS2	0.35	shared pathway: DNA Mismatch Repair
+LIG1	POLD1	0.35	shared pathway: DNA Mismatch Repair
+LIG1	RFC1	0.35	shared pathway: DNA Mismatch Repair
+LIG3	MBD4	0.35	shared pathway: Base Excision Repair
+LIG3	MUTYH	0.35	shared pathway: Base Excision Repair
+LIG3	NEIL1	0.35	shared pathway: Base Excision Repair
+LIG3	NEIL2	0.35	shared pathway: Base Excision Repair
+LIG3	NEIL3	0.35	shared pathway: Base Excision Repair
+LIG3	NTHL1	0.35	shared pathway: Base Excision Repair
+LIG3	OGG1	0.35	shared pathway: Base Excision Repair
+LIG3	PARP1	0.35	shared pathway: Base Excision Repair
+LIG3	PARP2	0.35	shared pathway: Base Excision Repair
+LIG3	POLB	0.35	shared pathway: Base Excision Repair
+LIG3	SMUG1	0.35	shared pathway: Base Excision Repair
+LIG3	TDG	0.35	shared pathway: Base Excision Repair
+LIG3	UNG	0.35	shared pathway: Base Excision Repair
+LIG3	XRCC1	0.97	curated high-confidence functional association
+LIG4	MAD2L2	0.35	shared pathway: Non-Homologous End Joining
+LIG4	NHEJ1	0.35	shared pathway: Non-Homologous End Joining
+LIG4	POLL	0.35	shared pathway: Non-Homologous End Joining
+LIG4	POLM	0.35	shared pathway: Non-Homologous End Joining
+LIG4	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+LIG4	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+LIG4	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+LIG4	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+LIG4	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+LIG4	XRCC4	0.99	curated high-confidence functional association
+LIG4	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+LIG4	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+LRP5	LRP6	0.35	shared pathway: WNT Signalling
+LRP5	RNF43	0.35	shared pathway: WNT Signalling
+LRP5	TCF7L2	0.35	shared pathway: WNT Signalling
+LRP5	ZNRF3	0.35	shared pathway: WNT Signalling
+LRP6	RNF43	0.35	shared pathway: WNT Signalling
+LRP6	TCF7L2	0.35	shared pathway: WNT Signalling
+LRP6	ZNRF3	0.35	shared pathway: WNT Signalling
+MAD2L2	NHEJ1	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	POLL	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	POLM	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	TP53BP1	0.92	curated high-confidence functional association
+MAD2L2	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+MAD2L2	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+MAML1	NCSTN	0.35	shared pathway: NOTCH Signalling
+MAML1	NOTCH1	0.95	curated high-confidence functional association
+MAML1	NOTCH2	0.35	shared pathway: NOTCH Signalling
+MAML1	NOTCH3	0.35	shared pathway: NOTCH Signalling
+MAML1	NOTCH4	0.35	shared pathway: NOTCH Signalling
+MAML1	PSEN1	0.35	shared pathway: NOTCH Signalling
+MAML1	RBPJ	0.35	shared pathway: NOTCH Signalling
+MAML1	SPEN	0.35	shared pathway: NOTCH Signalling
+MAP2K1	MAP2K2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	MAPK1	0.98	curated high-confidence functional association
+MAP2K1	MAPK3	0.98	curated high-confidence functional association
+MAP2K1	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	MAPK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAP2K2	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	MAPK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	MET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MAPK3	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MBD4	MUTYH	0.35	shared pathway: Base Excision Repair
+MBD4	NEIL1	0.35	shared pathway: Base Excision Repair
+MBD4	NEIL2	0.35	shared pathway: Base Excision Repair
+MBD4	NEIL3	0.35	shared pathway: Base Excision Repair
+MBD4	NTHL1	0.35	shared pathway: Base Excision Repair
+MBD4	OGG1	0.35	shared pathway: Base Excision Repair
+MBD4	PARP1	0.35	shared pathway: Base Excision Repair
+MBD4	PARP2	0.35	shared pathway: Base Excision Repair
+MBD4	POLB	0.35	shared pathway: Base Excision Repair
+MBD4	SMUG1	0.35	shared pathway: Base Excision Repair
+MBD4	TDG	0.35	shared pathway: Base Excision Repair
+MBD4	UNG	0.35	shared pathway: Base Excision Repair
+MBD4	XRCC1	0.35	shared pathway: Base Excision Repair
+MCL1	TNFRSF10B	0.35	shared pathway: Apoptosis Regulation
+MCL1	XIAP	0.35	shared pathway: Apoptosis Regulation
+MDM2	MDM4	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM2	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM2	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+MDM2	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM2	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM2	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM2	TP53	0.99	curated high-confidence functional association
+MDM2	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+MDM2	TP63	0.35	shared pathway: TP53 Transcriptional Network
+MDM2	TP73	0.35	shared pathway: TP53 Transcriptional Network
+MDM2	USP7	0.35	shared pathway: TP53 Transcriptional Network
+MDM2	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	PPM1D	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+MDM4	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MDM4	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+MDM4	TP63	0.35	shared pathway: TP53 Transcriptional Network
+MDM4	TP73	0.35	shared pathway: TP53 Transcriptional Network
+MDM4	USP7	0.35	shared pathway: TP53 Transcriptional Network
+MDM4	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+MET	NF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MET	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+MGMT	TP53	0.40	curated high-confidence functional association
+MLH1	MLH3	0.35	shared pathway: DNA Mismatch Repair
+MLH1	MSH2	0.90	curated high-confidence functional association
+MLH1	MSH3	0.35	shared pathway: DNA Mismatch Repair
+MLH1	MSH6	0.35	shared pathway: DNA Mismatch Repair
+MLH1	PCNA	0.35	shared pathway: DNA Mismatch Repair
+MLH1	PMS1	0.35	shared pathway: DNA Mismatch Repair
+MLH1	PMS2	0.99	curated high-confidence functional association
+MLH1	POLD1	0.35	shared pathway: DNA Mismatch Repair
+MLH1	RFC1	0.35	shared pathway: DNA Mismatch Repair
+MLH3	MSH2	0.35	shared pathway: DNA Mismatch Repair
+MLH3	MSH3	0.35	shared pathway: DNA Mismatch Repair
+MLH3	MSH6	0.35	shared pathway: DNA Mismatch Repair
+MLH3	PCNA	0.35	shared pathway: DNA Mismatch Repair
+MLH3	PMS1	0.35	shared pathway: DNA Mismatch Repair
+MLH3	PMS2	0.35	shared pathway: DNA Mismatch Repair
+MLH3	POLD1	0.35	shared pathway: DNA Mismatch Repair
+MLH3	RFC1	0.35	shared pathway: DNA Mismatch Repair
+MRE11	NBN	0.99	curated high-confidence functional association
+MRE11	PALB2	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD50	0.99	curated high-confidence functional association
+MRE11	RAD51	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD52	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+MRE11	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+MRE11	WRN	0.35	shared pathway: Homologous Recombination Repair
+MRE11	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+MRE11	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+MSH2	MSH3	0.95	curated high-confidence functional association
+MSH2	MSH6	0.99	curated high-confidence functional association
+MSH2	PCNA	0.35	shared pathway: DNA Mismatch Repair
+MSH2	PMS1	0.35	shared pathway: DNA Mismatch Repair
+MSH2	PMS2	0.35	shared pathway: DNA Mismatch Repair
+MSH2	POLD1	0.35	shared pathway: DNA Mismatch Repair
+MSH2	RFC1	0.35	shared pathway: DNA Mismatch Repair
+MSH3	MSH6	0.35	shared pathway: DNA Mismatch Repair
+MSH3	PCNA	0.35	shared pathway: DNA Mismatch Repair
+MSH3	PMS1	0.35	shared pathway: DNA Mismatch Repair
+MSH3	PMS2	0.35	shared pathway: DNA Mismatch Repair
+MSH3	POLD1	0.35	shared pathway: DNA Mismatch Repair
+MSH3	RFC1	0.35	shared pathway: DNA Mismatch Repair
+MSH6	PCNA	0.35	shared pathway: DNA Mismatch Repair
+MSH6	PMS1	0.35	shared pathway: DNA Mismatch Repair
+MSH6	PMS2	0.35	shared pathway: DNA Mismatch Repair
+MSH6	POLD1	0.35	shared pathway: DNA Mismatch Repair
+MSH6	RFC1	0.35	shared pathway: DNA Mismatch Repair
+MTOR	PDK1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	RHEB	0.95	curated high-confidence functional association
+MTOR	RICTOR	0.98	curated high-confidence functional association
+MTOR	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	RPTOR	0.99	curated high-confidence functional association
+MTOR	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MTOR	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+MUTYH	NEIL1	0.35	shared pathway: Base Excision Repair
+MUTYH	NEIL2	0.35	shared pathway: Base Excision Repair
+MUTYH	NEIL3	0.35	shared pathway: Base Excision Repair
+MUTYH	NTHL1	0.35	shared pathway: Base Excision Repair
+MUTYH	OGG1	0.35	shared pathway: Base Excision Repair
+MUTYH	PARP1	0.35	shared pathway: Base Excision Repair
+MUTYH	PARP2	0.35	shared pathway: Base Excision Repair
+MUTYH	POLB	0.35	shared pathway: Base Excision Repair
+MUTYH	SMUG1	0.35	shared pathway: Base Excision Repair
+MUTYH	TDG	0.35	shared pathway: Base Excision Repair
+MUTYH	UNG	0.35	shared pathway: Base Excision Repair
+MUTYH	XRCC1	0.35	shared pathway: Base Excision Repair
+MYC	RB1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+MYC	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+NBN	PALB2	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD50	0.99	curated high-confidence functional association
+NBN	RAD51	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD52	0.35	shared pathway: Homologous Recombination Repair
+NBN	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+NBN	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+NBN	WRN	0.35	shared pathway: Homologous Recombination Repair
+NBN	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+NBN	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+NCOA3	NCOR1	0.35	shared pathway: Hormone Receptor Signalling
+NCOA3	PGR	0.35	shared pathway: Hormone Receptor Signalling
+NCOA3	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+NCOA3	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+NCOR1	PGR	0.35	shared pathway: Hormone Receptor Signalling
+NCOR1	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+NCOR1	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+NCSTN	NOTCH1	0.35	shared pathway: NOTCH Signalling
+NCSTN	NOTCH2	0.35	shared pathway: NOTCH Signalling
+NCSTN	NOTCH3	0.35	shared pathway: NOTCH Signalling
+NCSTN	NOTCH4	0.35	shared pathway: NOTCH Signalling
+NCSTN	PSEN1	0.35	shared pathway: NOTCH Signalling
+NCSTN	RBPJ	0.35	shared pathway: NOTCH Signalling
+NCSTN	SPEN	0.35	shared pathway: NOTCH Signalling
+NEIL1	NEIL2	0.35	shared pathway: Base Excision Repair
+NEIL1	NEIL3	0.35	shared pathway: Base Excision Repair
+NEIL1	NTHL1	0.35	shared pathway: Base Excision Repair
+NEIL1	OGG1	0.35	shared pathway: Base Excision Repair
+NEIL1	PARP1	0.35	shared pathway: Base Excision Repair
+NEIL1	PARP2	0.35	shared pathway: Base Excision Repair
+NEIL1	POLB	0.35	shared pathway: Base Excision Repair
+NEIL1	SMUG1	0.35	shared pathway: Base Excision Repair
+NEIL1	TDG	0.35	shared pathway: Base Excision Repair
+NEIL1	UNG	0.35	shared pathway: Base Excision Repair
+NEIL1	XRCC1	0.35	shared pathway: Base Excision Repair
+NEIL2	NEIL3	0.35	shared pathway: Base Excision Repair
+NEIL2	NTHL1	0.35	shared pathway: Base Excision Repair
+NEIL2	OGG1	0.35	shared pathway: Base Excision Repair
+NEIL2	PARP1	0.35	shared pathway: Base Excision Repair
+NEIL2	PARP2	0.35	shared pathway: Base Excision Repair
+NEIL2	POLB	0.35	shared pathway: Base Excision Repair
+NEIL2	SMUG1	0.35	shared pathway: Base Excision Repair
+NEIL2	TDG	0.35	shared pathway: Base Excision Repair
+NEIL2	UNG	0.35	shared pathway: Base Excision Repair
+NEIL2	XRCC1	0.35	shared pathway: Base Excision Repair
+NEIL3	NTHL1	0.35	shared pathway: Base Excision Repair
+NEIL3	OGG1	0.35	shared pathway: Base Excision Repair
+NEIL3	PARP1	0.35	shared pathway: Base Excision Repair
+NEIL3	PARP2	0.35	shared pathway: Base Excision Repair
+NEIL3	POLB	0.35	shared pathway: Base Excision Repair
+NEIL3	SMUG1	0.35	shared pathway: Base Excision Repair
+NEIL3	TDG	0.35	shared pathway: Base Excision Repair
+NEIL3	UNG	0.35	shared pathway: Base Excision Repair
+NEIL3	XRCC1	0.35	shared pathway: Base Excision Repair
+NF1	NRAS	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NF1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NFE2L2	NQO1	0.35	shared pathway: Oxidative Stress Response
+NFE2L2	SOD1	0.35	shared pathway: Oxidative Stress Response
+NFE2L2	SOD2	0.35	shared pathway: Oxidative Stress Response
+NFE2L2	TXN	0.35	shared pathway: Oxidative Stress Response
+NHEJ1	POLL	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	POLM	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	XRCC4	0.97	curated high-confidence functional association
+NHEJ1	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+NHEJ1	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+NOTCH1	NOTCH2	0.35	shared pathway: NOTCH Signalling
+NOTCH1	NOTCH3	0.35	shared pathway: NOTCH Signalling
+NOTCH1	NOTCH4	0.35	shared pathway: NOTCH Signalling
+NOTCH1	PSEN1	0.35	shared pathway: NOTCH Signalling
+NOTCH1	RBPJ	0.96	curated high-confidence functional association
+NOTCH1	SPEN	0.35	shared pathway: NOTCH Signalling
+NOTCH2	NOTCH3	0.35	shared pathway: NOTCH Signalling
+NOTCH2	NOTCH4	0.35	shared pathway: NOTCH Signalling
+NOTCH2	PSEN1	0.35	shared pathway: NOTCH Signalling
+NOTCH2	RBPJ	0.35	shared pathway: NOTCH Signalling
+NOTCH2	SPEN	0.35	shared pathway: NOTCH Signalling
+NOTCH3	NOTCH4	0.35	shared pathway: NOTCH Signalling
+NOTCH3	PSEN1	0.35	shared pathway: NOTCH Signalling
+NOTCH3	RBPJ	0.35	shared pathway: NOTCH Signalling
+NOTCH3	SPEN	0.35	shared pathway: NOTCH Signalling
+NOTCH4	PSEN1	0.35	shared pathway: NOTCH Signalling
+NOTCH4	RBPJ	0.35	shared pathway: NOTCH Signalling
+NOTCH4	SPEN	0.35	shared pathway: NOTCH Signalling
+NQO1	SOD1	0.35	shared pathway: Oxidative Stress Response
+NQO1	SOD2	0.35	shared pathway: Oxidative Stress Response
+NQO1	TXN	0.35	shared pathway: Oxidative Stress Response
+NRAS	NTRK1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NRAS	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTHL1	OGG1	0.35	shared pathway: Base Excision Repair
+NTHL1	PARP1	0.35	shared pathway: Base Excision Repair
+NTHL1	PARP2	0.35	shared pathway: Base Excision Repair
+NTHL1	POLB	0.35	shared pathway: Base Excision Repair
+NTHL1	SMUG1	0.35	shared pathway: Base Excision Repair
+NTHL1	TDG	0.35	shared pathway: Base Excision Repair
+NTHL1	UNG	0.35	shared pathway: Base Excision Repair
+NTHL1	XRCC1	0.35	shared pathway: Base Excision Repair
+NTRK1	NTRK2	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	NTRK3	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK2	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	PTPN11	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+NTRK3	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+OGG1	PARP1	0.35	shared pathway: Base Excision Repair
+OGG1	PARP2	0.35	shared pathway: Base Excision Repair
+OGG1	POLB	0.35	shared pathway: Base Excision Repair
+OGG1	SMUG1	0.35	shared pathway: Base Excision Repair
+OGG1	TDG	0.35	shared pathway: Base Excision Repair
+OGG1	UNG	0.35	shared pathway: Base Excision Repair
+OGG1	XRCC1	0.35	shared pathway: Base Excision Repair
+PALB2	RAD50	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RAD51	0.90	curated high-confidence functional association
+PALB2	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RAD52	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+PALB2	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+PALB2	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+PALB2	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+PALB2	WRN	0.35	shared pathway: Homologous Recombination Repair
+PALB2	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+PALB2	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+PARP1	PARP2	0.95	curated high-confidence functional association
+PARP1	POLB	0.35	shared pathway: Base Excision Repair
+PARP1	SMUG1	0.35	shared pathway: Base Excision Repair
+PARP1	TDG	0.35	shared pathway: Base Excision Repair
+PARP1	UNG	0.35	shared pathway: Base Excision Repair
+PARP1	XRCC1	0.95	curated high-confidence functional association
+PARP2	POLB	0.35	shared pathway: Base Excision Repair
+PARP2	SMUG1	0.35	shared pathway: Base Excision Repair
+PARP2	TDG	0.35	shared pathway: Base Excision Repair
+PARP2	UNG	0.35	shared pathway: Base Excision Repair
+PARP2	XRCC1	0.35	shared pathway: Base Excision Repair
+PBRM1	SETD2	0.35	shared pathway: Chromatin Remodelling and Modification
+PBRM1	SMARCA4	0.95	curated high-confidence functional association
+PBRM1	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+PBRM1	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+PCNA	PMS1	0.35	shared pathway: DNA Mismatch Repair
+PCNA	PMS2	0.35	shared pathway: DNA Mismatch Repair
+PCNA	POLD1	0.95	curated high-confidence functional association
+PCNA	POLE	0.92	curated high-confidence functional association
+PCNA	POLH	0.90	curated high-confidence functional association
+PCNA	POLI	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PCNA	POLK	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PCNA	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PCNA	RAD18	0.92	curated high-confidence functional association
+PCNA	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PCNA	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PCNA	RFC1	0.35	shared pathway: DNA Mismatch Repair
+PCNA	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PDK1	PIK3CA	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PDK1	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PGR	SPOP	0.35	shared pathway: Hormone Receptor Signalling
+PGR	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+PIK3CA	PIK3CB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	PIK3R1	0.99	curated high-confidence functional association
+PIK3CA	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	PTEN	0.94	curated high-confidence functional association
+PIK3CA	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CA	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	PIK3R1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3CB	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	PIK3R2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R1	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	PTEN	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PIK3R2	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PMS1	PMS2	0.35	shared pathway: DNA Mismatch Repair
+PMS1	POLD1	0.35	shared pathway: DNA Mismatch Repair
+PMS1	RFC1	0.35	shared pathway: DNA Mismatch Repair
+PMS2	POLD1	0.35	shared pathway: DNA Mismatch Repair
+PMS2	RFC1	0.35	shared pathway: DNA Mismatch Repair
+POLB	SMUG1	0.35	shared pathway: Base Excision Repair
+POLB	TDG	0.35	shared pathway: Base Excision Repair
+POLB	UNG	0.35	shared pathway: Base Excision Repair
+POLB	XRCC1	0.95	curated high-confidence functional association
+POLD1	POLE	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	POLH	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	POLI	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	POLK	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLD1	RFC1	0.35	shared pathway: DNA Mismatch Repair
+POLD1	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	POLH	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	POLI	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	POLK	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLE	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	POLI	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	POLK	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLH	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	POLK	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLI	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLK	PRIMPOL	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLK	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLK	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLK	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLK	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+POLL	POLM	0.35	shared pathway: Non-Homologous End Joining
+POLL	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+POLL	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+POLL	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+POLL	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+POLL	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+POLL	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+POLL	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+POLL	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+POLM	PRKDC	0.35	shared pathway: Non-Homologous End Joining
+POLM	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+POLM	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+POLM	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+POLM	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+POLM	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+POLM	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+POLM	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+PPM1D	PUMA	0.35	shared pathway: TP53 Transcriptional Network
+PPM1D	RAD17	0.35	shared pathway: DNA Damage Checkpoint Signalling
+PPM1D	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+PPM1D	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+PPM1D	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+PPM1D	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+PPM1D	TP63	0.35	shared pathway: TP53 Transcriptional Network
+PPM1D	TP73	0.35	shared pathway: TP53 Transcriptional Network
+PPM1D	USP7	0.35	shared pathway: TP53 Transcriptional Network
+PPM1D	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+PRIMPOL	RAD18	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PRIMPOL	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PRIMPOL	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PRIMPOL	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+PRKDC	SHLD1	0.35	shared pathway: Non-Homologous End Joining
+PRKDC	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+PRKDC	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+PRKDC	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+PRKDC	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+PRKDC	XRCC5	0.97	curated high-confidence functional association
+PRKDC	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+PSEN1	RBPJ	0.35	shared pathway: NOTCH Signalling
+PSEN1	SPEN	0.35	shared pathway: NOTCH Signalling
+PTEN	RHEB	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTEN	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+PTPN11	RAF1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PTPN11	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PTPN11	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PTPN11	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PTPN11	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PTPN11	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+PUMA	TP53	0.35	shared pathway: TP53 Transcriptional Network
+PUMA	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+PUMA	TP63	0.35	shared pathway: TP53 Transcriptional Network
+PUMA	TP73	0.35	shared pathway: TP53 Transcriptional Network
+PUMA	USP7	0.35	shared pathway: TP53 Transcriptional Network
+RAD17	RAD9A	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD17	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD17	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD17	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD18	REV1	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+RAD18	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+RAD18	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+RAD50	RAD51	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RAD52	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD50	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD50	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD50	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD50	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RAD51B	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RAD52	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD51	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD51	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD51	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD51	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	RAD51C	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	RAD52	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD51B	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	RAD51D	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	RAD52	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	SLX4	0.35	shared pathway: Fanconi Anaemia Pathway
+RAD51C	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+RAD51C	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD51C	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	RAD52	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD51D	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD52	RAD54L	0.35	shared pathway: Homologous Recombination Repair
+RAD52	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD52	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD52	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD52	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD54L	RBBP8	0.35	shared pathway: Homologous Recombination Repair
+RAD54L	WRN	0.35	shared pathway: Homologous Recombination Repair
+RAD54L	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RAD54L	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RAD9A	TOPBP1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD9A	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAD9A	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+RAF1	RASA1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RAF1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RAF1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RAF1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RAF1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RASA1	RET	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RASA1	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RASA1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RASA1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RB1	TFDP1	0.35	shared pathway: Cell Cycle G1/S Checkpoint
+RBBP8	WRN	0.35	shared pathway: Homologous Recombination Repair
+RBBP8	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+RBBP8	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+RBPJ	SPEN	0.35	shared pathway: NOTCH Signalling
+RET	ROS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RET	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RET	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+REV1	REV3L	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+REV1	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+REV3L	UBE2A	0.35	shared pathway: Translesion Synthesis and Replicative Polymerases
+RHEB	RICTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RHEB	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RHEB	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RHEB	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RHEB	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RHEB	TSC2	0.96	curated high-confidence functional association
+RICTOR	RPS6KB1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RICTOR	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RICTOR	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RICTOR	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RICTOR	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RNF43	TCF7L2	0.35	shared pathway: WNT Signalling
+RNF43	ZNRF3	0.92	curated high-confidence functional association
+ROS1	SHC1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+ROS1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+RPA1	XPA	0.90	curated high-confidence functional association
+RPA1	XPC	0.35	shared pathway: Nucleotide Excision Repair
+RPS6KB1	RPTOR	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPS6KB1	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPS6KB1	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPS6KB1	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPTOR	STK11	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPTOR	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+RPTOR	TSC2	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+SETD2	SMARCA4	0.35	shared pathway: Chromatin Remodelling and Modification
+SETD2	SMARCB1	0.35	shared pathway: Chromatin Remodelling and Modification
+SETD2	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+SHC1	SOS1	0.35	shared pathway: RTK-RAS-MAPK Signalling
+SHLD1	SHLD2	0.35	shared pathway: Non-Homologous End Joining
+SHLD1	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+SHLD1	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+SHLD1	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+SHLD1	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+SHLD1	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+SHLD2	SHLD3	0.35	shared pathway: Non-Homologous End Joining
+SHLD2	TP53BP1	0.90	curated high-confidence functional association
+SHLD2	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+SHLD2	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+SHLD2	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+SHLD3	TP53BP1	0.35	shared pathway: Non-Homologous End Joining
+SHLD3	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+SHLD3	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+SHLD3	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+SKI	SKIL	0.35	shared pathway: TGF-Beta Signalling
+SKI	SMAD2	0.35	shared pathway: TGF-Beta Signalling
+SKI	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+SKI	SMAD4	0.35	shared pathway: TGF-Beta Signalling
+SKI	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+SKI	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+SKIL	SMAD2	0.35	shared pathway: TGF-Beta Signalling
+SKIL	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+SKIL	SMAD4	0.35	shared pathway: TGF-Beta Signalling
+SKIL	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+SKIL	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+SLX4	UBE2T	0.35	shared pathway: Fanconi Anaemia Pathway
+SMAD2	SMAD3	0.35	shared pathway: TGF-Beta Signalling
+SMAD2	SMAD4	0.98	curated high-confidence functional association
+SMAD2	TGFBR1	0.95	curated high-confidence functional association
+SMAD2	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+SMAD3	SMAD4	0.98	curated high-confidence functional association
+SMAD3	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+SMAD3	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+SMAD4	TGFBR1	0.35	shared pathway: TGF-Beta Signalling
+SMAD4	TGFBR2	0.35	shared pathway: TGF-Beta Signalling
+SMARCA4	SMARCB1	0.98	curated high-confidence functional association
+SMARCA4	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+SMARCB1	TET2	0.35	shared pathway: Chromatin Remodelling and Modification
+SMUG1	TDG	0.35	shared pathway: Base Excision Repair
+SMUG1	UNG	0.35	shared pathway: Base Excision Repair
+SMUG1	XRCC1	0.35	shared pathway: Base Excision Repair
+SOD1	SOD2	0.35	shared pathway: Oxidative Stress Response
+SOD1	TXN	0.35	shared pathway: Oxidative Stress Response
+SOD2	TXN	0.35	shared pathway: Oxidative Stress Response
+SPOP	TMPRSS2	0.35	shared pathway: Hormone Receptor Signalling
+STK11	TSC1	0.35	shared pathway: PI3K-AKT-MTOR Signalling
+STK11	TSC2	0.85	curated high-confidence functional association
+TCF7L2	ZNRF3	0.35	shared pathway: WNT Signalling
+TDG	UNG	0.35	shared pathway: Base Excision Repair
+TDG	XRCC1	0.35	shared pathway: Base Excision Repair
+TEK	VEGFA	0.35	shared pathway: Hypoxia and Angiogenesis
+TEK	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+TGFBR1	TGFBR2	0.99	curated high-confidence functional association
+TNFRSF10B	XIAP	0.35	shared pathway: Apoptosis Regulation
+TOPBP1	TP53	0.35	shared pathway: DNA Damage Checkpoint Signalling
+TOPBP1	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+TP53	TP53BP1	0.35	shared pathway: TP53 Transcriptional Network
+TP53	TP63	0.35	shared pathway: TP53 Transcriptional Network
+TP53	TP73	0.35	shared pathway: TP53 Transcriptional Network
+TP53	USP7	0.35	shared pathway: TP53 Transcriptional Network
+TP53	WEE1	0.35	shared pathway: DNA Damage Checkpoint Signalling
+TP53BP1	TP63	0.35	shared pathway: TP53 Transcriptional Network
+TP53BP1	TP73	0.35	shared pathway: TP53 Transcriptional Network
+TP53BP1	USP7	0.35	shared pathway: TP53 Transcriptional Network
+TP53BP1	XRCC4	0.35	shared pathway: Non-Homologous End Joining
+TP53BP1	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+TP53BP1	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+TP63	TP73	0.35	shared pathway: TP53 Transcriptional Network
+TP63	USP7	0.35	shared pathway: TP53 Transcriptional Network
+TP73	USP7	0.35	shared pathway: TP53 Transcriptional Network
+TSC1	TSC2	0.99	curated high-confidence functional association
+UNG	XRCC1	0.35	shared pathway: Base Excision Repair
+VEGFA	VHL	0.35	shared pathway: Hypoxia and Angiogenesis
+WRN	XRCC2	0.35	shared pathway: Homologous Recombination Repair
+WRN	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+XPA	XPC	0.35	shared pathway: Nucleotide Excision Repair
+XRCC2	XRCC3	0.35	shared pathway: Homologous Recombination Repair
+XRCC4	XRCC5	0.35	shared pathway: Non-Homologous End Joining
+XRCC4	XRCC6	0.35	shared pathway: Non-Homologous End Joining
+XRCC5	XRCC6	0.99	curated high-confidence functional association

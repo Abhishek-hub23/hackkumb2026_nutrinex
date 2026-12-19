@@ -1,0 +1,69 @@
+signature	proposed_etiology	dna_repair_defect	treatment_exposure	source
+SBS1	Spontaneous deamination of 5-methylcytosine (clock-like)			COSMIC Mutational Signatures v3.4
+SBS10a	Polymerase epsilon exonuclease domain mutations	polymerase proofreading deficiency		COSMIC Mutational Signatures v3.4
+SBS10b	Polymerase epsilon exonuclease domain mutations	polymerase proofreading deficiency		COSMIC Mutational Signatures v3.4
+SBS10c	Defective POLD1 proofreading	polymerase proofreading deficiency		COSMIC Mutational Signatures v3.4
+SBS10d	Defective POLD1 proofreading	polymerase proofreading deficiency		COSMIC Mutational Signatures v3.4
+SBS11	Prior treatment with the alkylating agent temozolomide		temozolomide	COSMIC Mutational Signatures v3.4
+SBS12	Unknown			COSMIC Mutational Signatures v3.4
+SBS13	APOBEC cytidine deaminase activity			COSMIC Mutational Signatures v3.4
+SBS14	Concurrent polymerase epsilon mutation and defective mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS15	Defective DNA mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS16	Unknown			COSMIC Mutational Signatures v3.4
+SBS17a	Unknown			COSMIC Mutational Signatures v3.4
+SBS17b	Unknown; reported after 5-fluorouracil chemotherapy		possible 5-fluorouracil	COSMIC Mutational Signatures v3.4
+SBS18	Damage by reactive oxygen species			COSMIC Mutational Signatures v3.4
+SBS19	Unknown			COSMIC Mutational Signatures v3.4
+SBS2	APOBEC cytidine deaminase activity			COSMIC Mutational Signatures v3.4
+SBS20	Concurrent POLD1 mutation and defective mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS21	Defective DNA mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS22a	Aristolochic acid exposure			COSMIC Mutational Signatures v3.4
+SBS22b	Aristolochic acid exposure			COSMIC Mutational Signatures v3.4
+SBS23	Unknown			COSMIC Mutational Signatures v3.4
+SBS24	Aflatoxin exposure			COSMIC Mutational Signatures v3.4
+SBS25	Prior chemotherapy treatment		chemotherapy (unspecified)	COSMIC Mutational Signatures v3.4
+SBS26	Defective DNA mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS28	Unknown			COSMIC Mutational Signatures v3.4
+SBS29	Tobacco chewing			COSMIC Mutational Signatures v3.4
+SBS3	Defective homologous recombination DNA damage repair	homologous recombination deficiency		COSMIC Mutational Signatures v3.4
+SBS30	Defective base excision repair due to NTHL1 mutations	base excision repair deficiency		COSMIC Mutational Signatures v3.4
+SBS31	Platinum chemotherapy treatment		platinum	COSMIC Mutational Signatures v3.4
+SBS32	Azathioprine treatment		azathioprine	COSMIC Mutational Signatures v3.4
+SBS33	Unknown			COSMIC Mutational Signatures v3.4
+SBS34	Unknown			COSMIC Mutational Signatures v3.4
+SBS35	Platinum chemotherapy treatment		platinum	COSMIC Mutational Signatures v3.4
+SBS36	Defective base excision repair due to MUTYH mutations	base excision repair deficiency		COSMIC Mutational Signatures v3.4
+SBS37	Unknown			COSMIC Mutational Signatures v3.4
+SBS38	Indirect effect of ultraviolet light			COSMIC Mutational Signatures v3.4
+SBS39	Unknown			COSMIC Mutational Signatures v3.4
+SBS4	Tobacco smoking			COSMIC Mutational Signatures v3.4
+SBS40	Unknown			COSMIC Mutational Signatures v3.4
+SBS40a	Unknown			COSMIC Mutational Signatures v3.4
+SBS40b	Unknown			COSMIC Mutational Signatures v3.4
+SBS40c	Unknown			COSMIC Mutational Signatures v3.4
+SBS41	Unknown			COSMIC Mutational Signatures v3.4
+SBS42	Haloalkane exposure			COSMIC Mutational Signatures v3.4
+SBS44	Defective DNA mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS5	Unknown, clock-like			COSMIC Mutational Signatures v3.4
+SBS6	Defective DNA mismatch repair	mismatch repair deficiency		COSMIC Mutational Signatures v3.4
+SBS7a	Ultraviolet light exposure			COSMIC Mutational Signatures v3.4
+SBS7b	Ultraviolet light exposure			COSMIC Mutational Signatures v3.4
+SBS7c	Ultraviolet light exposure			COSMIC Mutational Signatures v3.4
+SBS7d	Ultraviolet light exposure			COSMIC Mutational Signatures v3.4
+SBS8	Unknown			COSMIC Mutational Signatures v3.4
+SBS84	Activity of activation-induced cytidine deaminase (AID)			COSMIC Mutational Signatures v3.4
+SBS85	Indirect effect of AID activity			COSMIC Mutational Signatures v3.4
+SBS86	Unknown chemotherapy treatment		chemotherapy (unspecified)	COSMIC Mutational Signatures v3.4
+SBS87	Thiopurine chemotherapy treatment		thiopurine	COSMIC Mutational Signatures v3.4
+SBS88	Colibactin exposure (pks+ E. coli)			COSMIC Mutational Signatures v3.4
+SBS89	Unknown			COSMIC Mutational Signatures v3.4
+SBS9	Polymerase eta somatic hypermutation activity			COSMIC Mutational Signatures v3.4
+SBS90	Duocarmycin exposure		duocarmycin	COSMIC Mutational Signatures v3.4
+SBS91	Unknown			COSMIC Mutational Signatures v3.4
+SBS92	Tobacco smoking			COSMIC Mutational Signatures v3.4
+SBS93	Unknown			COSMIC Mutational Signatures v3.4
+SBS94	Unknown			COSMIC Mutational Signatures v3.4
+SBS96	Unknown			COSMIC Mutational Signatures v3.4
+SBS97	Unknown			COSMIC Mutational Signatures v3.4
+SBS98	Unknown			COSMIC Mutational Signatures v3.4
+SBS99	Unknown			COSMIC Mutational Signatures v3.4

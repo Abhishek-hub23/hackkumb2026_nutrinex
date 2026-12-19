@@ -52,3 +52,9 @@ add endpoints B2, B3, B4 and B6, then change one line in `src/care/index.ts`.
 
 The food catalogue, its cautions and the grapefruit drug list are a starting point and have not been reviewed by a
 clinician or dietitian. A doctor must approve each food before a patient sees it.
+
+## One address, no Node
+
+The engine serves the built app itself: `uvicorn app.main:app --port 8000`, then open
+http://localhost:8000. The earlier board is at `/classic`. After changing anything in `src/`,
+run `npm run build` and commit `dist/`, or port 8000 keeps showing the previous build.

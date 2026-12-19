@@ -1,0 +1,62 @@
+{
+  "cohort_provenance": "real cohort from /home/user/nutrinex/data/cohorts (1600 samples, 8 cancer types) -- TCGA PanCancer Atlas via cBioPortal",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "blocks": [
+    {
+      "block": "baseline_top10_genes_only",
+      "blind_auroc_mean": 0.8048392857142856,
+      "blind_auroc_sd": 0.011000281279016231,
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "block": "signatures_only",
+      "blind_auroc_mean": 0.897049107142857,
+      "blind_auroc_sd": 0.006805717550292732,
+      "delta_vs_baseline": 0.09220982142857137
+    },
+    {
+      "block": "pathways_only",
+      "blind_auroc_mean": 0.7997455357142857,
+      "blind_auroc_sd": 0.008076351704320578,
+      "delta_vs_baseline": -0.005093749999999897
+    },
+    {
+      "block": "burden_only",
+      "blind_auroc_mean": 0.6764676339285715,
+      "blind_auroc_sd": 0.01705621641499803,
+      "delta_vs_baseline": -0.1283716517857142
+    },
+    {
+      "block": "signatures_plus_burden",
+      "blind_auroc_mean": 0.9161339285714286,
+      "blind_auroc_sd": 0.009184934521377372,
+      "delta_vs_baseline": 0.11129464285714297
+    },
+    {
+      "block": "pathways_plus_burden",
+      "blind_auroc_mean": 0.8271372767857142,
+      "blind_auroc_sd": 0.009773243201974929,
+      "delta_vs_baseline": 0.022297991071428602
+    },
+    {
+      "block": "signatures_plus_pathways",
+      "blind_auroc_mean": 0.9254787946428571,
+      "blind_auroc_sd": 0.009682048231443377,
+      "delta_vs_baseline": 0.12063950892857145
+    },
+    {
+      "block": "full_model",
+      "blind_auroc_mean": 0.9309888392857143,
+      "blind_auroc_sd": 0.006401911018150053,
+      "delta_vs_baseline": 0.12614955357142865
+    }
+  ],
+  "cost_of_dropping_pathways": 0.014854910714285685,
+  "cost_of_dropping_signatures": 0.10385156250000005
+}

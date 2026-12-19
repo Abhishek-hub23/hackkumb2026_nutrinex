@@ -10,7 +10,7 @@ void self.skipWaiting();
 clientsClaim();
 cleanupOutdatedCaches();
 precacheAndRoute(self.__WB_MANIFEST);
-if (import.meta.env.PROD) registerRoute(new NavigationRoute(createHandlerBoundToURL("index.html"), { denylist: [/^\/api/] }));
+if (import.meta.env.PROD) registerRoute(new NavigationRoute(createHandlerBoundToURL("index.html"), { allowlist: [/^\/$/, /^\/(doctor|patient)(\/|$)/] }));
 
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();

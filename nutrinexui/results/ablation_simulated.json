@@ -1,0 +1,62 @@
+{
+  "cohort_provenance": "simulated cohort (320 samples, 8 subtypes, seed=42)",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "blocks": [
+    {
+      "block": "baseline_top10_genes_only",
+      "blind_auroc_mean": 0.792771093809334,
+      "blind_auroc_sd": 0.029289806253575697,
+      "delta_vs_baseline": 0.0
+    },
+    {
+      "block": "signatures_only",
+      "blind_auroc_mean": 0.9273598828985342,
+      "blind_auroc_sd": 0.01599654920911971,
+      "delta_vs_baseline": 0.13458878908920024
+    },
+    {
+      "block": "pathways_only",
+      "blind_auroc_mean": 0.8047056027853724,
+      "blind_auroc_sd": 0.024857086249474695,
+      "delta_vs_baseline": 0.011934508976038427
+    },
+    {
+      "block": "burden_only",
+      "blind_auroc_mean": 0.730008517387218,
+      "blind_auroc_sd": 0.030920608634237196,
+      "delta_vs_baseline": -0.06276257642211602
+    },
+    {
+      "block": "signatures_plus_burden",
+      "blind_auroc_mean": 0.927388855661882,
+      "blind_auroc_sd": 0.012706983585398474,
+      "delta_vs_baseline": 0.13461776185254803
+    },
+    {
+      "block": "pathways_plus_burden",
+      "blind_auroc_mean": 0.8273087696751347,
+      "blind_auroc_sd": 0.030302808439965384,
+      "delta_vs_baseline": 0.0345376758658007
+    },
+    {
+      "block": "signatures_plus_pathways",
+      "blind_auroc_mean": 0.9339395660078227,
+      "blind_auroc_sd": 0.015917473370053194,
+      "delta_vs_baseline": 0.14116847219848871
+    },
+    {
+      "block": "full_model",
+      "blind_auroc_mean": 0.9336671164179388,
+      "blind_auroc_sd": 0.013696738373834295,
+      "delta_vs_baseline": 0.1408960226086048
+    }
+  ],
+  "cost_of_dropping_pathways": 0.006278260756056753,
+  "cost_of_dropping_signatures": 0.10635834674280409
+}

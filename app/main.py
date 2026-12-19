@@ -14,6 +14,7 @@ import os
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.staticfiles import StaticFiles
 
 from app.config import REPO_ROOT, SEED
 from app.evidence.lookup import load_evidence
@@ -56,14 +57,74 @@ STATIC_DIR = REPO_ROOT / "app" / "static"
 DEMO_DIR = REPO_ROOT / "demo"
 
 
-@app.get("/")
+class ApiPrefix:
+    """Let the React app call /api/... on this same server, as it does through
+    its development proxy. /api/health and /health reach the same route."""
+
+    def __init__(self, inner):
+        self.inner = inner
+
+    async def __call__(self, scope, receive, send):
+        if scope["type"] == "http" and scope["path"].startswith("/api/"):
+            scope = {**scope, "path": scope["path"][4:], "raw_path": scope["path"][4:].encode()}
+        await self.inner(scope, receive, send)
+
+
+app.add_middleware(ApiPrefix)
+
+# The built React app (cd frontend && npm run build).
+UI_DIR = REPO_ROOT / "frontend" / "dist"
+
+
+def _ui(name: str, media_type: str) -> FileResponse:
+    path = UI_DIR / name
+    if not path.is_file():
+        raise HTTPException(404, "The interface has not been built. Run: cd frontend && npm run build")
+    # Always revalidated, so a new build shows on the next load.
+    return FileResponse(path, media_type=media_type, headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/", include_in_schema=False)
 def root():
-    """Serve the built-in board. The React frontend replaces this; until then
-    there is still something a judge can click."""
+    """Serve the React interface, or the built-in board when it is not built."""
+    if (UI_DIR / "index.html").is_file():
+        return _ui("index.html", "text/html")
+    return classic_board()
+
+
+@app.get("/classic", include_in_schema=False)
+def classic_board():
+    """The earlier single-file board."""
     index = STATIC_DIR / "dashboard.html"
     if index.exists():
         return FileResponse(index, media_type="text/html")
     return RedirectResponse("/api")
+
+
+@app.get("/doctor", include_in_schema=False)
+@app.get("/doctor/{page:path}", include_in_schema=False)
+@app.get("/patient", include_in_schema=False)
+@app.get("/patient/{page:path}", include_in_schema=False)
+def interface_page(page: str = ""):
+    return _ui("index.html", "text/html")
+
+
+@app.get("/sw.js", include_in_schema=False)
+def ui_worker():
+    return _ui("sw.js", "text/javascript")
+
+
+@app.get("/manifest.webmanifest", include_in_schema=False)
+def ui_manifest():
+    return _ui("manifest.webmanifest", "application/manifest+json")
+
+
+@app.get("/icon.svg", include_in_schema=False)
+def ui_icon():
+    return _ui("icon.svg", "image/svg+xml")
+
+
+app.mount("/assets", StaticFiles(directory=UI_DIR / "assets", check_dir=False), name="assets")
 
 
 @app.get("/api")

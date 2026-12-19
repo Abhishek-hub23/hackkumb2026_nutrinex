@@ -1,0 +1,1404 @@
+{
+  "nutrinex_version": "1.0.0",
+  "seed": 42,
+  "input_quality": {
+    "status": "ok",
+    "verdict": "The file passed every input check. The full read-out below stands on its own.",
+    "signatures_reportable": true,
+    "n_failed": 0,
+    "n_warnings": 0,
+    "blocking_reasons": [],
+    "checks": [
+      {
+        "check": "variants_parsed",
+        "label": "Variants read from the file",
+        "status": "pass",
+        "detail": "2400 variants read.",
+        "value": 2400
+      },
+      {
+        "check": "row_integrity",
+        "label": "Rows that parsed cleanly",
+        "status": "pass",
+        "detail": "All 2400 rows parsed.",
+        "value": 0.0
+      },
+      {
+        "check": "genomic_coordinates",
+        "label": "Positions match a human reference build",
+        "status": "pass",
+        "detail": "Reference alleles agree with GRCh37 at 100% of 297 checked positions.",
+        "value": 1.0
+      },
+      {
+        "check": "single_tumour",
+        "label": "One tumour per file",
+        "status": "pass",
+        "detail": "A single tumour sample.",
+        "value": 1
+      },
+      {
+        "check": "substitutions",
+        "label": "Substitutions available to profile",
+        "status": "pass",
+        "detail": "2400 substitutions.",
+        "value": 2400
+      },
+      {
+        "check": "trinucleotide_context",
+        "label": "Trinucleotide context",
+        "status": "pass",
+        "detail": "Full 96-channel context for 2400 of 2400 substitutions.",
+        "value": 2400
+      },
+      {
+        "check": "signature_identifiability",
+        "label": "Mutations classified",
+        "status": "pass",
+        "detail": "2400 classified mutations.",
+        "value": 2400
+      },
+      {
+        "check": "catalogue_fit",
+        "label": "COSMIC catalogue explains the profile",
+        "status": "pass",
+        "detail": "Reconstruction cosine 0.992.",
+        "value": 0.9916
+      },
+      {
+        "check": "allele_fractions",
+        "label": "Variant allele fractions",
+        "status": "pass",
+        "detail": "2400 variants carry a usable VAF.",
+        "value": 2400
+      }
+    ],
+    "thresholds": {
+      "min_variants": 5,
+      "max_unusable_row_fraction": 0.5,
+      "min_reference_agreement": 0.8,
+      "min_mutations_for_signature_readout": 30,
+      "min_reconstruction_cosine": 0.8
+    }
+  },
+  "input": {
+    "filename": "stage_unseen.maf",
+    "detected_format": "MAF",
+    "sample_ids": [
+      "STAGE-UNSEEN-01"
+    ],
+    "n_variants": 2400,
+    "n_snvs": 2400,
+    "n_indels": 0,
+    "n_snvs_with_trinucleotide_context": 2400,
+    "n_variants_with_vaf": 2400
+  },
+  "headline_findings": [
+    {
+      "kind": "dna_repair_deficiency",
+      "headline": "Homologous recombination deficiency detected: SBS3 carries 16% of the mutation burden.",
+      "detail": "SBS3 proposed aetiology: Defective homologous recombination DNA damage repair. This is a functional readout of the defect and does not require a pathogenic variant to have been called in any single gene.",
+      "evidence": "COSMIC Mutational Signatures v3.4"
+    },
+    {
+      "kind": "low_ccf_resistant_branch",
+      "headline": "Low-fraction branch subclone at CCF 0.10 (233 mutations).",
+      "detail": "A subclone present in a minority of tumour cells is the reservoir that expands under therapy. Driver genes in this clone: BRCA2",
+      "evidence": "Copy-number-corrected CCF clustering, purity 0.86 (estimated from VAF distribution (clonal peak 0.430))."
+    },
+    {
+      "kind": "pathway_disruption",
+      "headline": "Fanconi Anaemia Pathway is disrupted beyond chance (z = 7.41, p = 0.005).",
+      "detail": "17 of 17 pathway members are mutated: BRCA2, BRIP1, ERCC4, FANCA, FANCB, FANCC, FANCD2, FANCE .... Network propagation also implicates no further genes, which carry no mutation themselves.",
+      "evidence": "Reactome pathway membership, permutation null over 200 draws"
+    },
+    {
+      "kind": "grounded_therapy",
+      "headline": "Olaparib has level-A sensitivity evidence for this tumour's BRCA2 finding.",
+      "detail": "Same randomised phase III cohort; covers germline BRCA2 as well as BRCA1.",
+      "evidence": "Robson ME et al. OlympiAD extended follow-up for overall survival and safety. Eur J Cancer 2023;184:39-47."
+    }
+  ],
+  "signatures": {
+    "reportable": true,
+    "not_reportable_reason": null,
+    "resolution": "SBS96",
+    "reference_catalogue": "COSMIC_v3.4_SBS_GRCh37",
+    "candidate_signatures": 67,
+    "mutations_classified": 2400,
+    "reconstruction_cosine_similarity": 0.9916,
+    "sbs": [
+      {
+        "signature": "SBS18",
+        "weight": 0.2873,
+        "mutations_attributed": 689.5,
+        "proposed_etiology": "Damage by reactive oxygen species",
+        "dna_repair_defect": null,
+        "treatment_exposure": null,
+        "bootstrap_stability": 1.0,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS5",
+        "weight": 0.2503,
+        "mutations_attributed": 600.7,
+        "proposed_etiology": "Unknown, clock-like",
+        "dna_repair_defect": null,
+        "treatment_exposure": null,
+        "bootstrap_stability": 0.9,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS3",
+        "weight": 0.1584,
+        "mutations_attributed": 380.1,
+        "proposed_etiology": "Defective homologous recombination DNA damage repair",
+        "dna_repair_defect": "homologous recombination deficiency",
+        "treatment_exposure": null,
+        "bootstrap_stability": 0.85,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS1",
+        "weight": 0.1453,
+        "mutations_attributed": 348.7,
+        "proposed_etiology": "Spontaneous deamination of 5-methylcytosine (clock-like)",
+        "dna_repair_defect": null,
+        "treatment_exposure": null,
+        "bootstrap_stability": 1.0,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS40a",
+        "weight": 0.0932,
+        "mutations_attributed": 223.7,
+        "proposed_etiology": "Unknown",
+        "dna_repair_defect": null,
+        "treatment_exposure": null,
+        "bootstrap_stability": 0.4,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS29",
+        "weight": 0.0536,
+        "mutations_attributed": 128.5,
+        "proposed_etiology": "Tobacco chewing",
+        "dna_repair_defect": null,
+        "treatment_exposure": null,
+        "bootstrap_stability": 0.75,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      },
+      {
+        "signature": "SBS10b",
+        "weight": 0.012,
+        "mutations_attributed": 28.7,
+        "proposed_etiology": "Polymerase epsilon exonuclease domain mutations",
+        "dna_repair_defect": "polymerase proofreading deficiency",
+        "treatment_exposure": null,
+        "bootstrap_stability": 0.5,
+        "reference": "COSMIC Mutational Signatures v3.4"
+      }
+    ],
+    "indel": null,
+    "profile_96": {
+      "A[C>A]A": 59.0,
+      "A[C>A]C": 34.0,
+      "A[C>A]G": 5.0,
+      "A[C>A]T": 30.0,
+      "C[C>A]A": 65.0,
+      "C[C>A]C": 39.0,
+      "C[C>A]G": 15.0,
+      "C[C>A]T": 39.0,
+      "G[C>A]A": 108.0,
+      "G[C>A]C": 25.0,
+      "G[C>A]G": 9.0,
+      "G[C>A]T": 77.0,
+      "T[C>A]A": 85.0,
+      "T[C>A]C": 53.0,
+      "T[C>A]G": 10.0,
+      "T[C>A]T": 96.0,
+      "A[C>G]A": 19.0,
+      "A[C>G]C": 13.0,
+      "A[C>G]G": 1.0,
+      "A[C>G]T": 16.0,
+      "C[C>G]A": 16.0,
+      "C[C>G]C": 9.0,
+      "C[C>G]G": 5.0,
+      "C[C>G]T": 19.0,
+      "G[C>G]A": 7.0,
+      "G[C>G]C": 16.0,
+      "G[C>G]G": 2.0,
+      "G[C>G]T": 10.0,
+      "T[C>G]A": 17.0,
+      "T[C>G]C": 20.0,
+      "T[C>G]T": 22.0,
+      "A[C>T]A": 51.0,
+      "A[C>T]C": 21.0,
+      "A[C>T]G": 151.0,
+      "A[C>T]T": 39.0,
+      "C[C>T]A": 29.0,
+      "C[C>T]C": 38.0,
+      "C[C>T]G": 88.0,
+      "C[C>T]T": 27.0,
+      "G[C>T]A": 35.0,
+      "G[C>T]C": 23.0,
+      "G[C>T]G": 93.0,
+      "G[C>T]T": 33.0,
+      "T[C>T]A": 29.0,
+      "T[C>T]C": 42.0,
+      "T[C>T]G": 73.0,
+      "T[C>T]T": 28.0,
+      "A[T>A]A": 11.0,
+      "A[T>A]C": 11.0,
+      "A[T>A]G": 14.0,
+      "A[T>A]T": 19.0,
+      "C[T>A]A": 12.0,
+      "C[T>A]C": 8.0,
+      "C[T>A]G": 8.0,
+      "C[T>A]T": 15.0,
+      "G[T>A]A": 14.0,
+      "G[T>A]C": 9.0,
+      "G[T>A]G": 15.0,
+      "G[T>A]T": 12.0,
+      "T[T>A]A": 15.0,
+      "T[T>A]C": 11.0,
+      "T[T>A]G": 9.0,
+      "T[T>A]T": 16.0,
+      "A[T>C]A": 42.0,
+      "A[T>C]C": 13.0,
+      "A[T>C]G": 33.0,
+      "A[T>C]T": 40.0,
+      "C[T>C]A": 13.0,
+      "C[T>C]C": 21.0,
+      "C[T>C]G": 12.0,
+      "C[T>C]T": 20.0,
+      "G[T>C]A": 10.0,
+      "G[T>C]C": 7.0,
+      "G[T>C]G": 14.0,
+      "G[T>C]T": 18.0,
+      "T[T>C]A": 18.0,
+      "T[T>C]C": 11.0,
+      "T[T>C]G": 12.0,
+      "T[T>C]T": 24.0,
+      "A[T>G]A": 4.0,
+      "A[T>G]C": 5.0,
+      "A[T>G]G": 13.0,
+      "A[T>G]T": 14.0,
+      "C[T>G]A": 3.0,
+      "C[T>G]C": 9.0,
+      "C[T>G]G": 8.0,
+      "C[T>G]T": 17.0,
+      "G[T>G]A": 7.0,
+      "G[T>G]C": 1.0,
+      "G[T>G]G": 12.0,
+      "G[T>G]T": 6.0,
+      "T[T>G]A": 6.0,
+      "T[T>G]C": 6.0,
+      "T[T>G]G": 12.0,
+      "T[T>G]T": 29.0
+    }
+  },
+  "clonal_evolution": {
+    "purity": 0.86,
+    "purity_source": "estimated from VAF distribution (clonal peak 0.430)",
+    "n_clones": 3,
+    "clones": [
+      {
+        "clone_id": 0,
+        "label": "Trunk (founding clone, CCF 0.90)",
+        "role": "trunk",
+        "parent": null,
+        "ccf": 0.8977,
+        "ccf_sd": 0.0943,
+        "n_mutations": 1489,
+        "genes": [
+          "ABCA13",
+          "ABRAXAS1",
+          "ACTB",
+          "ADGRV1",
+          "AHNAK2",
+          "ALB",
+          "ANK2",
+          "ANK3",
+          "APOB",
+          "ATM",
+          "ATR",
+          "BARD1",
+          "BLM",
+          "BRCA1",
+          "BRIP1",
+          "CACNA1E",
+          "CHEK1",
+          "CHEK2",
+          "CLSPN",
+          "CNTNAP2",
+          "CNTNAP5",
+          "COL11A1",
+          "COL22A1",
+          "COL6A3",
+          "CSMD1",
+          "CSMD3",
+          "DMD",
+          "DNAH11",
+          "DNAH17",
+          "DNAH5",
+          "DNAH8",
+          "DST",
+          "EEF1A1",
+          "ERCC4",
+          "FANCA",
+          "FANCB",
+          "FANCC",
+          "FANCD2",
+          "FANCE",
+          "FANCF"
+        ],
+        "driver_genes": [
+          "BRCA1"
+        ],
+        "signature_weights": {
+          "SBS18": 0.3201,
+          "SBS5": 0.2065,
+          "SBS3": 0.1934,
+          "SBS1": 0.1392
+        }
+      },
+      {
+        "clone_id": 1,
+        "label": "Branch subclone 1 (low CCF 0.47)",
+        "role": "branch",
+        "parent": 0,
+        "ccf": 0.4715,
+        "ccf_sd": 0.084,
+        "n_mutations": 678,
+        "genes": [
+          "ABCA13",
+          "ABRAXAS1",
+          "ACTB",
+          "ADGRV1",
+          "AHNAK2",
+          "ALB",
+          "ANK2",
+          "ANK3",
+          "APOB",
+          "ATM",
+          "BLM",
+          "BRCA1",
+          "BRCA2",
+          "CACNA1E",
+          "CHEK1",
+          "CHEK2",
+          "CLSPN",
+          "CNTNAP2",
+          "CNTNAP5",
+          "COL11A1",
+          "COL22A1",
+          "COL6A3",
+          "CSMD1",
+          "CSMD3",
+          "DMD",
+          "DNAH11",
+          "DNAH17",
+          "DNAH5",
+          "DNAH8",
+          "DST",
+          "EEF1A1",
+          "FANCA",
+          "FANCD2",
+          "FANCE",
+          "FANCF",
+          "FANCI",
+          "FANCL",
+          "FANCM",
+          "FAT1",
+          "FAT3"
+        ],
+        "driver_genes": [
+          "BRCA1",
+          "BRCA2"
+        ],
+        "signature_weights": {
+          "SBS5": 0.2973,
+          "SBS18": 0.2693,
+          "SBS1": 0.1456,
+          "SBS89": 0.1118
+        }
+      },
+      {
+        "clone_id": 2,
+        "label": "Branch subclone 2 (low CCF 0.10)",
+        "role": "branch",
+        "parent": 1,
+        "ccf": 0.0988,
+        "ccf_sd": 0.0407,
+        "n_mutations": 233,
+        "genes": [
+          "ABCA13",
+          "ACTB",
+          "ADGRV1",
+          "AHNAK2",
+          "ALB",
+          "ANK2",
+          "ANK3",
+          "APOB",
+          "ATM",
+          "ATR",
+          "BLM",
+          "BRCA2",
+          "CACNA1E",
+          "CHEK1",
+          "CLSPN",
+          "CNTNAP2",
+          "CNTNAP5",
+          "COL11A1",
+          "COL22A1",
+          "CSMD1",
+          "CSMD3",
+          "DMD",
+          "DNAH11",
+          "DNAH17",
+          "DNAH5",
+          "DNAH8",
+          "DST",
+          "FANCL",
+          "FAT1",
+          "FAT4",
+          "FBN1",
+          "FBN2",
+          "FLG",
+          "FLG2",
+          "GAPDH",
+          "GOLGA6L2",
+          "GRIN2A",
+          "GRIN2B",
+          "HMCN1",
+          "KCNQ3"
+        ],
+        "driver_genes": [
+          "BRCA2"
+        ],
+        "signature_weights": {
+          "SBS5": 0.2874,
+          "SBS18": 0.2081,
+          "SBS29": 0.1632,
+          "SBS1": 0.1337
+        }
+      }
+    ],
+    "tree_edges": [
+      {
+        "parent": null,
+        "child": 0
+      },
+      {
+        "parent": 0,
+        "child": 1
+      },
+      {
+        "parent": 1,
+        "child": 2
+      }
+    ],
+    "fishplot": {
+      "timepoints": [
+        "diagnosis",
+        "under_therapy_projected"
+      ],
+      "series": [
+        {
+          "clone_id": 0,
+          "label": "Trunk (founding clone, CCF 0.90)",
+          "role": "trunk",
+          "parent": null,
+          "n_mutations": 1489,
+          "driver_genes": [
+            "BRCA1"
+          ],
+          "fractions": [
+            0.8977,
+            0.1616
+          ]
+        },
+        {
+          "clone_id": 1,
+          "label": "Branch subclone 1 (low CCF 0.47)",
+          "role": "branch",
+          "parent": 0,
+          "n_mutations": 678,
+          "driver_genes": [
+            "BRCA1",
+            "BRCA2"
+          ],
+          "fractions": [
+            0.4715,
+            0.95
+          ]
+        },
+        {
+          "clone_id": 2,
+          "label": "Branch subclone 2 (low CCF 0.10)",
+          "role": "branch",
+          "parent": 1,
+          "n_mutations": 233,
+          "driver_genes": [
+            "BRCA2"
+          ],
+          "fractions": [
+            0.0988,
+            0.4662
+          ]
+        }
+      ],
+      "children": {
+        "None": [
+          0
+        ],
+        "0": [
+          1
+        ],
+        "1": [
+          2
+        ]
+      },
+      "note": "Fractions are cancer cell fractions, not VAFs. The projected timepoint is a model of therapy response, not an observation."
+    },
+    "seed": 42,
+    "warnings": []
+  },
+  "pathways": {
+    "method": "random-walk-with-restart over a curated protein interaction graph, aggregated per pathway and compared against a degree-preserving permutation null",
+    "restart_probability": 0.4,
+    "n_permutations": 200,
+    "seed": 42,
+    "genes_matched_to_graph": 147,
+    "genes_not_in_graph": 75,
+    "genes_not_in_graph_examples": [
+      "ABCA13",
+      "ACTB",
+      "ADGRV1",
+      "AHNAK2",
+      "ALB",
+      "ANK2",
+      "ANK3",
+      "APOB",
+      "CACNA1E",
+      "CNTNAP2"
+    ],
+    "pathways": [
+      {
+        "pathway": "Fanconi Anaemia Pathway",
+        "disruption_score": 0.02475,
+        "z_score": 7.413,
+        "p_value": 0.005,
+        "genes_in_pathway": 17,
+        "mutated_genes_in_pathway": 17,
+        "mutated_genes": [
+          "BRCA2",
+          "BRIP1",
+          "ERCC4",
+          "FANCA",
+          "FANCB",
+          "FANCC",
+          "FANCD2",
+          "FANCE",
+          "FANCF",
+          "FANCG",
+          "FANCI",
+          "FANCL",
+          "FANCM",
+          "PALB2",
+          "RAD51C",
+          "SLX4",
+          "UBE2T"
+        ],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 1.0
+      },
+      {
+        "pathway": "Homologous Recombination Repair",
+        "disruption_score": 0.02436,
+        "z_score": 6.744,
+        "p_value": 0.005,
+        "genes_in_pathway": 22,
+        "mutated_genes_in_pathway": 20,
+        "mutated_genes": [
+          "ABRAXAS1",
+          "BARD1",
+          "BLM",
+          "BRCA1",
+          "BRCA2",
+          "BRIP1",
+          "MRE11",
+          "NBN",
+          "PALB2",
+          "RAD50",
+          "RAD51",
+          "RAD51B",
+          "RAD51C",
+          "RAD51D",
+          "RAD52",
+          "RAD54L",
+          "RBBP8",
+          "WRN",
+          "XRCC2",
+          "XRCC3"
+        ],
+        "implicated_by_propagation": [
+          "EME1",
+          "GEN1"
+        ],
+        "fraction_directly_hit": 0.9091
+      },
+      {
+        "pathway": "Nucleotide Excision Repair",
+        "disruption_score": 0.00277,
+        "z_score": 3.948,
+        "p_value": 0.005,
+        "genes_in_pathway": 14,
+        "mutated_genes_in_pathway": 1,
+        "mutated_genes": [
+          "ERCC4"
+        ],
+        "implicated_by_propagation": [
+          "ERCC1",
+          "ERCC2",
+          "GTF2H1",
+          "XPA",
+          "RPA1",
+          "XPC",
+          "DDB2",
+          "CETN2",
+          "DDB1",
+          "ERCC6",
+          "ERCC3",
+          "ERCC5"
+        ],
+        "fraction_directly_hit": 0.0714
+      },
+      {
+        "pathway": "WNT Signalling",
+        "disruption_score": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0,
+        "genes_in_pathway": 13,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "TGF-Beta Signalling",
+        "disruption_score": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0,
+        "genes_in_pathway": 10,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "Hypoxia and Angiogenesis",
+        "disruption_score": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0,
+        "genes_in_pathway": 10,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "Oxidative Stress Response",
+        "disruption_score": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0,
+        "genes_in_pathway": 10,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "Hormone Receptor Signalling",
+        "disruption_score": 0.0,
+        "z_score": 0.0,
+        "p_value": 1.0,
+        "genes_in_pathway": 10,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "DNA Damage Checkpoint Signalling",
+        "disruption_score": 0.0088,
+        "z_score": -0.853,
+        "p_value": 0.8358,
+        "genes_in_pathway": 17,
+        "mutated_genes_in_pathway": 6,
+        "mutated_genes": [
+          "ATM",
+          "ATR",
+          "CHEK1",
+          "CHEK2",
+          "CLSPN",
+          "TOPBP1"
+        ],
+        "implicated_by_propagation": [
+          "TP53",
+          "CDKN1A",
+          "MDM2",
+          "MDM4",
+          "PPM1D",
+          "CDC25A",
+          "CDC25C",
+          "HUS1",
+          "RAD17",
+          "RAD9A",
+          "WEE1"
+        ],
+        "fraction_directly_hit": 0.3529
+      },
+      {
+        "pathway": "NOTCH Signalling",
+        "disruption_score": 0.0,
+        "z_score": -1.037,
+        "p_value": 1.0,
+        "genes_in_pathway": 14,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "Cell Cycle G1/S Checkpoint",
+        "disruption_score": 5e-05,
+        "z_score": -1.131,
+        "p_value": 0.9303,
+        "genes_in_pathway": 13,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [
+          "CDK2",
+          "CDK4",
+          "CCND1",
+          "RB1",
+          "E2F1",
+          "CDK6",
+          "CDKN2A",
+          "CCNE1",
+          "CDKN1B",
+          "CDKN2B",
+          "E2F3",
+          "MYC"
+        ],
+        "fraction_directly_hit": 0.0
+      },
+      {
+        "pathway": "Apoptosis Regulation",
+        "disruption_score": 0.00021,
+        "z_score": -1.176,
+        "p_value": 0.9652,
+        "genes_in_pathway": 15,
+        "mutated_genes_in_pathway": 0,
+        "mutated_genes": [],
+        "implicated_by_propagation": [
+          "BAX",
+          "BCL2",
+          "CASP9",
+          "BAK1",
+          "APAF1",
+          "CASP8",
+          "BID",
+          "CASP3",
+          "BCL2L1",
+          "MCL1",
+          "BIRC5",
+          "CFLAR"
+        ],
+        "fraction_directly_hit": 0.0
+      }
+    ],
+    "significant_pathways": [
+      "Fanconi Anaemia Pathway",
+      "Homologous Recombination Repair",
+      "Nucleotide Excision Repair"
+    ],
+    "top_propagated_genes": [
+      {
+        "gene": "PALB2",
+        "score": 0.03729
+      },
+      {
+        "gene": "RAD51C",
+        "score": 0.03711
+      },
+      {
+        "gene": "BRCA2",
+        "score": 0.03452
+      },
+      {
+        "gene": "BRIP1",
+        "score": 0.03234
+      },
+      {
+        "gene": "BRCA1",
+        "score": 0.03009
+      },
+      {
+        "gene": "FANCD2",
+        "score": 0.02788
+      },
+      {
+        "gene": "RAD50",
+        "score": 0.0262
+      },
+      {
+        "gene": "MRE11",
+        "score": 0.02601
+      },
+      {
+        "gene": "RAD51",
+        "score": 0.02451
+      },
+      {
+        "gene": "RAD52",
+        "score": 0.02417
+      },
+      {
+        "gene": "ERCC4",
+        "score": 0.02415
+      },
+      {
+        "gene": "BARD1",
+        "score": 0.02413
+      },
+      {
+        "gene": "RAD51B",
+        "score": 0.02397
+      },
+      {
+        "gene": "FANCI",
+        "score": 0.02355
+      },
+      {
+        "gene": "FANCA",
+        "score": 0.02339
+      },
+      {
+        "gene": "FANCG",
+        "score": 0.02302
+      },
+      {
+        "gene": "BLM",
+        "score": 0.02291
+      },
+      {
+        "gene": "XRCC3",
+        "score": 0.02291
+      },
+      {
+        "gene": "SLX4",
+        "score": 0.02274
+      },
+      {
+        "gene": "RAD51D",
+        "score": 0.02199
+      }
+    ]
+  },
+  "oncology_board": {
+    "grounding_policy": "Every therapy named below comes from a row in the bundled evidence table, reproduced with its citation. NutriNex has no code path that can name a therapy without a matching row. Where no row matches, the board says so instead of suggesting anything.",
+    "corroboration_policy": "A therapy claim that rests on a DNA-repair pathway being broken is only promoted to a supported therapy when the mutational signature profile agrees that the pathway has actually failed. Grounded but uncorroborated gene calls are listed separately, with the reason, rather than recommended.",
+    "evidence_table": {
+      "file": "therapy_evidence.tsv",
+      "total_rows": 31,
+      "source_databases": [
+        "COSMIC/PubMed",
+        "PubMed",
+        "PubMed/AURA3",
+        "PubMed/BRIM-3",
+        "PubMed/CodeBreaK100",
+        "PubMed/KEYNOTE-158",
+        "PubMed/OlympiAD",
+        "PubMed/PACE",
+        "PubMed/PRIME",
+        "PubMed/SOLAR-1"
+      ],
+      "rows_matched_by_this_tumour": 2,
+      "rows_corroborated": 2,
+      "rows_uncorroborated": 0
+    },
+    "supported_therapies": [
+      {
+        "drug": "Olaparib",
+        "direction": "sensitivity",
+        "best_evidence_level": "A",
+        "n_supporting_biomarkers": 2,
+        "signature_corroborated": true,
+        "clones_involved": [
+          2
+        ],
+        "biomarkers": [
+          {
+            "evidence_id": "NX-EV-002",
+            "drug": "Olaparib",
+            "direction": "sensitivity",
+            "evidence_level": "A",
+            "biomarker": {
+              "gene_or_signature": "BRCA2",
+              "alteration": "loss-of-function",
+              "alteration_type": "loss_of_function"
+            },
+            "disease_context": "Breast carcinoma (HER2-negative), germline BRCA-mutated",
+            "matched_on": "gene",
+            "matched_value": "BRCA2 loss-of-function",
+            "signature_corroboration": "corroborated",
+            "signature_corroboration_detail": "The mutational signature profile agrees: SBS3 at 15.8%. The pathway really has failed, not just this one gene call.",
+            "supporting_variants": [
+              "4:74270851:A>G"
+            ],
+            "clone_id": 2,
+            "citation": {
+              "source_database": "PubMed/OlympiAD",
+              "reference": "Robson ME et al. OlympiAD extended follow-up for overall survival and safety. Eur J Cancer 2023;184:39-47.",
+              "pmid": "36893711",
+              "doi": "10.1016/j.ejca.2023.01.031",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/36893711/"
+            },
+            "summary": "Same randomised phase III cohort; covers germline BRCA2 as well as BRCA1."
+          },
+          {
+            "evidence_id": "NX-SIG-003",
+            "drug": "Olaparib",
+            "direction": "sensitivity",
+            "evidence_level": "B",
+            "biomarker": {
+              "gene_or_signature": "SBS3",
+              "alteration": "SBS3 homologous-recombination-deficiency signature",
+              "alteration_type": "signature"
+            },
+            "disease_context": "Homologous-recombination-deficient carcinoma",
+            "matched_on": "signature",
+            "matched_value": "SBS3 weight 0.158",
+            "signature_corroboration": "corroborated",
+            "signature_corroboration_detail": "The signature is itself the biomarker: SBS3 carries 15.8% of the mutation burden.",
+            "supporting_variants": [],
+            "clone_id": null,
+            "citation": {
+              "source_database": "COSMIC/PubMed",
+              "reference": "COSMIC Mutational Signatures v3.4, SBS3 (proposed aetiology: defective homologous recombination DNA damage repair). Clinical anchor: Robson ME et al. Eur J Cancer 2023;184:39-47.",
+              "pmid": "36893711",
+              "doi": "10.1016/j.ejca.2023.01.031",
+              "url": "https://pubmed.ncbi.nlm.nih.gov/36893711/"
+            },
+            "summary": "SBS3 is COSMIC's homologous-recombination-deficiency signature. Its presence is a functional readout of HRD even when no single BRCA variant is called, which is exactly the case a hotspot panel misses."
+          }
+        ]
+      }
+    ],
+    "therapies_with_resistance_evidence": [],
+    "unconfirmed_gene_level_findings": [],
+    "prognostic_evidence": [],
+    "n_ungrounded_claims": 0,
+    "disclaimer": "Research and decision-support output. Not a diagnosis and not a treatment recommendation. Every row must be read against the patient's own disease context, which may differ from the disease the cited study enrolled."
+  },
+  "therapy_rotation": {
+    "available": true,
+    "model": {
+      "type": "deterministic logistic clone-competition model",
+      "base_growth_rate_per_cycle": 0.22,
+      "carrying_capacity": 1.0,
+      "cycles_per_drug_before_rotation": 3,
+      "sensitive_kill_rate": 0.55,
+      "resistant_kill_floor": 0.05,
+      "seed": 42,
+      "caveat": "Parameters are fixed model constants, not fitted to patient outcome data. Trajectories illustrate competitive dynamics under the stated model and are not a treatment recommendation."
+    },
+    "drugs_considered": [
+      "Olaparib"
+    ],
+    "drug_grounding": {
+      "Olaparib": [
+        "NX-EV-002",
+        "NX-SIG-003"
+      ]
+    },
+    "recommended_rotation": {
+      "schedule": [
+        "Olaparib"
+      ],
+      "cycles_simulated": 24,
+      "burden_trajectory": [
+        1.0,
+        0.6335,
+        0.4567,
+        0.3549,
+        0.2893,
+        0.2433,
+        0.2088,
+        0.1818,
+        0.1597,
+        0.1413,
+        0.1257,
+        0.1122,
+        0.1005,
+        0.0903,
+        0.0812,
+        0.0732,
+        0.0661,
+        0.0598,
+        0.0541,
+        0.049,
+        0.0444,
+        0.0403,
+        0.0366,
+        0.0333,
+        0.0303
+      ],
+      "per_clone_trajectory": {
+        "0": [
+          0.6115,
+          0.4586,
+          0.3717,
+          0.3121,
+          0.2673,
+          0.2318,
+          0.2028,
+          0.1786,
+          0.158,
+          0.1404,
+          0.1252,
+          0.112,
+          0.1004,
+          0.0902,
+          0.0812,
+          0.0732,
+          0.0661,
+          0.0598,
+          0.0541,
+          0.049,
+          0.0444,
+          0.0403,
+          0.0366,
+          0.0333,
+          0.0303
+        ],
+        "1": [
+          0.3212,
+          0.1445,
+          0.0703,
+          0.0354,
+          0.0182,
+          0.0095,
+          0.005,
+          0.0026,
+          0.0014,
+          0.0007,
+          0.0004,
+          0.0002,
+          0.0001,
+          0.0001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.0673,
+          0.0303,
+          0.0147,
+          0.0074,
+          0.0038,
+          0.002,
+          0.001,
+          0.0006,
+          0.0003,
+          0.0002,
+          0.0001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "time_to_resistance_cycles": null,
+      "final_tumour_burden": 0.0303,
+      "peak_resistant_clone_fraction": 0.0478
+    },
+    "best_monotherapy": {
+      "schedule": [
+        "Olaparib"
+      ],
+      "cycles_simulated": 24,
+      "burden_trajectory": [
+        1.0,
+        0.6335,
+        0.4567,
+        0.3549,
+        0.2893,
+        0.2433,
+        0.2088,
+        0.1818,
+        0.1597,
+        0.1413,
+        0.1257,
+        0.1122,
+        0.1005,
+        0.0903,
+        0.0812,
+        0.0732,
+        0.0661,
+        0.0598,
+        0.0541,
+        0.049,
+        0.0444,
+        0.0403,
+        0.0366,
+        0.0333,
+        0.0303
+      ],
+      "per_clone_trajectory": {
+        "0": [
+          0.6115,
+          0.4586,
+          0.3717,
+          0.3121,
+          0.2673,
+          0.2318,
+          0.2028,
+          0.1786,
+          0.158,
+          0.1404,
+          0.1252,
+          0.112,
+          0.1004,
+          0.0902,
+          0.0812,
+          0.0732,
+          0.0661,
+          0.0598,
+          0.0541,
+          0.049,
+          0.0444,
+          0.0403,
+          0.0366,
+          0.0333,
+          0.0303
+        ],
+        "1": [
+          0.3212,
+          0.1445,
+          0.0703,
+          0.0354,
+          0.0182,
+          0.0095,
+          0.005,
+          0.0026,
+          0.0014,
+          0.0007,
+          0.0004,
+          0.0002,
+          0.0001,
+          0.0001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "2": [
+          0.0673,
+          0.0303,
+          0.0147,
+          0.0074,
+          0.0038,
+          0.002,
+          0.001,
+          0.0006,
+          0.0003,
+          0.0002,
+          0.0001,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "time_to_resistance_cycles": null,
+      "final_tumour_burden": 0.0303,
+      "peak_resistant_clone_fraction": 0.0478
+    },
+    "rotation_advantage_cycles": 0,
+    "schedules": [
+      {
+        "schedule": [
+          "Olaparib"
+        ],
+        "cycles_simulated": 24,
+        "burden_trajectory": [
+          1.0,
+          0.6335,
+          0.4567,
+          0.3549,
+          0.2893,
+          0.2433,
+          0.2088,
+          0.1818,
+          0.1597,
+          0.1413,
+          0.1257,
+          0.1122,
+          0.1005,
+          0.0903,
+          0.0812,
+          0.0732,
+          0.0661,
+          0.0598,
+          0.0541,
+          0.049,
+          0.0444,
+          0.0403,
+          0.0366,
+          0.0333,
+          0.0303
+        ],
+        "per_clone_trajectory": {
+          "0": [
+            0.6115,
+            0.4586,
+            0.3717,
+            0.3121,
+            0.2673,
+            0.2318,
+            0.2028,
+            0.1786,
+            0.158,
+            0.1404,
+            0.1252,
+            0.112,
+            0.1004,
+            0.0902,
+            0.0812,
+            0.0732,
+            0.0661,
+            0.0598,
+            0.0541,
+            0.049,
+            0.0444,
+            0.0403,
+            0.0366,
+            0.0333,
+            0.0303
+          ],
+          "1": [
+            0.3212,
+            0.1445,
+            0.0703,
+            0.0354,
+            0.0182,
+            0.0095,
+            0.005,
+            0.0026,
+            0.0014,
+            0.0007,
+            0.0004,
+            0.0002,
+            0.0001,
+            0.0001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "2": [
+            0.0673,
+            0.0303,
+            0.0147,
+            0.0074,
+            0.0038,
+            0.002,
+            0.001,
+            0.0006,
+            0.0003,
+            0.0002,
+            0.0001,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "time_to_resistance_cycles": null,
+        "final_tumour_burden": 0.0303,
+        "peak_resistant_clone_fraction": 0.0478
+      }
+    ]
+  },
+  "warnings": [],
+  "timings_ms": {
+    "ingest_ms": 321.8,
+    "signatures_ms": 213.5,
+    "clonal_ms": 741.0,
+    "pathways_ms": 133.2,
+    "evidence_ms": 0.9,
+    "therapy_ms": 0.2,
+    "total_ms": 1410.6
+  },
+  "reproducibility": {
+    "seed": 42,
+    "deterministic": true,
+    "note": "Signature assignment is deterministic. Bootstrap stability, clone clustering and the pathway permutation null are seeded from this value, so the same file gives the same answer."
+  }
+}

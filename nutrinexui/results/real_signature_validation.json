@@ -1,0 +1,109 @@
+{
+  "provenance": "real cohort from /home/user/nutrinex/data/cohorts (1600 samples, 8 cancer types) -- TCGA PanCancer Atlas via cBioPortal",
+  "present_at_weight": 0.1,
+  "min_mutations": 30,
+  "cohorts": [
+    {
+      "label": "BLCA_bladder",
+      "n": 194,
+      "expected": [
+        "SBS2",
+        "SBS13"
+      ],
+      "aetiology": "APOBEC",
+      "fraction_carrying": 0.8711,
+      "mean_total_weight": 0.4182
+    },
+    {
+      "label": "BRCA_breast",
+      "n": 111,
+      "expected": [
+        "SBS2",
+        "SBS13",
+        "SBS3"
+      ],
+      "aetiology": "APOBEC and HRD",
+      "fraction_carrying": 0.5495,
+      "mean_total_weight": 0.2305
+    },
+    {
+      "label": "COADREAD_colorectal",
+      "n": 192,
+      "expected": [
+        "SBS6",
+        "SBS15",
+        "SBS20",
+        "SBS21",
+        "SBS26",
+        "SBS44",
+        "SBS10a",
+        "SBS10b"
+      ],
+      "aetiology": "mismatch repair / POLE",
+      "fraction_carrying": 0.8281,
+      "mean_total_weight": 0.3068
+    },
+    {
+      "label": "LUAD_lung_adeno",
+      "n": 188,
+      "expected": [
+        "SBS4"
+      ],
+      "aetiology": "tobacco smoking",
+      "fraction_carrying": 0.7128,
+      "mean_total_weight": 0.287
+    },
+    {
+      "label": "LUSC_lung_squamous",
+      "n": 196,
+      "expected": [
+        "SBS4"
+      ],
+      "aetiology": "tobacco smoking",
+      "fraction_carrying": 0.602,
+      "mean_total_weight": 0.1843
+    },
+    {
+      "label": "OV_ovarian",
+      "n": 171,
+      "expected": [
+        "SBS3"
+      ],
+      "aetiology": "homologous recombination deficiency",
+      "fraction_carrying": 0.1754,
+      "mean_total_weight": 0.0387
+    },
+    {
+      "label": "SKCM_melanoma",
+      "n": 192,
+      "expected": [
+        "SBS7a",
+        "SBS7b",
+        "SBS7c",
+        "SBS7d"
+      ],
+      "aetiology": "UV light",
+      "fraction_carrying": 0.7708,
+      "mean_total_weight": 0.5148
+    },
+    {
+      "label": "UCEC_endometrial",
+      "n": 174,
+      "expected": [
+        "SBS6",
+        "SBS14",
+        "SBS15",
+        "SBS20",
+        "SBS21",
+        "SBS26",
+        "SBS44",
+        "SBS10a",
+        "SBS10b"
+      ],
+      "aetiology": "mismatch repair / POLE",
+      "fraction_carrying": 0.7874,
+      "mean_total_weight": 0.3977
+    }
+  ],
+  "mean_fraction_carrying": 0.6621
+}

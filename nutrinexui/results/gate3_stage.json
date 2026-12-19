@@ -1,0 +1,250 @@
+{
+  "maf": "/home/user/nutrinex/demo/stage_unseen.maf",
+  "seed": 42,
+  "checks": [
+    {
+      "check": "input genuinely lacks textbook hotspots",
+      "passed": true,
+      "detail": "canonical genes mutated: none"
+    },
+    {
+      "check": "hidden DNA-repair signature recovered",
+      "passed": true,
+      "detail": "SBS3 recovered at 15.8% (true 16.0%)"
+    },
+    {
+      "check": "a DNA-repair deficiency is surfaced in headline findings",
+      "passed": true,
+      "detail": "Homologous recombination deficiency detected: SBS3 carries 16% of the mutation burden."
+    },
+    {
+      "check": "trunk/branch tree reconstructed",
+      "passed": true,
+      "detail": "3 clones: trunk CCF 0.90 (n=1489), branch CCF 0.47 (n=678), branch CCF 0.10 (n=233)"
+    },
+    {
+      "check": "low-CCF resistant branch clone found",
+      "passed": true,
+      "detail": "lowest branch CCF 0.099, true 0.110, absolute error 0.011, 233 mutations"
+    },
+    {
+      "check": "resistant-branch driver genes assigned to that clone",
+      "passed": true,
+      "detail": "expected ['ATM', 'BRCA2'], found in branch: ['ATM', 'BRCA2']"
+    },
+    {
+      "check": "every named therapy carries a citation",
+      "passed": true,
+      "detail": "1 therapies named, each with a PMID or DOI"
+    },
+    {
+      "check": "ungrounded claim count is zero",
+      "passed": true,
+      "detail": "n_ungrounded_claims = 0"
+    },
+    {
+      "check": "therapy-rotation simulation produced a schedule",
+      "passed": true,
+      "detail": "recommended Olaparib, resistance at cycle never"
+    }
+  ],
+  "n_passed": 9,
+  "n_checks": 9,
+  "all_passed": true,
+  "recovered_signatures": {
+    "SBS18": 0.2873,
+    "SBS5": 0.2503,
+    "SBS3": 0.1584,
+    "SBS1": 0.1453,
+    "SBS40a": 0.0932,
+    "SBS29": 0.0536,
+    "SBS10b": 0.012
+  },
+  "clones": [
+    {
+      "clone_id": 0,
+      "label": "Trunk (founding clone, CCF 0.90)",
+      "role": "trunk",
+      "parent": null,
+      "ccf": 0.8977,
+      "ccf_sd": 0.0943,
+      "n_mutations": 1489,
+      "genes": [
+        "ABCA13",
+        "ABRAXAS1",
+        "ACTB",
+        "ADGRV1",
+        "AHNAK2",
+        "ALB",
+        "ANK2",
+        "ANK3",
+        "APOB",
+        "ATM",
+        "ATR",
+        "BARD1",
+        "BLM",
+        "BRCA1",
+        "BRIP1",
+        "CACNA1E",
+        "CHEK1",
+        "CHEK2",
+        "CLSPN",
+        "CNTNAP2",
+        "CNTNAP5",
+        "COL11A1",
+        "COL22A1",
+        "COL6A3",
+        "CSMD1",
+        "CSMD3",
+        "DMD",
+        "DNAH11",
+        "DNAH17",
+        "DNAH5",
+        "DNAH8",
+        "DST",
+        "EEF1A1",
+        "ERCC4",
+        "FANCA",
+        "FANCB",
+        "FANCC",
+        "FANCD2",
+        "FANCE",
+        "FANCF"
+      ],
+      "driver_genes": [
+        "BRCA1"
+      ],
+      "signature_weights": {
+        "SBS18": 0.3201,
+        "SBS5": 0.2065,
+        "SBS3": 0.1934,
+        "SBS1": 0.1392
+      }
+    },
+    {
+      "clone_id": 1,
+      "label": "Branch subclone 1 (low CCF 0.47)",
+      "role": "branch",
+      "parent": 0,
+      "ccf": 0.4715,
+      "ccf_sd": 0.084,
+      "n_mutations": 678,
+      "genes": [
+        "ABCA13",
+        "ABRAXAS1",
+        "ACTB",
+        "ADGRV1",
+        "AHNAK2",
+        "ALB",
+        "ANK2",
+        "ANK3",
+        "APOB",
+        "ATM",
+        "BLM",
+        "BRCA1",
+        "BRCA2",
+        "CACNA1E",
+        "CHEK1",
+        "CHEK2",
+        "CLSPN",
+        "CNTNAP2",
+        "CNTNAP5",
+        "COL11A1",
+        "COL22A1",
+        "COL6A3",
+        "CSMD1",
+        "CSMD3",
+        "DMD",
+        "DNAH11",
+        "DNAH17",
+        "DNAH5",
+        "DNAH8",
+        "DST",
+        "EEF1A1",
+        "FANCA",
+        "FANCD2",
+        "FANCE",
+        "FANCF",
+        "FANCI",
+        "FANCL",
+        "FANCM",
+        "FAT1",
+        "FAT3"
+      ],
+      "driver_genes": [
+        "BRCA1",
+        "BRCA2"
+      ],
+      "signature_weights": {
+        "SBS5": 0.2973,
+        "SBS18": 0.2693,
+        "SBS1": 0.1456,
+        "SBS89": 0.1118
+      }
+    },
+    {
+      "clone_id": 2,
+      "label": "Branch subclone 2 (low CCF 0.10)",
+      "role": "branch",
+      "parent": 1,
+      "ccf": 0.0988,
+      "ccf_sd": 0.0407,
+      "n_mutations": 233,
+      "genes": [
+        "ABCA13",
+        "ACTB",
+        "ADGRV1",
+        "AHNAK2",
+        "ALB",
+        "ANK2",
+        "ANK3",
+        "APOB",
+        "ATM",
+        "ATR",
+        "BLM",
+        "BRCA2",
+        "CACNA1E",
+        "CHEK1",
+        "CLSPN",
+        "CNTNAP2",
+        "CNTNAP5",
+        "COL11A1",
+        "COL22A1",
+        "CSMD1",
+        "CSMD3",
+        "DMD",
+        "DNAH11",
+        "DNAH17",
+        "DNAH5",
+        "DNAH8",
+        "DST",
+        "FANCL",
+        "FAT1",
+        "FAT4",
+        "FBN1",
+        "FBN2",
+        "FLG",
+        "FLG2",
+        "GAPDH",
+        "GOLGA6L2",
+        "GRIN2A",
+        "GRIN2B",
+        "HMCN1",
+        "KCNQ3"
+      ],
+      "driver_genes": [
+        "BRCA2"
+      ],
+      "signature_weights": {
+        "SBS5": 0.2874,
+        "SBS18": 0.2081,
+        "SBS29": 0.1632,
+        "SBS1": 0.1337
+      }
+    }
+  ],
+  "therapies_named": [
+    "Olaparib"
+  ],
+  "runtime_ms": 1410.6
+}
